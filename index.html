@@ -56,7 +56,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .spk{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--lake2);display:inline-grid;place-items:center;flex:none;vertical-align:middle}
 .spk svg{width:22px;height:22px}
 .spk.sm{width:36px;height:36px;min-height:36px}.spk.sm svg{width:18px;height:18px}
-body:not(.tts) .spk{display:none}
+body:not(.tts) .spk,body:not(.tts) .tts-only{display:none}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{border-radius:14px;padding:0 20px;font-family:Jua;font-size:19px;background:var(--lake);color:#fff}
 .btn.y{background:var(--sun);color:#3a2a00}.btn.g{background:var(--soft);color:var(--ink)}.btn.c{background:var(--coral);color:#fff}
@@ -183,6 +183,24 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .qpill{display:grid;text-align:start;width:100%;margin-top:14px;border-radius:18px;padding:12px 16px;background:var(--sun);color:#3a2a00}
 .qpill b{font-family:Jua;font-weight:400;font-size:22px}.qpill span{font-size:15px}.qpill.ok{background:var(--okbg);color:var(--ok)}
 .start{min-height:calc(100vh - 60px)}
+/* 과목 탭 · 수학 */
+.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
+.subj button{border-radius:14px;font-family:Jua;font-size:21px;background:var(--soft);color:var(--mute);min-height:50px}
+.subj button[aria-selected=true]{background:var(--lake);color:#fff}
+.mhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.mtile{display:grid;gap:3px;text-align:start;align-content:start;border-radius:20px;border:3px solid var(--mc);background:var(--card);padding:14px;position:relative;overflow:hidden}
+.mtile::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--mc);opacity:.18}
+.mtile b{font-family:Jua;font-weight:400;font-size:24px}.mtile span{font-size:15px;color:var(--mute)}.mtile .mg{font-size:13px;color:var(--mc);font-weight:700}.mtile .ml{font-size:13px;margin-top:4px}
+.picbox{display:grid;place-items:center;background:var(--soft);border-radius:18px;padding:14px;margin:6px 0 10px;overflow-x:auto}
+.mpic{max-width:100%;height:auto;display:block}.mpic.blk{height:92px;width:auto}.mpic.dots{height:76px;width:auto}.mpic.tf{width:100%;max-width:300px}.mpic.clk{width:200px}.mpic.pie{width:170px}.mpic.shp{width:180px}.mpic.rul{width:100%;max-width:440px}.mpic.bar{width:100%;max-width:340px}
+.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}.op{font-family:Jua;font-size:36px}
+.big.num{font-family:Jua;font-size:clamp(40px,9vw,60px)}
+.mq{font-family:Jua;font-size:clamp(30px,7vw,42px);text-align:center;margin:4px 0}
+.mopt{font-size:28px}
+.frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.05;font-family:Jua}.frac span:first-child{border-bottom:3px solid currentColor;padding:0 6px}
+.expl{display:grid;gap:4px;justify-items:center;text-align:center}.expl .mpic{margin:4px auto}.expl p{margin:2px 0}.eq{font-family:Jua;font-size:22px}
+.combo{font-family:Jua;color:var(--mute);white-space:nowrap}.combo.hot{color:var(--coral)}
+.encard .word{flex-wrap:wrap}
 /* 도감 */
 .search{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -198,7 +216,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 <nav class="tabs" id="tabs" aria-label="메뉴">
 <button data-act="tab" data-t="pet"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="8" ry="8.5"/><circle cx="9.3" cy="11.5" r="1.1" class="f"/><circle cx="14.7" cy="11.5" r="1.1" class="f"/><path d="M10 15q2 1.6 4 0"/></svg>말랑이</button>
 <button data-act="tab" data-t="quest"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg>퀘스트</button>
-<button data-act="tab" data-t="words"><svg viewBox="0 0 24 24"><path d="M4 5.5C7 4 10 4.5 12 6c2-1.5 5-2 8-.5V19c-3-1.5-6-1-8 .5-2-1.5-5-2-8-.5z"/><path d="M12 6v13.5"/></svg>낱말</button>
+<button data-act="tab" data-t="study"><svg viewBox="0 0 24 24"><path d="M4 5.5C7 4 10 4.5 12 6c2-1.5 5-2 8-.5V19c-3-1.5-6-1-8 .5-2-1.5-5-2-8-.5z"/><path d="M12 6v13.5"/></svg>공부</button>
 <button data-act="tab" data-t="closet"><svg viewBox="0 0 24 24"><path d="M8 4l-4.5 3 2 4L7 10v10h10V10l1.5 1 2-4L16 4c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/></svg>옷장</button>
 <button data-act="tab" data-t="rank"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9.5 17h5"/></svg>순위</button>
 </nav>
@@ -587,11 +605,11 @@ if(D.ids.length<n){const fresh=WORDS.filter(w=>!P.w[w.id]&&!D.ids.includes(w.id)
 const idi=shuffle(pool2.filter(w=>w.cat==='idiom')),wd=shuffle(pool2.filter(w=>w.cat!=='idiom'));const need=n-D.ids.length;const nI=Math.min(idi.length,Math.max(1,Math.round(need/3)));
 D.ids.push(...idi.slice(0,nI).map(w=>w.id),...wd.slice(0,need-nI).map(w=>w.id));if(D.ids.length<n)D.ids.push(...idi.slice(nI,nI+n-D.ids.length).map(w=>w.id))}}
 const GOAL=7;
-function questState(){const D=daily();const seen=D.ids.filter(id=>D.seen.includes(id)).length;return{D,seen,q1:seen>=D.ids.length,q2:(D.tries||0)>0,q3:(D.quiz||0)>=GOAL}}
-function checkDone(){const s=questState();if(s.q1&&s.q2&&s.q3&&!s.D.done){s.D.done=true;P.stamps=(P.stamps||0)+1;earn(30);P.days=P.days||{};P.days[s.D.date]=1;S.justDone=true}}
+function questState(){const D=daily();const seen=D.ids.filter(id=>D.seen.includes(id)).length;return{D,seen,q1:seen>=D.ids.length,q2:(D.tries||0)>0,q3:(D.quiz||0)>=GOAL,q4:(D.math||0)>0}}
+function checkDone(){const s=questState();if(s.q1&&s.q2&&s.q3&&s.q4&&!s.D.done){s.D.done=true;P.stamps=(P.stamps||0)+1;earn(30);P.days=P.days||{};P.days[s.D.date]=1;S.justDone=true}}
 function dailyMsg(sc){const s=questState();if(s.D.done)return`<div class="stamp">오늘의 퀘스트 완료!<small>도장 ${P.stamps||0}개째</small></div>`;
 if(sc<GOAL)return`<p class="note">${GOAL}개 이상 맞히면 오늘의 퀘스트를 깰 수 있어요. 한 번 더 도전해 볼까요?</p>`;
-if(!s.q1)return`<p class="note">이제 오늘의 새 낱말 카드만 다 보면 퀘스트 완료예요!</p>`;return''}
+const left=[!s.q1&&'새 낱말 카드 보기',!s.q4&&'수학 놀이 한 판'].filter(Boolean);return left.length?`<p class="note">남은 퀘스트: ${left.join(', ')}</p>`:''}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hl=s=>s.replace(/\{(.+?)\}/,'<b class="hl">$1</b>');
 const plain=s=>s.replace(/[{}]/g,'');
@@ -619,10 +637,11 @@ function questHTML(){const s=questState(),D=s.D,n=D.ids.length;const words=D.ids
 const last7=Array.from({length:7},(_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);const key=fmt(d);return{key,lab:['일','월','화','수','목','금','토'][d.getDay()],on:!!(P.days&&P.days[key])||(key===D.date&&D.done),today:key===D.date}});
 const item=(ok,title,sub,act,btn)=>`<li class="qi${ok?' ok':''}"><span class="ck">${ok?'✓':''}</span><div><b>${title}</b><span>${sub}</span></div>${ok?'<em>완료</em>':`<button class="btn y" data-act="${act}">${btn}</button>`}</li>`;
 return`<section class="band quest"><div class="wrap"><div class="qhead"><h2>${D.done?'오늘의 퀘스트 완료!':'오늘의 퀘스트'}</h2><div class="week" aria-label="최근 7일 도장">${last7.map(d=>`<span class="day${d.on?' on':''}${d.today?' now':''}"><i>${d.on?STAR:''}</i>${d.lab}</span>`).join('')}</div></div>
-<p class="qsub">${D.done?`잘했어요! 도장을 ${P.stamps||0}개 모았어요. 더 하고 싶으면 아래 놀이를 자유롭게 해 봐요.`:`세 가지를 모두 하면 오늘의 도장을 받아요. 오늘 배울 낱말: ${words.map(w=>w.w).join(', ')}`}</p>
+<p class="qsub">${D.done?`잘했어요! 도장을 ${P.stamps||0}개 모았어요. 더 하고 싶으면 아래 놀이를 자유롭게 해 봐요.`:`네 가지를 모두 하면 오늘의 도장을 받아요. 오늘 배울 낱말: ${words.map(w=>w.w).join(', ')}`}</p>
 <ol class="qlist">${item(s.q1,`새 낱말 ${n}개 카드 보기`,`${s.seen} / ${n}개 봤어요`,'dcards',s.seen?'이어서 보기':'시작')}
 ${item(s.q2,'오늘의 퀴즈 풀기','새 낱말과 예전 낱말을 섞은 10문제','dquiz','풀기')}
-${item(s.q3,`퀴즈 ${GOAL}개 이상 맞히기`,D.tries?`가장 잘한 점수: ${D.quiz||0}개`:'아직 안 풀었어요','dquiz',D.tries?'다시 도전':'풀기')}</ol>
+${item(s.q3,`퀴즈 ${GOAL}개 이상 맞히기`,D.tries?`가장 잘한 점수: ${D.quiz||0}개`:'아직 안 풀었어요','dquiz',D.tries?'다시 도전':'풀기')}
+${item(s.q4,'수학 놀이 한 판','아무 수학 놀이나 10문제 끝까지 풀기','qmath','고르기')}</ol>
 <div class="dn">하루에 새로 배울 낱말 수 ${DN.map(k=>`<button data-act="dn" data-n="${k}" aria-pressed="${(P.dn||5)===k}">${k}개</button>`).join('')}<span class="note" style="margin:0">처음엔 5개를 추천해요</span></div>
 </div></section>`}
 function home(){const t=todayWord();const n=WORDS.length;const done=WORDS.filter(w=>lvl(w.id)>=3).length;
@@ -647,12 +666,12 @@ const W=`<section class="lake band">${LAKE}<div class="wrap">
 ${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
 <p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
 ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
-</div></section>`;return S.tab==='quest'?questHTML():S.tab==='words'?W:petHTML()}
+</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
 ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
 <div class="flipwrap"><div class="card3d${f.flip?' on':''}" data-act="flip" role="button" tabindex="0" aria-label="카드 뒤집기">
-<div class="face front" aria-hidden="${f.flip}"><div><div class="lbl" style="justify-content:center">${chip(w)}</div><div class="word${w.w.length>6?' long':''}">${w.w}</div><div class="wen" lang="en">${w.en}</div><div class="row" style="justify-content:center;margin-top:8px">${spk(w,'w')}</div><p class="hint">무슨 뜻일까? 생각해 보고 카드를 눌러 봐요</p></div></div>
+<div class="face front" aria-hidden="${f.flip}"><div><div class="lbl" style="justify-content:center">${chip(w)}</div>${f.en?`<div class="word long" lang="en">${w.en}</div><div class="row" style="justify-content:center;margin-top:8px">${spk(w,'en')}</div>`:`<div class="word${w.w.length>6?' long':''}">${w.w}</div><div class="wen" lang="en">${w.en}</div><div class="row" style="justify-content:center;margin-top:8px">${spk(w,'w')}</div>`}<p class="hint">무슨 뜻일까? 생각해 보고 카드를 눌러 봐요</p></div></div>
 <div class="face back" aria-hidden="${!f.flip}"><div class="lbl">${chip(w)}</div><div class="word${w.w.length>6?' long':''}" style="font-size:40px">${w.w} ${spk(w,'w')}</div>${detail(w)}</div>
 </div></div>
 <div class="fcnav"><button class="btn g" data-act="fcPrev">← 앞으로</button><button class="btn c" data-act="fcMark" data-ok="0">아직 몰라요</button><button class="btn y" data-act="fcMark" data-ok="1">알아요!</button><button class="btn g" data-act="fcNext">다음 →</button></div>
@@ -668,7 +687,7 @@ const old=shuffle(WORDS.filter(w=>P.w[w.id]&&!D.ids.includes(w.id))).sort((a,b)=
 const rest=shuffle(WORDS.filter(w=>!D.ids.includes(w.id)&&!P.w[w.id]));
 const list=[...today,...old,...rest].slice(0,Math.max(10,today.length));
 const ms=['fill','mean','en'];S.q={m:'daily',qs:shuffle(list).map((w,k)=>mkQ(w,ms[k%3],k)),i:0,score:0};S.view='quiz';touch();save();render()}
-const QN={fill:'빈칸 채우기',mean:'뜻 맞히기',en:'영어 짝꿍',daily:'오늘의 퀴즈',surprise:'깜짝 퀴즈'};
+const QN={listen:'듣고 고르기',fill:'빈칸 채우기',mean:'뜻 맞히기',en:'영어 짝꿍',daily:'오늘의 퀴즈',surprise:'깜짝 퀴즈'};
 function quizView(){const Q=S.q;
 if(Q.i>=Q.qs.length){const n=Q.qs.length,s=Q.score,st=s===n?3:s>=n*.7?2:s>=n*.4?1:0;
 if(Q.m==='surprise'&&!Q.logged&&s===n){Q.logged=1;earn(10)}
@@ -682,7 +701,8 @@ return`<section class="band"><div class="stage"><div class="qcard result"><h2>${
 const q=Q.qs[Q.i],w=q.w,done=q.pick>=0;let ask,body,lab,small=false;
 if(q.m==='fill'){ask='빈칸에 들어갈 알맞은 낱말은?';body=`<div class="qtext">${done?hl(q.s):q.s.replace(/\{(.+?)\}/,'<span class="blank">?</span>')}</div>`;lab=o=>stem(o.w)}
 else if(q.m==='mean'){ask='이런 뜻을 가진 낱말은 무엇일까요?';body=`<div class="qtext">“${w.m}”</div>`;lab=o=>o.w}
-else if(q.dir===0){ask='이 영어 표현과 짝이 되는 우리말은?';body=`<div class="qtext" lang="en"><b>${w.en}</b></div><div class="hint" lang="en">${w.enx}</div>`;lab=o=>o.w}
+else if(q.m!=='listen'&&q.dir===0){ask='이 영어 표현과 짝이 되는 우리말은?';body=`<div class="qtext" lang="en"><b>${w.en}</b></div><div class="hint" lang="en">${w.enx}</div>`;lab=o=>o.w}
+else if(q.m==='listen'){ask='영어를 듣고 알맞은 우리말을 골라요';body=`<div class="row" style="justify-content:center;margin:10px 0"><button class="btn y listen" data-act="say" data-i="${w.i}" data-f="en">들어 보기</button></div>${done?`<div class="qtext" lang="en" style="text-align:center"><b>${w.en}</b></div>`:''}`;lab=o=>o.w}
 else{ask='이 우리말과 짝이 되는 영어 표현은?';body=`<div class="word${w.w.length>6?' long':''}" style="font-size:44px">${w.w} ${spk(w,'w')}</div>`;lab=o=>o.en;small=true}
 const right=q.opts[q.pick]===w;
 return`<section class="band"><div class="stage">
@@ -760,7 +780,7 @@ ${bot&&!bot.clip?bot.d():''}
 <path d="M92 120 Q100 128 108 120" stroke="${LN}" stroke-width="3" fill="none" stroke-linecap="round"/>
 ${g('shoes')?g('shoes').d():''}${acc?acc.d():''}${g('hat')?g('hat').d():''}</svg>`}
 // 별사탕과 점수
-function earn(n,why){if(!n)return;P.coins=(P.coins||0)+n;P.earned=(P.earned||0)+n;if(S.q)S.q.earned=(S.q.earned||0)+n;save();updCoins();queueRank()}
+function earn(n,why){if(!n)return;P.coins=(P.coins||0)+n;P.earned=(P.earned||0)+n;if(S.q&&S.view==='quiz')S.q.earned=(S.q.earned||0)+n;save();updCoins();queueRank()}
 function updCoins(){const c=document.getElementById('coins');if(c)c.textContent=P.coins||0}
 // 깜짝 퀴즈: 마지막으로 푼 뒤 2시간이 지나면 나타나요
 const SURPRISE_GAP=2*3600e3;
@@ -803,7 +823,7 @@ function petHTML(){const m=me(),L=lvInfo();return`<section class="band pet"><div
 <div><p class="nick"><b>${esc(m.nick)}</b>의 말랑이 · <button class="linkb" data-act="renick">별명 바꾸기</button></p><h2>Lv.${L.lv} ${L.name}</h2><div class="lvbar" aria-label="다음 레벨까지 ${L.left}점"><div style="width:${L.pct}%"></div></div><p class="note" style="margin:4px 0 12px">${L.left?`다음 레벨까지 ${L.left}점 남았어요`:"가장 높은 레벨이에요!"}</p>
 <div class="stats2"><div><b>${P.coins||0}</b><span>가진 별사탕</span></div><div><b>${P.earned||0}</b><span>누적 점수</span></div></div>
 <p class="note" style="margin:10px 0 0">퀴즈를 맞히면 별사탕 2개, 오늘의 퀘스트를 깨면 30개, 깜짝 퀴즈는 한 문제에 5개! 별사탕으로 말랑이 옷을 사 입혀요.</p>
-${(()=>{const q=questState();const n=[q.q1,q.q2,q.q3].filter(Boolean).length;return`<button class="qpill${q.D.done?" ok":""}" data-act="tab" data-t="quest"><b>${q.D.done?"오늘의 퀘스트 완료!":"오늘의 퀘스트 "+n+" / 3"}</b><span>${q.D.done?"내일 또 만나요":"눌러서 이어 하기 →"}</span></button>`})()}
+${(()=>{const q=questState();const n=[q.q1,q.q2,q.q3,q.q4].filter(Boolean).length;return`<button class="qpill${q.D.done?" ok":""}" data-act="tab" data-t="quest"><b>${q.D.done?"오늘의 퀘스트 완료!":"오늘의 퀘스트 "+n+" / 4"}</b><span>${q.D.done?"내일 또 만나요":"눌러서 이어 하기 →"}</span></button>`})()}
 ${S.welcome?`<p class="cmsg">반가워! 선물로 별사탕 30개를 줄게. 옷장에서 옷을 골라 봐!</p>`:''}${surpriseReady()?`<button class="surprise" data-act="surprise"><b>깜짝 퀴즈 도착!</b><span>3문제 맞히고 별사탕을 많이 받아요</span></button>`:''}
 </div></div></section>`}
 function closetView(){const sl=S.slot||'hat';const own=P.own||{};const eq=P.eq||{};const items=ITEMS.filter(i=>i.s===sl);
@@ -822,13 +842,141 @@ ${!rankOn()?`<p class="note">순위표 연결을 준비하고 있어요. 지금�
 <p class="note">순위표에는 별명과 말랑이 모습, 점수만 보여요. 진짜 이름 대신 별명을 써 주세요.</p>
 </div></section>`}
 
+// ===== 수학 놀이 (초2~3) =====
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const SV=(w,h,body,cls)=>`<svg viewBox="0 0 ${w} ${h}" class="mpic ${cls||''}" role="img">${body}</svg>`;
+// 수 모형: 백(판), 십(막대), 일(작은 정육면체). ct/co = 지울 십/일 모형 개수
+function blk(h,t,o,ct,co,col){ct=ct||0;co=co||0;let x=4,s='';const X=(x0,y0,w,hh)=>`<path d="M${x0} ${y0}l${w} ${hh}M${x0+w} ${y0}l${-w} ${hh}" stroke="#d8432d" stroke-width="3"/>`;
+for(let i=0;i<h;i++){s+=`<rect x="${x}" y="4" width="60" height="60" fill="#ffc29e" stroke="#b85a2e" stroke-width="1.5"/>`;for(let k=1;k<10;k++)s+=`<path d="M${x+k*6} 4v60M${x} ${4+k*6}h60" stroke="#b85a2e" stroke-width=".6" opacity=".6"/>`;x+=68}
+for(let i=0;i<t;i++){s+=`<rect x="${x}" y="4" width="12" height="60" rx="1" fill="${col||'#8fd0f0'}" stroke="#2a7fa8" stroke-width="1.5"/>`;for(let k=1;k<10;k++)s+=`<path d="M${x} ${4+k*6}h12" stroke="#2a7fa8" stroke-width=".7"/>`;if(i>=t-ct)s+=X(x,4,12,60);x+=16}
+if(t)x+=8;for(let i=0;i<o;i++){const cx=x+Math.floor(i/5)*16,cy=52-(i%5)*12;s+=`<rect x="${cx}" y="${cy}" width="11" height="11" rx="1.5" fill="#ffd95e" stroke="#b58a00" stroke-width="1.5"/>`;if(i>=o-co)s+=X(cx,cy,11,11)}
+x+=Math.ceil(o/5)*16;return{w:Math.max(x,20),s}}
+function blocks(n,opt){opt=opt||{};const b=blk(Math.floor(n/100),Math.floor(n/10)%10,n%10,opt.ct,opt.co);return SV(b.w+4,68,b.s,'blk')}
+function blocksTO(t,o,ct,co){const b=blk(0,t,o,ct,co);return SV(b.w+4,68,b.s,'blk')}
+function dots(n,c){let s='';for(let k=0;k<n;k++){s+=`<circle cx="${14+(k%5)*22}" cy="${14+Math.floor(k/5)*22}" r="9" fill="${c}"/>`}return SV(Math.min(n,5)*22+6,Math.ceil(n/5)*22+6,s,'dots')}
+// 10칸 틀
+function frames(a,b,mode){// mode add: a 빨강 + b 파랑 / sub: a개에서 b개 지우기
+let s='';const cell=(f,i,fill,x)=>{const cx=f*130+10+(i%5)*24,cy=10+Math.floor(i/5)*24;return`<rect x="${cx}" y="${cy}" width="24" height="24" fill="#fff" stroke="#57707a" stroke-width="1.5"/>`+(fill?`<circle cx="${cx+12}" cy="${cy+12}" r="8.5" fill="${fill}"/>`:'')+(x?`<path d="M${cx+5} ${cy+5}l14 14M${cx+19} ${cy+5}l-14 14" stroke="#222" stroke-width="2.5"/>`:'')};
+const tot=mode==='add'?a+b:a;for(let k=0;k<20;k++){const f=Math.floor(k/10),i=k%10;let fill=null,x=false;if(k<tot)fill=mode==='add'?(k<a?'#ff6f59':'#3fa9dc'):'#ff6f59';if(mode==='sub'&&k<a&&k>=a-b)x=true;s+=cell(f,i,fill,x)}
+return SV(270,68,s,'tf')}
+// 묶음 (곱셈): a씩 b묶음
+function groups(a,b,emph){let s='';const per=5;for(let g=0;g<b;g++){const gx=(g%per)*66+4,gy=Math.floor(g/per)*66+4;s+=`<rect x="${gx}" y="${gy}" width="60" height="60" rx="14" fill="${emph?'#fff4d6':'#fff'}" stroke="#e0a400" stroke-width="2"/>`;
+for(let k=0;k<a;k++){const cx=gx+12+(k%3)*18,cy=gy+12+Math.floor(k/3)*18;s+=`<circle cx="${cx}" cy="${cy}" r="7" fill="#ff6f59"/><path d="M${cx-2} ${cy-7}q2 -4 5 -3" stroke="#3a9a4a" stroke-width="2" fill="none"/>`}}
+const rows=Math.ceil(b/per);return SV(Math.min(b,per)*66+4,rows*66+4,s,'grp')}
+// 사탕 늘어놓기 / 접시에 나누기
+function candies(n){let s='';for(let k=0;k<n;k++){const x=10+(k%10)*26,y=10+Math.floor(k/10)*26;s+=`<circle cx="${x+8}" cy="${y+8}" r="8" fill="${['#ff6f59','#3fa9dc','#ffcf3f','#8a76e0'][k%4]}"/>`}return SV(270,Math.ceil(n/10)*26+12,s,'cd')}
+function plates(d,q){let s='';const per=Math.min(d,4);for(let p=0;p<d;p++){const px=(p%per)*90+6,py=Math.floor(p/per)*90+6;s+=`<ellipse cx="${px+40}" cy="${py+42}" rx="40" ry="36" fill="#fff" stroke="#57707a" stroke-width="2"/>`;
+for(let k=0;k<q;k++){const cx=px+20+(k%3)*20,cy=py+22+Math.floor(k/3)*20;s+=`<circle cx="${cx}" cy="${cy}" r="7" fill="${['#ff6f59','#3fa9dc','#ffcf3f','#8a76e0'][p%4]}"/>`}}
+return SV(per*90+6,Math.ceil(d/per)*90+6,s,'pl')}
+// 시계
+function clock(h,m,big){let s=`<circle cx="100" cy="100" r="92" fill="#fff" stroke="#173038" stroke-width="5"/>`;for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?84:78;s+=`<line x1="${100+86*Math.sin(a)}" y1="${100-86*Math.cos(a)}" x2="${100+r1*Math.sin(a)}" y2="${100-r1*Math.cos(a)}" stroke="#173038" stroke-width="${i%5?1.2:3}"/>`}
+for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${100+64*Math.sin(a)}" y="${100-64*Math.cos(a)+7}" text-anchor="middle" font-size="20" font-family="Jua,sans-serif" fill="#173038">${i}</text>`}
+if(big)for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${100+104*Math.sin(a)}" y="${100-104*Math.cos(a)+5}" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#d8432d">${i*5%60}분</text>`}
+const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
+s+=`<line x1="100" y1="100" x2="${100+46*Math.sin(ha)}" y2="${100-46*Math.cos(ha)}" stroke="#173038" stroke-width="8" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+74*Math.sin(ma)}" y2="${100-74*Math.cos(ma)}" stroke="#ff6f59" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#173038"/>`;
+return SV(big?240:200,big?240:200,big?`<g transform="translate(20 20)">${s}</g>`:s,'clk')}
+// 자와 연필
+function ruler(a,b,showUnits){const U=26,W=15*U+20;let s=`<rect x="10" y="60" width="${15*U}" height="40" rx="4" fill="#ffe9a8" stroke="#b58a00" stroke-width="2"/>`;
+for(let i=0;i<=15;i++){s+=`<line x1="${10+i*U}" y1="60" x2="${10+i*U}" y2="${i%5?76:82}" stroke="#5c4500" stroke-width="2"/><text x="${10+i*U}" y="96" text-anchor="middle" font-size="12" fill="#5c4500">${i}</text>`;if(i<15)s+=`<line x1="${10+i*U+U/2}" y1="60" x2="${10+i*U+U/2}" y2="69" stroke="#5c4500" stroke-width="1"/>`}
+const x1=10+a*U,x2=10+b*U;s+=`<rect x="${x1}" y="30" width="${x2-x1-18}" height="20" fill="#ffcf3f" stroke="#173038" stroke-width="2"/><path d="M${x2-18} 30 L${x2} 40 L${x2-18} 50z" fill="#ffd9b0" stroke="#173038" stroke-width="2"/><path d="M${x2-5} 37.5 L${x2} 40 L${x2-5} 42.5z" fill="#173038"/><rect x="${x1-8}" y="30" width="8" height="20" fill="#ff8aa0" stroke="#173038" stroke-width="2"/>`;
+s+=`<line x1="${x1}" y1="22" x2="${x1}" y2="60" stroke="#3fa9dc" stroke-dasharray="3 3"/><line x1="${x2}" y1="22" x2="${x2}" y2="60" stroke="#3fa9dc" stroke-dasharray="3 3"/>`;
+if(showUnits)for(let i=a;i<b;i++)s+=`<path d="M${10+i*U+3} 112 q${U/2-3} 10 ${U-6} 0" stroke="#d8432d" stroke-width="2" fill="none"/><text x="${10+i*U+U/2}" y="132" text-anchor="middle" font-size="11" fill="#d8432d">${i-a+1}</text>`;
+return SV(W,showUnits?140:110,s,'rul')}
+// 분수
+function fracPic(k,d,kind){let s='';if(kind==='pie'){for(let i=0;i<d;i++){const a1=i/d*2*Math.PI-Math.PI/2,a2=(i+1)/d*2*Math.PI-Math.PI/2;s+=`<path d="M100 100 L${100+80*Math.cos(a1)} ${100+80*Math.sin(a1)} A80 80 0 0 1 ${100+80*Math.cos(a2)} ${100+80*Math.sin(a2)}Z" fill="${i<k?'#ffb34d':'#fff8e6'}" stroke="#8a4b00" stroke-width="3"/>`}return SV(200,200,s,'pie')}
+const W=300/d;for(let i=0;i<d;i++)s+=`<rect x="${10+i*W}" y="10" width="${W}" height="60" fill="${i<k?'#3fa9dc':'#fff'}" stroke="#173038" stroke-width="3"/>`;return SV(320,80,s,'bar')}
+const fr=(k,d)=>`<span class="frac"><span>${k}</span><span>${d}</span></span>`;
+// 도형
+function shapePic(n,num){let s='';const pts=[];if(n===0){s=`<circle cx="100" cy="95" r="70" fill="#c8ecff" stroke="#173038" stroke-width="4"/>`;return SV(200,190,s,'shp')}
+const rot=Math.random()*0.6-0.3;for(let i=0;i<n;i++){const a=rot+i/n*2*Math.PI-Math.PI/2+(n===4?Math.PI/4:0);const r=72*(0.86+0.14*((i*7)%3)/2);pts.push([100+r*Math.cos(a),97+r*Math.sin(a)])}
+s=`<polygon points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="#c8f2dc" stroke="#173038" stroke-width="4" stroke-linejoin="round"/>`;
+if(num)pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#ff6f59"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="14" fill="#fff" font-family="Jua,sans-serif">${i+1}</text>`});
+return SV(200,190,s,'shp')}
+const SHN={0:'원',3:'삼각형',4:'사각형',5:'오각형',6:'육각형'};
+// 보기 만들기: 정답 + 비슷한 오답 3개
+function numOpts(ans,cands){const set=new Set([ans]);for(const c of shuffle(cands.slice()))if(set.size<4&&c>=0&&c!==ans)set.add(c);let d=1;while(set.size<4){if(ans+d>=0)set.add(ans+d);if(set.size<4&&ans-d>=0)set.add(ans-d);d++}return shuffle([...set])}
+const MT=[
+{id:'add',n:'덧셈',sub:'받아올림',g:'2~3학년',c:'#ff8a5b'},
+{id:'sub',n:'뺄셈',sub:'받아내림',g:'2~3학년',c:'#3fa9dc'},
+{id:'place',n:'세 자리 수',sub:'자릿값',g:'2학년',c:'#f2b400'},
+{id:'mul',n:'곱셈구구',sub:'묶어 세기',g:'2~3학년',c:'#e0679f'},
+{id:'clock',n:'시계 보기',sub:'몇 시 몇 분',g:'2학년',c:'#25a98f'},
+{id:'len',n:'길이 재기',sub:'cm와 m',g:'2학년',c:'#8a76e0'},
+{id:'shape',n:'여러 가지 도형',sub:'변과 꼭짓점',g:'2학년',c:'#4fb3a0'},
+{id:'div',n:'나눗셈',sub:'똑같이 나누기',g:'3학년',c:'#d4613a'},
+{id:'frac',n:'분수',sub:'전체와 부분',g:'3학년',c:'#ffb34d'}];
+const MTB=Object.fromEntries(MT.map(t=>[t.id,t]));
+const mlv=id=>{const c=((P.mt||{})[id]||{}).c||0;return c<8?0:c<20?1:2};
+const LVN=['쉬움','보통','어려움'];
+// 문제 만들기: {pic, q(수식 또는 질문), ask, opts:[{v,label}], ans, ex(그림 설명 HTML)}
+const GEN={
+add(L){let a,b;if(L===0){a=ri(3,9);b=ri(11-a,9)}else if(L===1){if(Math.random()<.5){const ao=ri(2,9);a=ri(1,8)*10+ao;b=ri(10-ao,9)}else{const at=ri(1,7),bt=ri(1,8-at),ao=ri(1,9),bo=ri(10-ao,9);a=at*10+ao;b=bt*10+bo}}else{const ah=ri(1,4),bh=ri(1,8-ah),at=ri(0,8),bt=ri(0,8-at),ao=ri(1,9),bo=ri(10-ao,9);a=ah*100+at*10+ao;b=bh*100+bt*10+bo}
+const s=a+b;const pic=L===0?`<div class="pair">${dots(a,'#ff6f59')}<b class="op">+</b>${dots(b,'#3fa9dc')}</div>`:`<div class="pair">${blocks(a)}<b class="op">+</b>${blocks(b)}</div>`;
+let ex;if(L===0)ex=`${frames(a,b,'add')}<p>빨간 점 ${a}개에 파란 점 ${10-a}개를 더해 <b>10</b>을 먼저 만들어요. 남은 파란 점은 ${b-(10-a)}개!</p><p class="eq">${a} + ${b} = ${a} + ${10-a} + ${b-(10-a)} = 10 + ${b-(10-a)} = <b>${s}</b></p>`;
+else{const o=a%10+b%10;ex=`<p>일 모형끼리 먼저 더해요: ${a%10} + ${b%10} = ${o}</p>${o>=10?`<p>일 모형이 10개 모이면 <b>십 모형 1개</b>로 바꿔요. 이걸 ‘받아올림’이라고 해요.</p>`:''}${blocks(s)}<p class="eq">${a} + ${b} = <b>${s}</b></p>`}
+return{pic,q:`${a} + ${b} = ?`,opts:numOpts(s,[s-10,s+10,s+1,s-1,s-(L?10:0)+1]),ans:s,ex}},
+sub(L){let a,b;if(L===0){a=ri(11,18);b=ri(a-9,9)}else{const ao=ri(0,8),bo=ri(ao+1,9);if(L===1){if(Math.random()<.5){a=ri(2,9)*10+ao;b=bo}else{const at=ri(3,9),bt=ri(1,at-1);a=at*10+ao;b=bt*10+bo}}else{const ah=ri(3,9),bh=ri(1,ah-1),at=ri(1,9),bt=ri(0,at-1);a=ah*100+at*10+ao;b=bh*100+bt*10+bo}}
+const s=a-b;const pic=L===0?frames(a,0,'sub'):blocks(a);let ex;
+if(L===0)ex=`${frames(a,b,'sub')}<p>${a}개에서 ${b}개를 지워요. 먼저 10이 넘는 ${a-10}개를 지우고, 10에서 ${b-(a-10)}개를 더 지워요.</p><p class="eq">${a} − ${b} = 10 − ${b-(a-10)} = <b>${s}</b></p>`;
+else{const borrow=a%10<b%10;ex=`${borrow?`<p>일 모형 ${a%10}개에서 ${b%10}개를 뺄 수 없어요. 그래서 <b>십 모형 1개를 일 모형 10개</b>로 바꿔요. 이걸 ‘받아내림’이라고 해요.</p>`:''}${L===1?blocksTO(Math.floor(a/10)-(borrow?1:0),a%10+(borrow?10:0),Math.floor(b/10),b%10):''}<p>일의 자리: ${a%10+(borrow?10:0)} − ${b%10} = ${s%10}</p><p class="eq">${a} − ${b} = <b>${s}</b></p>`}
+return{pic,q:`${a} − ${b} = ?`,ask:L===0?'':'수 모형을 보고 계산해요',opts:numOpts(s,[s+10,s-10,s+1,s-1]),ans:s,ex}},
+place(L){const n=L===0?ri(100,399):ri(101,999);const h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;
+if(L===2&&Math.random()<.5){const pos=pickOne([['백',100,h],['십',10,t],['일',1,o]]);return{pic:`<div class="big num">${n}</div>`,q:`숫자 ${pos[2]}${[0,1,3,6,7,8].includes(pos[2])?'은':'는'} 얼마를 나타낼까요?`,ask:`${n}에서 ${pos[0]}의 자리 숫자`,opts:numOpts(pos[2]*pos[1],[pos[2],pos[2]*10,pos[2]*100,pos[2]*1000].filter(v=>v!==pos[2]*pos[1])),ans:pos[2]*pos[1],ex:`<p>${n}은 100이 ${h}개, 10이 ${t}개, 1이 ${o}개예요.</p><p class="eq">${pos[0]}의 자리 숫자 ${pos[2]}는 <b>${pos[2]*pos[1]}</b>을 나타내요.</p>`}}
+return{pic:blocks(n),q:'수 모형이 나타내는 수는?',opts:numOpts(n,[h*100+o*10+t,o*100+t*10+h,n+10,n-10,n+100,n-100]),ans:n,ex:`<p>백 모형 ${h}개 = ${h*100}, 십 모형 ${t}개 = ${t*10}, 일 모형 ${o}개 = ${o}</p><p class="eq">${h*100} + ${t*10} + ${o} = <b>${n}</b></p>`}},
+mul(L){if(L===2&&Math.random()<.6){const a=ri(12,32),b=ri(2,4);const s=a*b,t=Math.floor(a/10)*10,o=a%10;return{pic:`<div class="pair">${blocks(a)}<b class="op">× ${b}</b></div>`,q:`${a} × ${b} = ?`,opts:numOpts(s,[t*b+o,s+10,s-10,s+b]),ans:s,ex:`<p>${a}를 ${t}과 ${o}로 나눠서 각각 곱해요.</p><p class="eq">${t} × ${b} = ${t*b}, ${o} × ${b} = ${o*b}</p><p class="eq">${t*b} + ${o*b} = <b>${s}</b></p>`}}
+const a=L===0?pickOne([2,5,3]):L===1?pickOne([3,4,6]):pickOne([6,7,8,9]),b=ri(2,9),s=a*b;
+return{pic:groups(a,b),q:`${a} × ${b} = ?`,ask:`${a}씩 ${b}묶음은 모두 몇 개일까요?`,opts:numOpts(s,[s+a,s-a,a+b,s+1,s-1]),ans:s,ex:`<p>${a}씩 ${b}번 더하는 것과 같아요.</p><p class="eq">${Array(b).fill(a).join(' + ')} = <b>${s}</b></p><p>${a}단: ${Array.from({length:9},(_,k)=>a*(k+1)).join(', ')}</p>`}},
+div(L){const d=L===0?ri(2,4):ri(2,L===1?6:9),q=ri(2,L===0?6:9),n=d*q;const thing=pickOne(['사탕','딸기','구슬','쿠키']);
+return{pic:candies(n),q:`${n} ÷ ${d} = ?`,ask:`${thing} ${n}개를 ${d}명이 똑같이 나누면 한 명에 몇 개?`,opts:numOpts(q,[q+1,q-1,n-d,d,q+2]),ans:q,ex:`${plates(d,q)}<p>${d}명에게 하나씩 차례로 나눠 주면 한 명에 <b>${q}개</b>씩 돌아가요.</p><p class="eq">${n} ÷ ${d} = <b>${q}</b> (거꾸로 보면 ${d} × ${q} = ${n})</p>`}},
+clock(L){const h=ri(1,12),m=L===0?pickOne([0,30]):L===1?ri(0,11)*5:ri(0,59);const t=(hh,mm)=>`${hh}시${mm?` ${mm}분`:''}`;const ans=t(h,m);
+const o=new Set([ans]);const c=[t(h%12+1,m),t(h,(m+30)%60),t(h===1?12:h-1,m),t(((m/5)|0)||12,h*5%60),t(h,(m+5)%60)];for(const x of shuffle(c))if(o.size<4)o.add(x);let k=1;while(o.size<4)o.add(t(h,(m+5*k++)%60));
+return{pic:clock(h,m),q:'몇 시 몇 분일까요?',opts:shuffle([...o]),ans,ex:`${clock(h,m,1)}<p><b>짧은바늘</b>은 ‘시’를 알려 줘요. 지금 ${h}와 ${h%12+1} 사이에 있으니 <b>${h}시</b>예요.</p><p><b>긴바늘</b>(빨간색)은 ‘분’이에요. 숫자 1은 5분, 2는 10분… 5씩 뛰어 세면 <b>${m}분</b>이에요.</p>`}},
+len(L){if(L===2){const mm=ri(1,3),cm=ri(5,95),ans=mm*100+cm;return{pic:`<div class="big num">${mm} m ${cm} cm</div>`,q:'몇 cm일까요?',opts:numOpts(ans,[mm*10+cm,mm+cm,ans+100,ans-100,mm*1000+cm]),ans,u:' cm',ex:`<p><b>1 m = 100 cm</b>예요.</p><p class="eq">${mm} m = ${mm*100} cm, ${mm*100} + ${cm} = <b>${ans} cm</b></p>`}}
+const a=L===0?0:ri(1,4),len=ri(3,10),b=a+len;return{pic:ruler(a,b),q:'연필의 길이는 몇 cm일까요?',opts:numOpts(len,[a?b:len+2,len+1,len-1,a?a:len-2].filter(v=>v>0)),ans:len,u:' cm',ex:`${ruler(a,b,1)}<p>${a?`연필이 ${a}에서 시작해서 ${b}에서 끝나요. 끝 숫자만 읽으면 안 돼요!`:'0에서 시작하니까 끝의 숫자를 읽으면 돼요.'} 1 cm가 몇 번인지 세어 보면 <b>${len}번</b>이에요.</p><p class="eq">${b} − ${a} = <b>${len} cm</b></p>`}},
+shape(L){const n=pickOne([0,3,4,5,6]);if(L===0||n===0||Math.random()<.4){const opts=shuffle([n,...shuffle([0,3,4,5,6].filter(x=>x!==n)).slice(0,3)]);return{pic:shapePic(n),q:'이 도형의 이름은?',opts:opts.map(x=>SHN[x]),ans:SHN[n],ex:`${shapePic(n,n>0)}<p>${n?`곧은 선(변)이 ${n}개, 뾰족한 점(꼭짓점)이 ${n}개라서 <b>${SHN[n]}</b>이에요.`:'굽은 선으로 둘러싸여 있고 꼭짓점이 없어요. <b>원</b>이에요.'}</p>`}}
+const what=pickOne(['꼭짓점','변']);return{pic:shapePic(n),q:`${what}은 몇 개일까요?`,opts:numOpts(n,[n+1,n-1,n+2]),ans:n,u:'개',ex:`${shapePic(n,1)}<p>번호를 붙이며 세어 봐요. ${what}이 <b>${n}개</b>인 ${SHN[n]}이에요.</p>`}},
+frac(L){const d=L===0?pickOne([2,3,4]):pickOne([3,4,5,6,8]),k=L===0?1:ri(1,d-1);const kind=pickOne(['pie','bar']);const ans=`${k}/${d}`;
+const o=new Set([ans]);for(const x of shuffle([`${d-k}/${d}`,`${k}/${d+1}`,`${Math.min(k+1,d)}/${d}`,`${k}/${d+2}`,`1/${d+1}`]))if(o.size<4)o.add(x);let z=2;while(o.size<4)o.add(`${k}/${d+z++}`);
+return{pic:fracPic(k,d,kind),q:'색칠한 부분은 전체의 얼마일까요?',opts:shuffle([...o]),ans,frac:1,ex:`${fracPic(k,d,kind)}<p>전체를 똑같이 <b>${d}</b>개로 나눈 것 중에 <b>${k}</b>개를 색칠했어요.</p><p class="eq">${fr(k,d)} (${d}분의 ${k})</p>`}}
+};
+function mkMath(id){const L=mlv(id);const qs=Array.from({length:10},()=>GEN[id](L));S.mq={id,L,qs,i:0,score:0,combo:0,earned:0,pick:null,best:0};S.view='math';touch();save();render()}
+const optLabel=(q,v)=>q.frac?fr(...String(v).split('/')):`${v}${q.u||''}`;
+function mathHub(){return`<div class="mhub">${MT.map(t=>{const r=(P.mt||{})[t.id]||{};const L=mlv(t.id);return`<button class="mtile" data-act="mgo" data-id="${t.id}" style="--mc:${t.c}"><span class="mg">${t.g}</span><b>${t.n}</b><span>${t.sub}</span><span class="ml">${LVN[L]} 단계 · 맞힌 문제 ${r.ok||0}개</span></button>`}).join('')}</div>
+<p class="note">문제를 많이 맞히면 단계가 쉬움 → 보통 → 어려움으로 올라가요. 3개 연속으로 맞히면 콤보 보너스 별사탕 3개!</p>`}
+function mathView(){const M=S.mq,t=MTB[M.id];
+if(M.i>=M.qs.length){const n=M.qs.length,s=M.score,st=s===n?3:s>=7?2:s>=4?1:0;
+return`<section class="band"><div class="stage"><div class="qcard result"><h2>${t.n} 끝!</h2><div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
+<div class="gainrow">${charSVG(P.eq,"mini")}<p class="gain">별사탕 +${M.earned}</p></div><p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p><p>가장 긴 콤보: ${M.best}개 연속</p>
+<div class="row" style="justify-content:center"><button class="btn y" data-act="mgo" data-id="${M.id}">한 번 더!</button><button class="btn g" data-act="tab" data-t="study">다른 놀이</button></div></div></div></section>`}
+const q=M.qs[M.i],done=M.pick!=null,right=done&&String(M.pick)===String(q.ans);
+return`<section class="band"><div class="stage">
+<div class="prog"><span>${t.n} · ${LVN[M.L]}</span><div class="tr"><div style="width:${(M.i+(done?1:0))/M.qs.length*100}%"></div></div><span class="combo${M.combo>=2?' hot':''}">콤보 ${M.combo}</span></div>
+<div class="qcard"><div class="ask">${q.ask||'그림을 보고 답을 골라요'}</div><div class="picbox">${q.pic}</div><div class="mq">${q.q}</div>
+<div class="opts">${q.opts.map(v=>{let c='opt mopt';if(done){if(String(v)===String(q.ans))c+=' right';else if(String(v)===String(M.pick))c+=' wrong'}return`<button class="${c}" data-act="mans" data-v="${esc(v)}" ${done?'disabled':''}>${optLabel(q,v)}</button>`}).join('')}</div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?(M.combo>=3&&M.combo%3===0?`콤보 ${M.combo}! 보너스 별사탕 +3`:'딩동댕! 맞았어요'):`아쉬워요! 정답은 ${optLabel(q,q.ans)}`}</h3><p class="jua" style="margin:4px 0 8px;color:var(--mute)">그림으로 이해하기</p><div class="expl">${q.ex}</div></div>
+<button class="btn y next" data-act="mnext">${M.i+1<M.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}
+</div></div></section>`}
+function mathAnswer(v){const M=S.mq,q=M.qs[M.i];if(M.pick!=null)return;M.pick=v;const ok=String(v)===String(q.ans);P.mt=P.mt||{};const r=P.mt[M.id]||(P.mt[M.id]={c:0,ok:0});
+if(ok){M.score++;M.combo++;M.best=Math.max(M.best,M.combo);r.c++;r.ok++;P.stars++;const before=P.earned;earn(2);M.earned+=2;if(M.combo%3===0){earn(3);M.earned+=3}}else{M.combo=0;r.c=Math.max(0,r.c-1)}
+if(M.i===M.qs.length-1){const D=daily();D.math=(D.math||0)+1;checkDone()}touch();save();render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+
+// 영어 놀이
+function englishHTML(){const t=todayWord();return`<section class="band"><div class="wrap">
+<article class="today encard"><div class="lbl">Today’s word ${chip(t)}</div><div class="word" lang="en" style="font-size:clamp(34px,7vw,52px)">${t.en} ${spk(t,'en')}</div><p class="engl" lang="en">${t.enx}</p><p class="mean">우리말로는 <b class="jua" style="font-size:24px">${t.w}</b> · ${t.m}</p>${exBox(t,1)}</article>
+<h2 style="margin-top:24px">영어 놀이</h2><div class="modes">
+<button class="mode" data-act="encards"><div class="bar" style="background:var(--sun)"></div><b>영어 카드</b><span>영어 표현을 보고 우리말 뜻을 떠올려요. 뒤집으면 정답과 예문이 나와요.</span></button>
+<button class="mode" data-act="quiz" data-m="en"><div class="bar" style="background:#8a76e0"></div><b>영어 짝꿍</b><span>우리말과 영어 표현을 짝지어요.</span></button>
+<button class="mode tts-only" data-act="quiz" data-m="listen"><div class="bar" style="background:#25a98f"></div><b>듣고 고르기</b><span>영어를 듣고 알맞은 우리말을 골라요. 소리를 켜 주세요!</span></button>
+</div><p class="note">‘국어’에서 고른 주제가 영어 놀이에도 똑같이 적용돼요.</p></div></section>`}
 function render(keepFocus){
 if(!P.me&&S.view!=='start')S.view='start';
 document.querySelector('.top .home').hidden=['home','start','closet','rank'].includes(S.view);updCoins();
-{const tb=document.getElementById('tabs');tb.hidden=S.view==='start';const cur=S.view==='home'?S.tab:S.view==='closet'||S.view==='rank'?S.view:(S.q&&S.view==='quiz'&&S.q.m==='daily')||(S.view==='cards'&&S.fc&&S.fc.daily)?'quest':S.view==='quiz'&&S.q&&S.q.m==='surprise'?'pet':'words';for(const x of tb.children)x.setAttribute('aria-current',x.dataset.t===cur?'page':'false')}
+{const tb=document.getElementById('tabs');tb.hidden=S.view==='start';const cur=S.view==='home'?S.tab:S.view==='closet'||S.view==='rank'?S.view:(S.q&&S.view==='quiz'&&S.q.m==='daily')||(S.view==='cards'&&S.fc&&S.fc.daily)?'quest':S.view==='quiz'&&S.q&&S.q.m==='surprise'?'pet':'study';for(const x of tb.children)x.setAttribute('aria-current',x.dataset.t===cur?'page':'false')}
 if(S.view==='start'){app.innerHTML=startView();return}
 if(S.view==='closet'){app.innerHTML=closetView();return}
 if(S.view==='rank'){app.innerHTML=rankView();return}
+if(S.view==='math'){app.innerHTML=mathView();return}
 if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 }
 function seeCard(){if(!S.fc||!S.fc.daily)return;const D=daily();const id=S.fc.list[S.fc.i].id;if(!D.seen.includes(id)){D.seen.push(id);touch();checkDone();save()}}
@@ -837,13 +985,20 @@ function openCards(list,i){S.fc={list,i,flip:false};go('cards')}
 const hasSS=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
 if(hasSS)document.body.classList.add('tts');
 function ssSay(text,en){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=en?'en-US':'ko-KR';u.rate=en?.9:.85;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(en?'en':'ko'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
-async function say(w,f){const en=f==='ee'||f==='ee2';const text={w:w.w,ex:plain(w.ex),ex2:plain(w.ex2),ee:w.ee,ee2:w.ee2}[f]||w.w;
+function autoListen(){const Q=S.q;if(S.view==='quiz'&&Q&&Q.m==='listen'&&Q.qs[Q.i])say(Q.qs[Q.i].w,'en')}
+async function say(w,f){const en=f==='ee'||f==='ee2'||f==='en';const text={w:w.w,ex:plain(w.ex),ex2:plain(w.ex2),ee:w.ee,ee2:w.ee2,en:w.en}[f]||w.w;
 if(tts){try{await tts.speak(text,{language:en?'en':'ko',rate:f==='w'?.85:.95});return}catch(e){}}
 if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
-if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;go('home')}return}
+if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub='math';go('home')}return}
+if(a==='qmath'){S.tab='study';S.sub='math';go('home');return}
+if(a==='sub'){S.sub=b.dataset.s;render();return}
+if(a==='mgo'){mkMath(b.dataset.id);window.scrollTo(0,0);return}
+if(a==='mans'){mathAnswer(b.dataset.v);return}
+if(a==='mnext'){S.mq.i++;S.mq.pick=null;render();window.scrollTo(0,0);return}
+if(a==='encards'){S.fc={list:pool(),i:0,flip:false,en:true};go('cards');return}
 if(a==='home')go('home');
 else if(a==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}
 else if(a==='slot'){S.slot=b.dataset.s;S.msg='';render()}
@@ -865,13 +1020,13 @@ else if(a==='dquiz'){mkDailyQuiz();window.scrollTo(0,0)}
 else if(a==='dn'){P.dn=+b.dataset.n;fitDaily();save();render()}
 else if(a==='cardAt'){const w=WORDS[+b.dataset.i];const l=S.view==='list'?pool():WORDS;openCards(l,Math.max(0,l.indexOf(w)))}
 else if(a==='list'){S.find='';go('list')}
-else if(a==='quiz'){mkQuiz(b.dataset.m);window.scrollTo(0,0)}
+else if(a==='quiz'){mkQuiz(b.dataset.m);window.scrollTo(0,0);autoListen()}
 else if(a==='flip'){S.fc.flip=!S.fc.flip;seeCard();render()}
 else if(a==='fcPrev'){S.fc.i=(S.fc.i-1+S.fc.list.length)%S.fc.list.length;S.fc.flip=false;render()}
 else if(a==='fcNext'){S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
 else if(a==='fcMark'){seeCard();rec(S.fc.list[S.fc.i].id,b.dataset.ok==='1',false);S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
 else if(a==='ans'){const q=S.q.qs[S.q.i];if(q.pick>=0)return;q.pick=+b.dataset.k;const ok=q.opts[q.pick]===q.w;if(ok)S.q.score++;rec(q.w.id,ok,true);render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
-else if(a==='qNext'){S.q.i++;render();window.scrollTo(0,0)}
+else if(a==='qNext'){S.q.i++;render();window.scrollTo(0,0);autoListen()}
 else if(a==='reset'){S.reset=true;render()}
 else if(a==='resetNo'){S.reset=false;render()}
 else if(a==='resetYes'){P=blankP();S.reset=false;save();render()}
