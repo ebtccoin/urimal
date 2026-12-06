@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .lbl{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:14px;background:var(--soft);color:var(--ink)}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.word.long{font-size:clamp(30px,6.5vw,44px)!important;line-height:1.2}
 .word{font-family:Jua;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:6px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mean{font-size:19px;margin:6px 0 10px}
 .ex{background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0}
@@ -117,6 +118,26 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
 .fcnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .fcnav .btn{padding:0 6px;font-size:17px}
 .lv{display:inline-flex;gap:2px}.lv svg{width:18px;height:18px}
+/* 퀘스트 */
+.quest{background:linear-gradient(var(--soft),var(--bg))}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.qhead h2{margin:0}
+.week{display:flex;gap:6px}.day{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mute)}
+.day i{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;color:#fff;fill:currentColor}
+.day.on i{background:var(--coral);border:0}.day.on i svg{width:20px;height:20px}.day.now{color:var(--ink);font-weight:700}
+.qsub{margin:10px 0 14px}
+.qlist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qi{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.qi>div{flex:1;display:grid}.qi b{font-family:Jua;font-weight:400;font-size:21px}.qi span{font-size:15px;color:var(--mute)}
+.qi .ck{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-family:Jua;font-size:20px;color:#fff}
+.qi.ok{border-color:var(--ok)}.qi.ok .ck{background:var(--ok);border-color:var(--ok)}.qi em{font-style:normal;color:var(--ok);font-family:Jua;font-size:18px}
+.qi .btn{flex:none}
+.dn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:15px}
+.dn button{border-radius:999px;padding:0 14px;border:2px solid var(--line);background:var(--card);font-size:15px}
+.dn button[aria-pressed=true]{background:var(--lake2);border-color:var(--lake2);color:#fff}
+.stamp{margin:14px auto;width:180px;height:180px;border-radius:50%;border:6px double var(--coral);color:var(--coral);display:grid;place-content:center;font-family:Jua;font-size:24px;line-height:1.2;transform:rotate(-8deg);animation:pop .5s ease-out}
+.stamp small{display:block;font-size:15px}
+@keyframes pop{0%{transform:scale(1.6) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}}
 /* 도감 */
 .search{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -132,7 +153,7 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
 <main id="app"><div class="band">낱말 보물을 준비하고 있어요…</div></main>
 <script>
 {
-const CATS={snd:{n:'소리 흉내말',c:'#ff8a5b'},look:{n:'모양 흉내말',c:'#f2b400'},move:{n:'움직임 흉내말',c:'#3fa9dc'},mind:{n:'마음·기분',c:'#e0679f'},nat:{n:'자연·날씨',c:'#25a98f'},etc:{n:'알쏭달쏭 낱말',c:'#8a76e0'}};
+const CATS={snd:{n:'소리 흉내말',c:'#ff8a5b'},look:{n:'모양 흉내말',c:'#f2b400'},move:{n:'움직임 흉내말',c:'#3fa9dc'},mind:{n:'마음·기분',c:'#e0679f'},nat:{n:'자연·날씨',c:'#25a98f'},etc:{n:'알쏭달쏭 낱말',c:'#8a76e0'},idiom:{n:'관용어',c:'#d4613a'}};
 // [낱말, 주제, 뜻, 예문({ }=빈칸), 영어(짧게|풀이), 영어 예문, 알아 두기]
 const RAW=[
 ['바스락','snd','마른 잎이나 종이를 밟거나 만질 때 나는 가벼운 소리','가을 숲길을 걸으니 낙엽이 {바스락} 소리를 냈어요.','rustle|the light, crunchy sound of dry leaves or paper','Dry leaves rustled under my feet.'],
@@ -387,9 +408,109 @@ const EX2={
 '단잠':['낮에 신나게 뛰어놀았더니 밤에 {단잠}을 잤어요.','I played hard all day, so I slept sweetly all night.']
 };
 
-const ALL=RAW.map(a=>{const e=EX2[a[0]]||['',''];return[...a.slice(0,6),a[6]||'',e[0],e[1]]}).concat(MORE);
+// 관용어: [관용어, 'idiom', 뜻, 예문1, 영어(짧게|풀이), 영어 예문1, 팁, 예문2, 영어 예문2]
+const IDIOMS=[
+['발이 넓다','idiom','아는 사람이 많다','우리 엄마는 {발이 넓}어서 동네 사람을 다 알아요.','know lots of people|having many friends and acquaintances','My mom knows lots of people, so she knows everyone in the neighborhood.','진짜 발 크기가 아니라, 아는 사람이 많다는 뜻이에요.','반장은 {발이 넓}어서 다른 반에도 친구가 많아요.','Our class president knows lots of people, even in other classes.'],
+['손이 크다','idiom','음식이나 물건을 아끼지 않고 넉넉하게 쓰다','할머니는 {손이 크}셔서 떡을 잔뜩 만드셨어요.','generous|always making or giving plenty','Grandma is so generous that she made loads of rice cakes.','','이모는 {손이 크}니까 김밥을 많이 싸 오실 거예요.','My aunt always makes plenty, so she’ll bring lots of gimbap.'],
+['간이 크다','idiom','겁이 없고 아주 대담하다','혼자 귀신의 집에 들어가다니 {간이 크}구나!','brave, bold|not easily scared','You went into the haunted house alone? You’re so brave!','','동생은 {간이 크}게 높은 미끄럼틀도 혼자 타요.','My little brother bravely goes down the tall slide all by himself.'],
+['간이 콩알만 해지다','idiom','몹시 무서워서 겁이 나다','놀이기구가 높이 올라가니 {간이 콩알만 해지}는 것 같았어요.','scared stiff|so scared you feel tiny','When the ride went up high, I was scared stiff.','','혼날까 봐 {간이 콩알만 해지}는 기분이었어요.','I was scared stiff that I would get scolded.'],
+['눈이 높다','idiom','좋은 것만 찾을 만큼 보는 수준이 높다','언니는 {눈이 높}아서 아무 옷이나 안 사요.','have high standards|picky about choosing things','My sister has high standards, so she doesn’t buy just any clothes.','','형은 {눈이 높}아서 마음에 드는 운동화를 못 찾았어요.','My brother is so picky that he couldn’t find sneakers he liked.'],
+['귀가 얇다','idiom','남의 말을 쉽게 믿고 따르다','동생은 {귀가 얇}아서 친구 말을 금방 믿어요.','easily persuaded|believing whatever others say','My little brother is easily persuaded and believes his friends right away.','','{귀가 얇}으면 광고만 보고 물건을 사게 돼요.','If you’re easily persuaded, you buy things just because of ads.'],
+['입이 무겁다','idiom','말수가 적고 비밀을 잘 지키다','내 짝꿍은 {입이 무겁}기 때문에 비밀을 말해도 돼요.','can keep a secret|never telling other people’s secrets','My deskmate can keep a secret, so I can tell her anything.','반대말: 입이 가볍다','{입이 무겁}고 믿음직한 친구가 좋아요.','I like friends who keep secrets and can be trusted.'],
+['입이 가볍다','idiom','말이 많고 비밀을 잘 지키지 못하다','{입이 가볍}게 굴면 친구들이 비밀을 말해 주지 않아요.','have a big mouth|can’t keep secrets','If you have a big mouth, friends won’t tell you their secrets.','반대말: 입이 무겁다','동생은 {입이 가볍}다고 놀림을 받았어요.','My brother got teased for not keeping secrets.'],
+['손이 빠르다','idiom','일하는 솜씨가 날쌔고 빠르다','엄마는 {손이 빠르}셔서 금방 저녁을 차리셨어요.','quick with your hands|working fast and well','Mom is so quick that she made dinner in no time.','','짝꿍은 {손이 빠르}게 종이접기를 해요.','My deskmate folds origami really quickly.'],
+['손이 많이 가다','idiom','만들거나 돌보는 데 품이 많이 들다','김밥은 {손이 많이 가}는 음식이에요.','take a lot of work|needing lots of care and effort','Gimbap is a food that takes a lot of work.','','아기는 {손이 많이 가}지만 정말 귀여워요.','Babies take a lot of work, but they are so cute.'],
+['눈코 뜰 새 없다','idiom','정신을 차릴 수 없을 만큼 몹시 바쁘다','이삿날 엄마 아빠는 {눈코 뜰 새 없}이 바쁘셨어요.','busy as a bee|too busy to even blink','On moving day, Mom and Dad were busy as bees.','','명절에 할머니는 {눈코 뜰 새 없}으셨어요.','During the holiday, Grandma didn’t have a moment to rest.'],
+['귀에 못이 박히다','idiom','같은 말을 너무 여러 번 들어서 지겹다','‘손 씻어라’는 말을 {귀에 못이 박히}도록 들었어요.','heard it a million times|hearing the same thing over and over','I’ve heard “wash your hands” a million times.','','엄마 잔소리를 {귀에 못이 박히}게 들었어요.','I’ve heard Mom’s reminders so often I know them by heart.'],
+['귀가 따갑다','idiom','소리가 너무 크거나, 같은 말을 너무 많이 들어 귀가 아플 지경이다','매미 소리에 {귀가 따갑}네요.','ears hurting|so loud or repeated that it hurts to hear','The cicadas are so loud that my ears hurt.','','칭찬을 {귀가 따갑}게 들어서 쑥스러웠어요.','I heard so much praise that I felt shy.'],
+['발 벗고 나서다','idiom','어떤 일에 적극적으로 나서다','친구가 이사할 때 반 친구들이 {발 벗고 나서}서 도왔어요.','jump in to help|eagerly stepping up','When our friend moved, our classmates jumped in to help.','','아빠는 동네 일이라면 {발 벗고 나서}세요.','Dad always steps up to help with neighborhood work.'],
+['손을 놓다','idiom','하던 일을 그만두거나 잠시 멈추다','게임에 빠져서 숙제에서 {손을 놓}았어요.','stop working|quitting or pausing what you were doing','I got hooked on games and stopped doing my homework.','','잠깐 {손을 놓}고 쉬었다 하자.','Let’s stop for a bit and take a break.'],
+['손꼽아 기다리다','idiom','날짜를 손가락으로 세며 몹시 기다리다','내 생일을 {손꼽아 기다리}고 있어요.','count down the days|waiting eagerly for a day to come','I’m counting down the days to my birthday.','','동생은 크리스마스를 {손꼽아 기다리}며 달력에 표시해요.','My sister marks the calendar, counting down to Christmas.'],
+['눈이 빠지게 기다리다','idiom','몹시 애타게 오래 기다리다','택배가 오기를 {눈이 빠지게 기다리}고 있어요.','wait and wait|waiting so long and eagerly','I’ve been waiting and waiting for the package.','','강아지가 {눈이 빠지게 기다리}다가 내가 오자 꼬리를 흔들었어요.','The puppy waited and waited, then wagged its tail when I came home.'],
+['배꼽을 잡다','idiom','너무 우스워서 배를 움켜잡고 크게 웃다','삼촌 이야기에 모두 {배꼽을 잡}고 웃었어요.','laugh your head off|laughing very, very hard','Everyone laughed their heads off at Uncle’s story.','','개그 프로그램을 보며 {배꼽을 잡}았어요.','I laughed my head off watching the comedy show.'],
+['가슴이 철렁하다','idiom','깜짝 놀라 가슴이 내려앉는 듯하다','동생이 안 보여서 {가슴이 철렁}했어요.','your heart sinks|a sudden jolt of fear','My heart sank when I couldn’t see my little brother.','','컵이 떨어지는 순간 {가슴이 철렁}했어요.','My heart sank the moment the cup fell.'],
+['가슴이 뜨끔하다','idiom','잘못한 것이 마음에 찔리다','거짓말한 게 생각나서 {가슴이 뜨끔}했어요.','feel a pang of guilt|your conscience pricks you','I felt a pang of guilt when I remembered my lie.','','엄마가 ‘누가 그랬니?’ 하셔서 {가슴이 뜨끔}했어요.','When Mom asked, “Who did this?”, I felt a pang of guilt.'],
+['입이 떡 벌어지다','idiom','몹시 놀라거나 감탄하다','{입이 떡 벌어지}게 큰 생일 케이크였어요.','jaw-dropping|so amazing your mouth falls open','It was a jaw-droppingly big birthday cake.','','불꽃놀이가 {입이 떡 벌어지}게 멋졌어요.','The fireworks were jaw-droppingly beautiful.'],
+['눈이 휘둥그레지다','idiom','놀라거나 신기해서 눈이 크고 둥그렇게 되다','커다란 공룡 뼈를 보고 {눈이 휘둥그레지}며 놀랐어요.','eyes go wide|staring in surprise','My eyes went wide when I saw the huge dinosaur bones.','','마술을 보던 동생의 {눈이 휘둥그레지}는 걸 봤어요.','I saw my little brother’s eyes go wide at the magic trick.'],
+['머리를 맞대다','idiom','함께 의논하려고 서로 모이다','우리 모둠은 {머리를 맞대}고 문제를 풀었어요.','put your heads together|thinking about a problem as a team','Our group put our heads together to solve the problem.','','가족이 {머리를 맞대}고 여행 계획을 세웠어요.','My family put our heads together to plan a trip.'],
+['머리를 굴리다','idiom','머리를 써서 좋은 방법을 생각해 내다','{머리를 굴리}다가 좋은 생각이 났어요.','rack your brain|thinking hard for an idea','I racked my brain and came up with a good idea.','','숨바꼭질에서 {머리를 굴리}며 숨을 곳을 찾았어요.','In hide-and-seek, I thought hard to find a hiding spot.'],
+['머리를 식히다','idiom','복잡하거나 흥분된 마음을 가라앉히다','{머리를 식히}러 잠깐 산책을 나갔어요.','clear your head|calming down and resting your mind','I went for a short walk to clear my head.','','잠깐 {머리를 식히}고 다시 문제를 풀어 봐요.','Clear your head for a moment and try the problem again.'],
+['손발이 맞다','idiom','함께 일할 때 마음과 행동이 잘 맞다','짝꿍과 {손발이 맞}아서 만들기를 빨리 끝냈어요.','work well together|being a good team','My partner and I worked well together, so we finished the craft quickly.','','우리 팀은 {손발이 맞}지 않아 줄다리기에서 졌어요.','Our team didn’t work well together and lost the tug-of-war.'],
+['코가 납작해지다','idiom','잘난 척하다가 기가 죽거나 창피를 당하다','자랑하던 형이 게임에 지고 {코가 납작해지}고 말았어요.','be put in your place|feeling humbled after bragging','My brother bragged, lost the game, and was put in his place.','','잘난 척하다가 {코가 납작해지}는 일이 생겼어요.','I showed off and then got put in my place.'],
+['콧대가 높다','idiom','잘난 체하며 뽐내는 태도가 있다','그 고양이는 {콧대가 높}아서 아무한테나 가지 않아요.','stuck-up|acting proud and better than others','That cat is stuck-up and won’t go to just anyone.','','상을 받았다고 {콧대가 높}아지면 안 돼요.','Don’t get stuck-up just because you won a prize.'],
+['시치미를 떼다','idiom','하고도 안 한 척, 알고도 모르는 척하다','과자를 먹고도 동생이 {시치미를 떼}요.','play innocent|pretending you didn’t do it','My brother ate the snack but is playing innocent.','‘시치미’는 옛날 매의 꽁지에 단 이름표예요.','강아지가 신발을 물어뜯고 {시치미를 떼}고 앉아 있어요.','The puppy chewed my shoe and is sitting there playing innocent.'],
+['오리발을 내밀다','idiom','잘못을 하고도 엉뚱하게 딴소리하며 아니라고 하다','꽃병을 깨 놓고 동생이 {오리발을 내밀}었어요.','deny it|claiming you didn’t do what you did','My brother broke the vase and then denied it.','','증거가 있는데도 {오리발을 내밀}면 안 돼요.','You shouldn’t deny it when there is proof.'],
+['꼬리를 내리다','idiom','상대에게 기가 꺾여 물러서다','큰소리치던 형이 아빠 말씀에 {꼬리를 내리}고 조용해졌어요.','back down|giving in and going quiet','My brother had been loud, but he backed down when Dad spoke.','','큰 개가 짖자 작은 개가 {꼬리를 내리}고 물러났어요.','When the big dog barked, the small dog backed down.'],
+['꼬리에 꼬리를 물다','idiom','계속 이어져 끊이지 않다','궁금한 게 {꼬리에 꼬리를 물}고 생겨요.','one after another|things that keep coming without end','Questions keep popping up, one after another.','','차들이 {꼬리에 꼬리를 물}고 길게 서 있어요.','Cars are lined up one after another.'],
+['하늘의 별 따기','idiom','무엇을 얻거나 이루기가 매우 어려움','인기 있는 공연표를 구하기는 {하늘의 별 따기}예요.','nearly impossible|as hard as picking a star from the sky','Getting tickets to the popular show is nearly impossible.','','주말 놀이공원에서 의자에 앉기는 {하늘의 별 따기}였어요.','Finding a seat at the amusement park on the weekend was nearly impossible.'],
+['그림의 떡','idiom','보기만 하고 실제로 가질 수 없는 것','진열장 속 케이크는 나에게 {그림의 떡}이에요.','pie in the sky|something you can see but can’t have','The cake in the display case is pie in the sky for me.','','다이어트 중인 아빠에게 치킨은 {그림의 떡}이에요.','For Dad, who is on a diet, fried chicken is something he can’t have.'],
+['파김치가 되다','idiom','몹시 지쳐서 기운이 하나도 없다','하루 종일 놀이공원에서 놀아서 {파김치가 되}었어요.','dead tired|as limp as wilted green onions','After playing at the amusement park all day, I was dead tired.','','운동회가 끝나고 모두 {파김치가 되}어 집에 갔어요.','After sports day, we all went home dead tired.'],
+['쥐 죽은 듯','idiom','매우 조용한 모양','선생님이 들어오시자 교실이 {쥐 죽은 듯} 조용해졌어요.','quiet as a mouse|completely silent','When the teacher came in, the classroom went quiet as a mouse.','','아기가 자는 동안 {쥐 죽은 듯} 조용히 있었어요.','While the baby slept, I stayed quiet as a mouse.'],
+['손을 들다','idiom','자기 힘으로 안 되어 포기하다','너무 어려운 퍼즐이라 결국 {손을 들}었어요.','give up|admitting you can’t do it','It was such a hard puzzle that I finally gave up.','','형은 동생 고집에 {손을 들}고 말았어요.','My brother finally gave in to his little sister’s stubbornness.'],
+['손에 땀을 쥐다','idiom','아슬아슬해서 몹시 긴장되다','축구 결승전을 {손에 땀을 쥐}고 보았어요.','on the edge of your seat|so tense your hands get sweaty','I watched the soccer final on the edge of my seat.','','{손에 땀을 쥐}게 하는 이어달리기였어요.','It was a relay race that kept us on the edge of our seats.'],
+['눈에 넣어도 아프지 않다','idiom','너무너무 귀엽고 사랑스럽다','할머니는 손주들이 {눈에 넣어도 아프지 않}다고 하세요.','the apple of your eye|loved very, very much','Grandma says her grandkids are the apple of her eye.','','아빠에게 막내는 {눈에 넣어도 아프지 않}은 딸이에요.','My youngest sister is the apple of Dad’s eye.'],
+['눈 깜짝할 사이','idiom','아주 짧은 순간','아이스크림이 {눈 깜짝할 사이}에 녹았어요.','in the blink of an eye|very, very quickly','The ice cream melted in the blink of an eye.','','방학이 {눈 깜짝할 사이}에 지나갔어요.','Vacation went by in the blink of an eye.'],
+['눈을 붙이다','idiom','잠을 자다','차 안에서 잠깐 {눈을 붙이}세요.','catch some sleep|taking a short nap','Catch a quick nap in the car.','','아빠는 소파에서 잠깐 {눈을 붙이}셨어요.','Dad took a short nap on the sofa.'],
+['귀를 기울이다','idiom','남의 말이나 소리를 주의 깊게 듣다','선생님 말씀에 {귀를 기울이}세요.','listen carefully|paying close attention to what you hear','Listen carefully to the teacher.','','숲속에서 새소리에 {귀를 기울이}며 걸었어요.','I walked through the forest, listening carefully to the birds.'],
+['눈살을 찌푸리다','idiom','마음에 들지 않아 얼굴을 찡그리다','남에게 {눈살을 찌푸리}게 하는 행동은 하지 말아요.','frown|making a face because you don’t like something','Don’t do things that make others frown.','','쓰레기를 버리는 모습에 사람들이 {눈살을 찌푸리}며 지나갔어요.','People frowned as they walked past someone littering.'],
+['혀를 내두르다','idiom','몹시 놀라서 감탄하다','동생의 그림 솜씨에 어른들도 {혀를 내두르}며 감탄했어요.','be amazed|so impressed you can hardly speak','Even the adults were amazed by my brother’s drawing.','','친구의 줄넘기 실력에 모두 {혀를 내두르}며 박수를 쳤어요.','Everyone was amazed at my friend’s jump rope skills and clapped.'],
+['어깨가 무겁다','idiom','맡은 책임이 커서 마음에 부담이 되다','반장이 되니 {어깨가 무겁}게 느껴졌어요.','feel the weight of responsibility|having an important job to do','When I became class president, I felt the weight of responsibility.','','동생을 돌보는 날은 {어깨가 무겁}지만 뿌듯해요.','Looking after my brother is a big job, but it makes me proud.'],
+['어깨가 으쓱하다','idiom','뽐내고 싶을 만큼 기분이 좋아지다','칭찬을 받고 {어깨가 으쓱}했어요.','puff up with pride|feeling proud and pleased','I puffed up with pride when I was praised.','','백 점을 받은 짝꿍의 {어깨가 으쓱}해졌어요.','My deskmate who got 100 points puffed up with pride.'],
+['마음을 졸이다','idiom','걱정이 되어 초조해하다','수술 받는 강아지를 {마음을 졸이}며 기다렸어요.','worry anxiously|waiting nervously','We waited anxiously while our dog had surgery.','','발표 순서를 기다리며 {마음을 졸이}고 있었어요.','I was worrying while I waited for my turn to present.'],
+['마음을 먹다','idiom','무엇을 하겠다고 결심하다','매일 책을 읽기로 {마음을 먹}었어요.','make up your mind|deciding firmly to do something','I made up my mind to read every day.','','단단히 {마음을 먹}고 수영을 배우기 시작했어요.','I made up my mind and started learning to swim.'],
+['마음이 놓이다','idiom','걱정이 사라지고 편안해지다','동생이 무사히 왔다니 {마음이 놓이}네요.','feel relieved|no longer worried','I’m relieved that my brother got home safely.','','엄마 목소리를 들으니 {마음이 놓이}기 시작했어요.','Hearing Mom’s voice, I started to feel relieved.'],
+['마음이 굴뚝같다','idiom','무엇을 하고 싶은 마음이 아주 간절하다','놀러 나가고 싶은 {마음이 굴뚝같}았어요.','really, really want to|wishing for something very much','I really, really wanted to go out and play.','','강아지를 키우고 싶은 {마음이 굴뚝같}아요.','I really, really want to have a puppy.'],
+['얼굴이 두껍다','idiom','부끄러움을 모르고 뻔뻔하다','{얼굴이 두껍}게 또 새치기를 했어요.','shameless|not embarrassed even when you should be','He shamelessly cut in line again.','','남의 간식을 몰래 먹다니 {얼굴이 두껍}구나.','Secretly eating someone else’s snack? How shameless!'],
+['낯이 뜨겁다','idiom','남 보기에 부끄럽다','넘어지는 걸 친구들이 다 봐서 {낯이 뜨겁}고 창피했어요.','blush with embarrassment|feeling your face burn with shame','Everyone saw me fall, and my face burned with embarrassment.','','칭찬을 너무 많이 들으니 {낯이 뜨겁}네요.','So much praise makes me blush.'],
+['비행기를 태우다','idiom','남을 지나치게 칭찬해 주다','삼촌이 나를 천재라고 {비행기를 태우}셨어요.','butter someone up|praising someone too much','My uncle buttered me up, calling me a genius.','','그렇게 {비행기를 태우}면 쑥스러워요.','It makes me shy when you praise me that much.'],
+['입에 침이 마르다','idiom','남을 몹시 칭찬하다','할머니는 내 그림을 {입에 침이 마르}도록 칭찬하셨어요.','praise to the skies|praising again and again','Grandma praised my drawing to the skies.','','선생님께서 우리 반을 {입에 침이 마르}게 칭찬하셨어요.','Our teacher praised our class to the skies.'],
+['바람을 맞다','idiom','만나기로 한 사람이 오지 않아 헛걸음하다','친구가 안 와서 {바람을 맞}았어요.','be stood up|the other person doesn’t show up','My friend didn’t come, so I was stood up.','','놀이터에서 한참 기다렸는데 {바람을 맞}고 말았어요.','I waited at the playground for ages, but I was stood up.'],
+['바람을 쐬다','idiom','기분을 바꾸려고 밖에 나가 다니다','주말에 가족과 공원으로 {바람을 쐬}러 갔어요.','get some fresh air|going out to refresh yourself','On the weekend, my family went to the park for some fresh air.','','답답해서 잠깐 {바람을 쐬}고 올게요.','I feel stuffy, so I’ll go get some fresh air.'],
+['날개 돋친 듯','idiom','물건이 아주 빨리 팔려 나가는 모양','붕어빵이 {날개 돋친 듯} 팔렸어요.','sell like hotcakes|selling out very fast','The fish-shaped buns sold like hotcakes.','','우리 반 바자회 쿠키가 {날개 돋친 듯} 팔려 나갔어요.','Our class’s cookies sold like hotcakes at the bazaar.'],
+['물 쓰듯','idiom','돈이나 물건을 아끼지 않고 마구 쓰는 모양','용돈을 {물 쓰듯} 쓰면 금방 없어져요.','spend like water|using things up without care','If you spend your allowance like water, it will be gone quickly.','','색종이를 {물 쓰듯} 하면 금방 떨어져요.','If you use colored paper like water, it will run out quickly.'],
+['김이 새다','idiom','흥이 깨져 싱거워지다','깜짝 파티를 들켜서 {김이 새}고 말았어요.','fall flat|losing all the fun or excitement','The surprise party was found out, and it fell flat.','','범인을 미리 알려 주면 {김이 새}잖아!','If you tell me who did it, it ruins the fun!'],
+['찬물을 끼얹다','idiom','잘되어 가는 분위기를 갑자기 흐리다','신나게 노는데 갑자기 비가 와서 {찬물을 끼얹}은 것 같았어요.','put a damper on|spoiling a happy mood','We were having fun, but the sudden rain put a damper on it.','','친구들이 즐거울 때 {찬물을 끼얹}는 말은 하지 마세요.','Don’t say things that spoil your friends’ fun.'],
+['입에 맞다','idiom','음식이 입맛에 맞다','이 반찬은 {입에 맞}아서 자꾸 먹게 돼요.','suit your taste|food you like','This side dish suits my taste, so I keep eating it.','','새로 산 과자가 {입에 맞}지 않았어요.','The new snack wasn’t to my taste.'],
+['군침을 흘리다','idiom','몹시 먹고 싶어 하다','강아지가 고기를 보고 {군침을 흘리}고 있어요.','drool over|wanting to eat something badly','The dog is drooling over the meat.','','빵집 앞에서 {군침을 흘리}며 서 있었어요.','I stood in front of the bakery, drooling.'],
+['간에 기별도 안 가다','idiom','먹은 양이 너무 적어 먹은 것 같지도 않다','과자 하나로는 {간에 기별도 안 가}요.','barely a bite|so little food you hardly notice it','One cookie is barely a bite.','','배가 너무 고파서 우유 한 잔으로는 {간에 기별도 안 가}네요.','I’m so hungry that one glass of milk is barely anything.'],
+['배가 아프다','idiom','남이 잘되는 것을 보고 샘이 나다','친구가 새 자전거를 샀다고 {배가 아프}면 안 돼요.','be jealous|feeling envious of someone','You shouldn’t be jealous because your friend got a new bike.','진짜 배가 아픈 게 아니라 질투가 난다는 뜻이에요.','형이 칭찬받는 걸 보니 괜히 {배가 아프}더라고요.','Seeing my brother get praised made me a little jealous.'],
+['발목을 잡다','idiom','어떤 일이 붙잡고 늘어져 다른 것을 못 하게 하다','숙제가 {발목을 잡}아서 놀러 나가지 못했어요.','hold you back|stopping you from doing something','Homework held me back from going out to play.','','감기가 {발목을 잡}아 소풍에 못 갔어요.','A cold kept me from going on the picnic.'],
+['발이 묶이다','idiom','어떤 사정 때문에 움직이지 못하게 되다','눈이 많이 와서 {발이 묶이}는 바람에 집에 있었어요.','be stuck|unable to go anywhere','Heavy snow kept us stuck at home.','','비행기가 뜨지 못해 공항에 {발이 묶이}고 말았어요.','The plane couldn’t take off, so we were stuck at the airport.'],
+['발등에 불이 떨어지다','idiom','일이 몹시 급하게 닥치다','{발등에 불이 떨어지}고 나서야 숙제를 시작했어요.','crunch time|when something suddenly becomes urgent','I only started my homework when it became super urgent.','','방학 마지막 날 {발등에 불이 떨어지}자 일기를 몰아 썼어요.','On the last day of vacation, I rushed to write all my diary entries.'],
+['발을 동동 구르다','idiom','몹시 안타깝거나 급해서 발을 구르다','버스를 놓칠까 봐 {발을 동동 구르}며 기다렸어요.','stamp your feet anxiously|being very impatient or worried','I stamped my feet anxiously, afraid I’d miss the bus.','','잃어버린 열쇠를 찾으며 {발을 동동 구르}고 있었어요.','I was stamping my feet as I searched for the lost key.'],
+['등을 돌리다','idiom','관계를 끊고 모른 척하다','다툰 뒤 친구가 나에게 {등을 돌리}고 말을 안 해요.','turn your back on|refusing to be friends anymore','After our fight, my friend turned his back on me.','','어려울 때 친구에게 {등을 돌리}면 안 돼요.','Don’t turn your back on a friend in hard times.'],
+['뒤통수를 치다','idiom','믿고 있던 사람을 배신하다','같은 편인 줄 알았는데 {뒤통수를 치}다니!','stab in the back|betraying someone who trusted you','I thought you were on my side, but you stabbed me in the back!','','약속을 어기고 {뒤통수를 치}는 일은 하지 마세요.','Don’t break promises and stab people in the back.'],
+['손을 잡다','idiom','서로 힘을 합쳐 돕다','두 반이 {손을 잡}고 학예회를 준비했어요.','team up|working together','The two classes teamed up to prepare the school show.','','우리 가족이 {손을 잡}고 마당 청소를 했어요.','My family teamed up to clean the yard.'],
+['손사래를 치다','idiom','아니라거나 싫다며 손을 펴서 내젓다','동생은 당근을 보고 {손사래를 치}며 싫다고 했어요.','wave it off|waving your hand to say no','My brother waved his hand, saying no to the carrots.','','할아버지는 괜찮다며 {손사래를 치}셨어요.','Grandpa waved it off, saying he was fine.'],
+['한눈을 팔다','idiom','해야 할 일에 집중하지 않고 다른 데를 보다','길을 걸을 때 {한눈을 팔}면 위험해요.','get distracted|looking somewhere else instead of focusing','It’s dangerous to get distracted while walking.','','수업 시간에 {한눈을 팔}다가 선생님께 들켰어요.','I got distracted in class, and the teacher noticed.'],
+['정신이 팔리다','idiom','어떤 것에 마음을 빼앗겨 다른 것을 잊다','만화에 {정신이 팔리}는 바람에 숙제를 잊었어요.','be absorbed in|so focused on one thing you forget others','I was so absorbed in cartoons that I forgot my homework.','','게임에 {정신이 팔리}면 밥 먹는 것도 잊어요.','When I’m absorbed in a game, I even forget to eat.'],
+['국수를 먹다','idiom','결혼식을 올리다','삼촌, 우리 언제 {국수를 먹}어요?','have a wedding|(Koreans eat noodles at weddings)','Uncle, when are you having your wedding?','결혼식에서 잔치국수를 먹던 풍습에서 나온 말이에요.','사촌 언니가 결혼해서 드디어 {국수를 먹}었어요.','My cousin got married, and we finally celebrated her wedding.'],
+['미역국을 먹다','idiom','시험에서 떨어지다','형이 시험에서 {미역국을 먹}었어요.','fail an exam|not passing a test','My brother failed his exam.','미끌미끌한 미역처럼 미끄러졌다는 뜻이에요. 생일엔 진짜 미역국을 먹지요!','대회에서 {미역국을 먹}었지만 다시 도전할 거예요.','I failed at the contest, but I’ll try again.'],
+['하루가 멀다 하고','idiom','거의 날마다','동생은 {하루가 멀다 하고} 장난감을 사 달라고 해요.','almost every day|very often','My brother asks for a new toy almost every day.','','친구가 {하루가 멀다 하고} 우리 집에 놀러 와요.','My friend comes over to play almost every day.'],
+['눈앞이 캄캄하다','idiom','어찌할 바를 몰라 막막하다','숙제를 두고 온 걸 알고 {눈앞이 캄캄}했어요.','at a loss|not knowing what to do','When I realized I’d left my homework at home, I didn’t know what to do.','','길을 잃어서 {눈앞이 캄캄}했어요.','I got lost and felt completely helpless.'],
+['눈이 번쩍 뜨이다','idiom','갑자기 정신이 들거나 마음이 확 끌리다','{눈이 번쩍 뜨이}는 소식이 있어요!','eyes light up|suddenly very interested','I have news that will make your eyes light up!','','‘아이스크림’이라는 말에 동생 {눈이 번쩍 뜨이}는 것 같았어요.','At the word “ice cream,” my little brother’s eyes lit up.'],
+['눈에 밟히다','idiom','잊히지 않고 자꾸 생각나다','집에 두고 온 강아지가 자꾸 {눈에 밟히}네요.','can’t stop thinking about|something keeps coming to mind','I can’t stop thinking about the puppy I left at home.','','가게에서 본 인형이 계속 {눈에 밟히}는 거예요.','I keep thinking about the doll I saw at the store.'],
+['눈독을 들이다','idiom','욕심이 나서 눈여겨보다','동생이 내 사탕에 {눈독을 들이}고 있어요.','have your eye on|wanting something and watching it','My brother has his eye on my candy.','','형이 오래전부터 {눈독을 들이}던 운동화를 샀어요.','My brother bought the sneakers he’d had his eye on for a long time.'],
+['코빼기도 안 보이다','idiom','모습을 전혀 나타내지 않다','숨바꼭질하는 동생이 {코빼기도 안 보이}네요.','nowhere to be seen|not showing up at all','My sister who’s playing hide-and-seek is nowhere to be seen.','','청소 시간만 되면 형은 {코빼기도 안 보이}더라고요.','Whenever it’s time to clean, my brother is nowhere to be seen.'],
+['꿈도 못 꾸다','idiom','전혀 생각조차 하지 못하다','이렇게 큰 선물은 {꿈도 못 꾸}었어요.','never even dream of|not even imagining it','I never even dreamed of such a big present.','','내가 달리기 일등을 하리라고는 {꿈도 못 꾸}었어요.','I never dreamed I would come first in the race.'],
+['깨가 쏟아지다','idiom','둘 사이가 몹시 다정하고 재미있다','새로 결혼한 삼촌네는 {깨가 쏟아지}네요.','lovey-dovey|being sweet and happy together','My uncle and his new wife are so lovey-dovey.','','할아버지 할머니는 지금도 {깨가 쏟아지}게 사세요.','Grandpa and Grandma are still sweet as can be together.'],
+['가슴에 새기다','idiom','잊지 않도록 마음속에 깊이 기억하다','선생님 말씀을 {가슴에 새기}고 열심히 할게요.','take to heart|remembering something deeply','I’ll take the teacher’s words to heart and work hard.','','할머니 말씀을 늘 {가슴에 새기}며 지내요.','I always keep Grandma’s words in my heart.'],
+['뜸을 들이다','idiom','말이나 행동을 바로 하지 않고 한참 머뭇거리다','동생이 {뜸을 들이}다가 겨우 대답했어요.','keep someone waiting|taking your time before you speak or act','My brother kept us waiting before he finally answered.','밥을 지을 때 다 익도록 잠시 기다리는 것을 ‘뜸 들이기’라고 해요.','그렇게 {뜸을 들이}지 말고 빨리 말해 줘!','Don’t keep me waiting, just tell me!'],
+['애가 타다','idiom','몹시 걱정되어 속이 상하다','강아지를 잃어버려서 {애가 타}요.','be worried sick|so worried it hurts inside','Our puppy is lost, and I’m worried sick.','','엄마는 늦게 오는 형 때문에 {애가 타}셨어요.','Mom was worried sick because my brother was late.'],
+['기가 막히다','idiom','너무 놀랍거나 어이없다, 또는 아주 대단하다','할머니 김치 맛이 {기가 막히}네요!','amazing, unbelievable|so good or so surprising you’re speechless','Grandma’s kimchi tastes amazing!','','동생의 엉뚱한 대답에 {기가 막히}더라고요.','My sister’s silly answer left me speechless.'],
+['열을 올리다','idiom','어떤 일에 몹시 열중하다','친구들이 딱지치기에 {열을 올리}고 있어요.','get really into|being very excited about something','My friends are really into playing ddakji.','','형이 축구 이야기에 {열을 올리}며 신나게 말했어요.','My brother got really into talking about soccer.'],
+['진땀을 빼다','idiom','어려운 일을 하느라 몹시 애쓰다','고장 난 장난감을 고치느라 아빠가 {진땀을 빼}셨어요.','sweat buckets|struggling very hard','Dad sweated buckets fixing the broken toy.','','어려운 문제를 푸느라 {진땀을 빼}고 있어요.','I’m sweating buckets over a hard problem.'],
+['물불을 가리지 않다','idiom','어떤 어려움이나 위험도 겁내지 않고 덤비다','소방관은 사람을 구하려고 {물불을 가리지 않}아요.','stop at nothing|not afraid of any danger','Firefighters stop at nothing to save people.','','형은 축구라면 {물불을 가리지 않}고 뛰어요.','When it comes to soccer, my brother gives it everything.'],
+['이를 악물다','idiom','힘든 것을 꾹 참고 견디다','{이를 악물}고 끝까지 달렸어요.','grit your teeth|holding on through something hard','I gritted my teeth and ran to the finish.','','주사를 맞을 때 {이를 악물}고 참았어요.','I gritted my teeth when I got my shot.'],
+['무릎을 치다','idiom','갑자기 좋은 생각이 나거나 크게 감탄하다','좋은 생각이 나서 {무릎을 치}며 ‘그거야!’ 하고 외쳤어요.','slap your knee|having a sudden “aha!” moment','I slapped my knee and shouted, “That’s it!”','','수수께끼의 답을 듣고 모두 {무릎을 치}며 웃었어요.','Everyone slapped their knees and laughed when they heard the riddle’s answer.'],
+['한 우물을 파다','idiom','한 가지 일에 끝까지 매달리다','삼촌은 오랫동안 {한 우물을 파}서 유명한 요리사가 되었어요.','stick with one thing|focusing on one goal for a long time','My uncle stuck with cooking for years and became a famous chef.','','그림 하나로 {한 우물을 파}더니 화가가 되었대요.','They say he stuck with drawing and became a painter.'],
+['하늘을 찌르다','idiom','기세가 아주 높다','운동회 날 우리 반 응원 소리가 {하늘을 찌르}는 듯했어요.','sky-high|very strong and powerful','On sports day, our class’s cheering was sky-high.','','이긴 팀은 기쁨이 {하늘을 찌르}고 있었어요.','The winning team’s joy was sky-high.']
+];
+
+const ALL=RAW.map(a=>{const e=EX2[a[0]]||['',''];return[...a.slice(0,6),a[6]||'',e[0],e[1]]}).concat(MORE,IDIOMS);
 const CORDER=Object.keys(CATS);
 const WORDS=ALL.sort((a,b)=>CORDER.indexOf(a[1])-CORDER.indexOf(b[1])).map((a,i)=>{const[s,x]=a[4].split('|');return{i,id:a[0],w:a[0],cat:a[1],m:a[2],ex:a[3],en:s,enx:x||'',ee:a[5],tip:a[6]||'',ex2:a[7]||'',ee2:a[8]||''}});
+const WMAP=Object.fromEntries(WORDS.map(w=>[w.id,w]));
 const CONF=[['우두커니','물끄러미'],['시시콜콜','미주알고주알'],['소곤소곤','도란도란'],['도란도란','오순도순'],['웅성웅성','왁자지껄'],['해거름','땅거미'],['오싹','으스스하다'],['오싹','오들오들'],['으스스하다','오들오들'],['조마조마','안절부절'],['아스라이','가물가물'],['뭉게뭉게','몽글몽글'],['흐뭇하다','뿌듯하다'],['아늑하다','고즈넉하다'],['노곤하다','꾸벅꾸벅'],['단잠','노루잠'],['살금살금','사부작사부작'],['함박눈','소복이'],['보슬보슬','여우비'],['보슬보슬','단비'],['머쓱하다','데면데면'],['생글생글','키득키득'],['물끄러미','두리번두리번'],['소담하다','소복이'],['서운하다','뾰로통하다'],['싱숭생숭','안절부절'],['바스락','부스럭'],['옹기종기','오밀조밀'],['우물쭈물','쭈뼛쭈뼛'],['두리번두리번','기웃기웃'],['머쓱하다','겸연쩍다'],['뾰로통하다','시무룩하다'],['서운하다','시무룩하다'],['후련하다','홀가분하다'],['아늑하다','포근하다'],['생글생글','해맑다'],['는개','이슬비'],['보슬보슬','이슬비'],['보슬보슬','는개'],['해거름','해넘이'],['땅거미','해넘이'],['산들바람','실바람'],['상고대','서리'],['마중','배웅'],['짓궂다','개구쟁이'],['흐지부지','얼렁뚱땅'],['허겁지겁','부랴부랴'],['살금살금','까치발'],['엉금엉금','꿈틀꿈틀'],['비틀비틀','흐느적흐느적'],['함박눈','눈보라'],['진눈깨비','싸라기눈'],['꼬질꼬질','쭈글쭈글'],['데굴데굴','깡충깡충'],['오동통하다','소담하다'],['재잘재잘','도란도란'],['재잘재잘','소곤소곤'],['재잘재잘','왁자지껄'],['해맑다','초롱초롱'],['설레다','싱숭생숭'],['얼떨떨하다','화들짝']];
 const conf=new Set();CONF.forEach(([a,b])=>{conf.add(a+'|'+b);conf.add(b+'|'+a)});
 const stem=w=>w.replace(/하다$/,'').replace(/다$/,'');
@@ -406,6 +527,19 @@ const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 function touch(){const t=fmt(new Date());if(P.last===t)return;const y=new Date();y.setDate(y.getDate()-1);P.streak=P.last===fmt(y)?P.streak+1:1;P.last=t}
 const lvl=id=>Math.min(3,(P.w[id]||{}).c||0);
 function rec(id,ok,star){const r=P.w[id]||(P.w[id]={c:0,x:0});if(ok){r.c=Math.min(5,r.c+1);if(star)P.stars++}else{r.x++;r.c=Math.max(0,r.c-1)}touch();save()}
+const DN=[3,5,8];
+function daily(){const t=fmt(new Date());if(P.d&&P.d.date===t){fitDaily();return P.d}
+P.d={date:t,ids:[],seen:[],quiz:0,tries:0,done:false};fitDaily();save();return P.d}
+function fitDaily(){const D=P.d,n=P.dn||5;if(D.ids.length>n){D.ids=D.ids.filter(id=>D.seen.includes(id)).concat(D.ids.filter(id=>!D.seen.includes(id))).slice(0,Math.max(n,D.seen.length))}
+if(D.ids.length<n){const fresh=WORDS.filter(w=>!P.w[w.id]&&!D.ids.includes(w.id));const pool2=fresh.length>=n-D.ids.length?fresh:WORDS.filter(w=>!D.ids.includes(w.id)).sort((a,b)=>lvl(a.id)-lvl(b.id));
+const idi=shuffle(pool2.filter(w=>w.cat==='idiom')),wd=shuffle(pool2.filter(w=>w.cat!=='idiom'));const need=n-D.ids.length;const nI=Math.min(idi.length,Math.max(1,Math.round(need/3)));
+D.ids.push(...idi.slice(0,nI).map(w=>w.id),...wd.slice(0,need-nI).map(w=>w.id));if(D.ids.length<n)D.ids.push(...idi.slice(nI,nI+n-D.ids.length).map(w=>w.id))}}
+const GOAL=7;
+function questState(){const D=daily();const seen=D.ids.filter(id=>D.seen.includes(id)).length;return{D,seen,q1:seen>=D.ids.length,q2:(D.tries||0)>0,q3:(D.quiz||0)>=GOAL}}
+function checkDone(){const s=questState();if(s.q1&&s.q2&&s.q3&&!s.D.done){s.D.done=true;P.stamps=(P.stamps||0)+1;P.days=P.days||{};P.days[s.D.date]=1;S.justDone=true}}
+function dailyMsg(sc){const s=questState();if(s.D.done)return`<div class="stamp">오늘의 퀘스트 완료!<small>도장 ${P.stamps||0}개째</small></div>`;
+if(sc<GOAL)return`<p class="note">${GOAL}개 이상 맞히면 오늘의 퀘스트를 깰 수 있어요. 한 번 더 도전해 볼까요?</p>`;
+if(!s.q1)return`<p class="note">이제 오늘의 새 낱말 카드만 다 보면 퀘스트 완료예요!</p>`;return''}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hl=s=>s.replace(/\{(.+?)\}/,'<b class="hl">$1</b>');
 const plain=s=>s.replace(/[{}]/g,'');
@@ -429,14 +563,25 @@ const LAKE=`<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" ari
 ${Array.from({length:22},(_,k)=>{const x=(k*97+40)%1000,y=255+(k*53)%150,s=4+(k%4)*2,d=(k%7)*.35;return`<g transform="translate(${x} ${y})"><path class="twk" style="animation-delay:${d}s;transform-origin:0 0" d="M0 -${s*2}L${s*.5} -${s*.5} ${s*2} 0 ${s*.5} ${s*.5} 0 ${s*2} -${s*.5} ${s*.5} -${s*2} 0 -${s*.5} -${s*.5}z" fill="#fff6cc"/></g>`}).join('')}
 ${Array.from({length:7},(_,k)=>`<path d="M${80+k*130} ${330+(k%3)*22} q22 -8 44 0" stroke="#bfe9f3" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>`).join('')}
 </svg>`;
+function questHTML(){const s=questState(),D=s.D,n=D.ids.length;const words=D.ids.map(id=>WMAP[id]).filter(Boolean);
+const last7=Array.from({length:7},(_,k)=>{const d=new Date();d.setDate(d.getDate()-6+k);const key=fmt(d);return{key,lab:['일','월','화','수','목','금','토'][d.getDay()],on:!!(P.days&&P.days[key])||(key===D.date&&D.done),today:key===D.date}});
+const item=(ok,title,sub,act,btn)=>`<li class="qi${ok?' ok':''}"><span class="ck">${ok?'✓':''}</span><div><b>${title}</b><span>${sub}</span></div>${ok?'<em>완료</em>':`<button class="btn y" data-act="${act}">${btn}</button>`}</li>`;
+return`<section class="band quest"><div class="wrap"><div class="qhead"><h2>${D.done?'오늘의 퀘스트 완료!':'오늘의 퀘스트'}</h2><div class="week" aria-label="최근 7일 도장">${last7.map(d=>`<span class="day${d.on?' on':''}${d.today?' now':''}"><i>${d.on?STAR:''}</i>${d.lab}</span>`).join('')}</div></div>
+<p class="qsub">${D.done?`잘했어요! 도장을 ${P.stamps||0}개 모았어요. 더 하고 싶으면 아래 놀이를 자유롭게 해 봐요.`:`세 가지를 모두 하면 오늘의 도장을 받아요. 오늘 배울 낱말: ${words.map(w=>w.w).join(', ')}`}</p>
+<ol class="qlist">${item(s.q1,`새 낱말 ${n}개 카드 보기`,`${s.seen} / ${n}개 봤어요`,'dcards',s.seen?'이어서 보기':'시작')}
+${item(s.q2,'오늘의 퀴즈 풀기','새 낱말과 예전 낱말을 섞은 10문제','dquiz','풀기')}
+${item(s.q3,`퀴즈 ${GOAL}개 이상 맞히기`,D.tries?`가장 잘한 점수: ${D.quiz||0}개`:'아직 안 풀었어요','dquiz',D.tries?'다시 도전':'풀기')}</ol>
+<div class="dn">하루에 새로 배울 낱말 수 ${DN.map(k=>`<button data-act="dn" data-n="${k}" aria-pressed="${(P.dn||5)===k}">${k}개</button>`).join('')}<span class="note" style="margin:0">처음엔 5개를 추천해요</span></div>
+</div></section>`}
 function home(){const t=todayWord();const n=WORDS.length;const done=WORDS.filter(w=>lvl(w.id)>=3).length;
 const cats=Object.entries(CATS);
 return`<section class="lake band">${LAKE}<div class="wrap">
-<div class="hello"><h1>반짝반짝 우리말 낱말 탐험</h1><p>어른들도 막상 떠올리려면 생각이 안 나는 예쁜 우리말 ${n}개! 카드로 보고, 퀴즈로 맞히고, 영어로도 알아봐요.</p></div>
+<div class="hello"><h1>반짝반짝 우리말 낱말 탐험</h1><p>어른들도 막상 떠올리려면 생각이 안 나는 예쁜 우리말과 관용어 ${n}개! 하루 퀘스트로 조금씩 익히고, 영어로도 알아봐요.</p></div>
 <article class="today"><div class="lbl">오늘의 낱말 ${chip(t)}</div>
-<div class="word">${t.w} ${spk(t,'w')}</div>${detail(t)}
+<div class="word${t.w.length>6?' long':''}">${t.w} ${spk(t,'w')}</div>${detail(t)}
 <div class="row" style="margin-top:12px"><button class="btn" data-act="cardAt" data-i="${t.i}">카드로 더 보기</button></div></article>
 </div></section>
+${questHTML()}
 <section class="band"><div class="wrap"><h2>무엇을 해 볼까요?</h2>
 <div class="cats" role="group" aria-label="주제 고르기"><button aria-pressed="${S.cat==='all'}" data-act="cat" data-c="all">전체 ${n}</button>${cats.map(([k,c])=>`<button aria-pressed="${S.cat===k}" data-act="cat" data-c="${k}"><i style="background:${c.c}"></i>${c.n}</button>`).join('')}</div>
 <div class="modes">
@@ -454,37 +599,43 @@ ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</spa
 </div></section>`}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
-<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
+${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
 <div class="flipwrap"><div class="card3d${f.flip?' on':''}" data-act="flip" role="button" tabindex="0" aria-label="카드 뒤집기">
-<div class="face front" aria-hidden="${f.flip}"><div><div class="lbl" style="justify-content:center">${chip(w)}</div><div class="word">${w.w}</div><div class="wen" lang="en">${w.en}</div><div class="row" style="justify-content:center;margin-top:8px">${spk(w,'w')}</div><p class="hint">무슨 뜻일까? 생각해 보고 카드를 눌러 봐요</p></div></div>
-<div class="face back" aria-hidden="${!f.flip}"><div class="lbl">${chip(w)}</div><div class="word" style="font-size:40px">${w.w} ${spk(w,'w')}</div>${detail(w)}</div>
+<div class="face front" aria-hidden="${f.flip}"><div><div class="lbl" style="justify-content:center">${chip(w)}</div><div class="word${w.w.length>6?' long':''}">${w.w}</div><div class="wen" lang="en">${w.en}</div><div class="row" style="justify-content:center;margin-top:8px">${spk(w,'w')}</div><p class="hint">무슨 뜻일까? 생각해 보고 카드를 눌러 봐요</p></div></div>
+<div class="face back" aria-hidden="${!f.flip}"><div class="lbl">${chip(w)}</div><div class="word${w.w.length>6?' long':''}" style="font-size:40px">${w.w} ${spk(w,'w')}</div>${detail(w)}</div>
 </div></div>
 <div class="fcnav"><button class="btn g" data-act="fcPrev">← 앞으로</button><button class="btn c" data-act="fcMark" data-ok="0">아직 몰라요</button><button class="btn y" data-act="fcMark" data-ok="1">알아요!</button><button class="btn g" data-act="fcNext">다음 →</button></div>
-<p class="note">‘알아요!’를 누르면 별이 하나 쌓이고, ‘아직 몰라요’는 하나 줄어요. 키보드의 ← → 와 스페이스바도 쓸 수 있어요.</p>
+${f.daily&&questState().q1?(questState().D.done?`<div class="fb ok" style="text-align:center"><div class="stamp">오늘의 퀘스트 완료!<small>도장 ${P.stamps||0}개째</small></div><button class="btn y next" data-act="home">처음으로</button></div>`:`<div class="fb ok"><h3>오늘의 새 낱말을 다 봤어요!</h3><p>${questState().q3?"":"이제 오늘의 퀴즈를 풀어 볼까요?"}</p><button class="btn y next" data-act="dquiz">오늘의 퀴즈 풀기</button></div>`):""}<p class="note">‘알아요!’를 누르면 별이 하나 쌓이고, ‘아직 몰라요’는 하나 줄어요. 키보드의 ← → 와 스페이스바도 쓸 수 있어요.</p>
 </div></section>`}
+function mkQ(w,m,k){const isI=w.cat==='idiom';const cands=shuffle(WORDS.filter(o=>o!==w&&(o.cat==='idiom')===isI&&!conf.has(w.id+'|'+o.id)&&stem(o.w)!==stem(w.w)));const same=cands.filter(o=>o.cat===w.cat),other=cands.filter(o=>o.cat!==w.cat);
+const ds=(isI?same:[...same.slice(0,2),...other]).slice(0,3);return{w,m,dir:m==='en'?k%2:0,s:(w.ex2&&Math.random()<.5)?w.ex2:w.ex,opts:shuffle([w,...ds]),pick:-1}}
 function mkQuiz(m){const p=pool();const n=Math.min(10,p.length);
 const pick=shuffle(shuffle(p.slice()).sort((a,b)=>lvl(a.id)-lvl(b.id)).slice(0,n));
-const qs=pick.map((w,k)=>{const cands=shuffle(WORDS.filter(o=>o!==w&&!conf.has(w.id+'|'+o.id)&&stem(o.w)!==stem(w.w)));const same=cands.filter(o=>o.cat===w.cat),other=cands.filter(o=>o.cat!==w.cat);
-const ds=[...same.slice(0,2),...other].slice(0,3);return{w,dir:m==='en'?k%2:0,s:(w.ex2&&Math.random()<.5)?w.ex2:w.ex,opts:shuffle([w,...ds]),pick:-1}});
-S.q={m,qs,i:0,score:0};S.view='quiz';touch();save();render()}
-const QN={fill:'빈칸 채우기',mean:'뜻 맞히기',en:'영어 짝꿍'};
+S.q={m,qs:pick.map((w,k)=>mkQ(w,m,k)),i:0,score:0};S.view='quiz';touch();save();render()}
+function mkDailyQuiz(){const D=daily();const today=D.ids.map(id=>WMAP[id]).filter(Boolean);
+const old=shuffle(WORDS.filter(w=>P.w[w.id]&&!D.ids.includes(w.id))).sort((a,b)=>lvl(a.id)-lvl(b.id));
+const rest=shuffle(WORDS.filter(w=>!D.ids.includes(w.id)&&!P.w[w.id]));
+const list=[...today,...old,...rest].slice(0,Math.max(10,today.length));
+const ms=['fill','mean','en'];S.q={m:'daily',qs:shuffle(list).map((w,k)=>mkQ(w,ms[k%3],k)),i:0,score:0};S.view='quiz';touch();save();render()}
+const QN={fill:'빈칸 채우기',mean:'뜻 맞히기',en:'영어 짝꿍',daily:'오늘의 퀴즈'};
 function quizView(){const Q=S.q;
 if(Q.i>=Q.qs.length){const n=Q.qs.length,s=Q.score,st=s===n?3:s>=n*.7?2:s>=n*.4?1:0;
+if(Q.m==='daily'&&!Q.logged){Q.logged=1;const D=daily();D.quiz=Math.max(D.quiz||0,s);D.tries=(D.tries||0)+1;checkDone();save()}
 const msg=['괜찮아요! 다시 해 보면 훨씬 잘할 거예요.','좋아요! 조금씩 익혀 가고 있어요.','멋져요! 거의 다 맞혔어요.','완벽해요! 낱말 탐험 대장이에요!'][st];
 return`<section class="band"><div class="stage"><div class="qcard result"><h2>${QN[Q.m]} 끝!</h2>
 <div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
-<p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p><p>${msg}</p>
+<p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p><p>${msg}</p>${Q.m==="daily"?dailyMsg(s):""}
 <ul class="rlist">${Q.qs.map(q=>{const ok=q.opts[q.pick]===q.w;return`<li><span class="mk" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'O':'X'}</span><span><b>${q.w.w}</b> <span class="wen" lang="en" style="display:inline;font-size:14px">(${q.w.en})</span> · ${q.w.m}</span></li>`}).join('')}</ul>
-<div class="row" style="justify-content:center"><button class="btn y" data-act="quiz" data-m="${Q.m}">한 번 더!</button><button class="btn g" data-act="home">처음으로</button></div></div></div></section>`}
+<div class="row" style="justify-content:center"><button class="btn y" data-act="${Q.m==="daily"?"dquiz":"quiz"}" data-m="${Q.m}">한 번 더!</button><button class="btn g" data-act="home">처음으로</button></div></div></div></section>`}
 const q=Q.qs[Q.i],w=q.w,done=q.pick>=0;let ask,body,lab,small=false;
-if(Q.m==='fill'){ask='빈칸에 들어갈 알맞은 낱말은?';body=`<div class="qtext">${done?hl(q.s):q.s.replace(/\{(.+?)\}/,'<span class="blank">?</span>')}</div>`;lab=o=>stem(o.w)}
-else if(Q.m==='mean'){ask='이런 뜻을 가진 낱말은 무엇일까요?';body=`<div class="qtext">“${w.m}”</div>`;lab=o=>o.w}
+if(q.m==='fill'){ask='빈칸에 들어갈 알맞은 낱말은?';body=`<div class="qtext">${done?hl(q.s):q.s.replace(/\{(.+?)\}/,'<span class="blank">?</span>')}</div>`;lab=o=>stem(o.w)}
+else if(q.m==='mean'){ask='이런 뜻을 가진 낱말은 무엇일까요?';body=`<div class="qtext">“${w.m}”</div>`;lab=o=>o.w}
 else if(q.dir===0){ask='이 영어 표현과 짝이 되는 우리말은?';body=`<div class="qtext" lang="en"><b>${w.en}</b></div><div class="hint" lang="en">${w.enx}</div>`;lab=o=>o.w}
-else{ask='이 우리말과 짝이 되는 영어 표현은?';body=`<div class="word" style="font-size:44px">${w.w} ${spk(w,'w')}</div>`;lab=o=>o.en;small=true}
+else{ask='이 우리말과 짝이 되는 영어 표현은?';body=`<div class="word${w.w.length>6?' long':''}" style="font-size:44px">${w.w} ${spk(w,'w')}</div>`;lab=o=>o.en;small=true}
 const right=q.opts[q.pick]===w;
 return`<section class="band"><div class="stage">
 <div class="prog"><span>${Q.i+1} / ${Q.qs.length}</span><div class="tr"><div style="width:${(Q.i+(done?1:0))/Q.qs.length*100}%"></div></div><span>맞힌 개수 ${Q.score}</span></div>
-<div class="qcard"><div class="ask">${QN[Q.m]} · ${ask}</div>${body}
+<div class="qcard"><div class="ask">${QN[Q.m]}${Q.m==="daily"?" · "+QN[q.m]:""} · ${ask}</div>${body}
 <div class="opts">${q.opts.map((o,k)=>{let c='opt'+(small?' small':'');if(done){if(o===w)c+=' right';else if(k===q.pick)c+=' wrong'}return`<button class="${c}" data-act="ans" data-k="${k}" ${done?'disabled':''} ${small?'lang="en"':''}>${lab(o)}</button>`}).join('')}</div>
 ${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?'딩동댕! 맞았어요':'아쉬워요! 정답은 ‘'+w.w+'’'}</h3><div class="row" style="gap:8px"><b class="jua" style="font-size:26px">${w.w}</b>${spk(w,'w',1)}</div>${detail(w)}</div>
 <button class="btn y next" data-act="qNext">${Q.i+1<Q.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}
@@ -498,6 +649,7 @@ function render(keepFocus){
 document.querySelector('.top .home').hidden=S.view==='home';
 if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 }
+function seeCard(){if(!S.fc||!S.fc.daily)return;const D=daily();const id=S.fc.list[S.fc.i].id;if(!D.seen.includes(id)){D.seen.push(id);touch();checkDone();save()}}
 function go(v){S.view=v;S.reset=false;render();window.scrollTo(0,0)}
 function openCards(list,i){S.fc={list,i,flip:false};go('cards')}
 const hasSS=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
@@ -512,13 +664,16 @@ if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}ca
 if(a==='home')go('home');
 else if(a==='cat'){S.cat=b.dataset.c;render()}
 else if(a==='cards')openCards(pool(),0);
+else if(a==='dcards'){const D=daily();const l=D.ids.map(id=>WMAP[id]).filter(Boolean);const i=Math.max(0,l.findIndex(w=>!D.seen.includes(w.id)));S.fc={list:l,i,flip:false,daily:true};go('cards')}
+else if(a==='dquiz'){mkDailyQuiz();window.scrollTo(0,0)}
+else if(a==='dn'){P.dn=+b.dataset.n;fitDaily();save();render()}
 else if(a==='cardAt'){const w=WORDS[+b.dataset.i];const l=S.view==='list'?pool():WORDS;openCards(l,Math.max(0,l.indexOf(w)))}
 else if(a==='list'){S.find='';go('list')}
 else if(a==='quiz'){mkQuiz(b.dataset.m);window.scrollTo(0,0)}
-else if(a==='flip'){S.fc.flip=!S.fc.flip;render()}
+else if(a==='flip'){S.fc.flip=!S.fc.flip;seeCard();render()}
 else if(a==='fcPrev'){S.fc.i=(S.fc.i-1+S.fc.list.length)%S.fc.list.length;S.fc.flip=false;render()}
 else if(a==='fcNext'){S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
-else if(a==='fcMark'){rec(S.fc.list[S.fc.i].id,b.dataset.ok==='1',false);S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
+else if(a==='fcMark'){seeCard();rec(S.fc.list[S.fc.i].id,b.dataset.ok==='1',false);S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
 else if(a==='ans'){const q=S.q.qs[S.q.i];if(q.pick>=0)return;q.pick=+b.dataset.k;const ok=q.opts[q.pick]===q.w;if(ok)S.q.score++;rec(q.w.id,ok,true);render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 else if(a==='qNext'){S.q.i++;render();window.scrollTo(0,0)}
 else if(a==='reset'){S.reset=true;render()}
@@ -529,7 +684,7 @@ document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.v
 document.addEventListener('keydown',e=>{if(S.view!=='cards'||e.target.tagName==='INPUT')return;
 if(e.key==='ArrowRight'){S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
 else if(e.key==='ArrowLeft'){S.fc.i=(S.fc.i-1+S.fc.list.length)%S.fc.list.length;S.fc.flip=false;render()}
-else if(e.key===' '||e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();S.fc.flip=!S.fc.flip;render()}});
+else if(e.key===' '||e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();S.fc.flip=!S.fc.flip;seeCard();render()}});
 applyEng();render();
 (async()=>{if(!window.claude||!window.claude.use)return;
 claude.use('tts').then(t=>{if(t){tts=t;document.body.classList.add('tts')}}).catch(()=>{});
