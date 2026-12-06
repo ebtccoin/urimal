@@ -698,7 +698,7 @@ return`<section class="band"><div class="wrap"><h2>낱말 도감 ${S.cat==='all'
 <div class="grid" id="grid">${ws.length?ws.map(w=>`<button class="tile" data-act="cardAt" data-i="${w.i}"><span class="row" style="justify-content:space-between;gap:4px"><b>${w.w}</b>${lvStars(w.id)}</span><span class="wen" lang="en" style="font-size:14px;margin:0">${w.en}</span><small>${w.m}</small></button>`).join(''):'<p class="empty">찾는 낱말이 없어요. 다른 말로 찾아볼까요?</p>'}</div>
 </div></section>`}
 // ===== 말랑이 꾸미기 · 별사탕 · 깜짝 퀴즈 · 순위 =====
-const SB_URL='',SB_KEY=''; // Supabase 주소와 공개 키 (순위표용)
+const SB_URL='https://vigwriqhewkgyilcoqkm.supabase.co',SB_KEY='sb_publishable_39W3glyF7aHEQG2WMzwvTA_uejRbF2v'; // Supabase 주소와 공개 키 (순위표용)
 const LN='#5b3b2e',SKIN='#ffe6cc';
 let uid=0;
 const ellA=(x,y,rx,ry,f,rot,extra)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${LN}" stroke-width="3"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}${extra||''}/>`;
@@ -843,7 +843,7 @@ if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
-if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');loadRank().then(()=>{if(S.view==='rank')render()})}else{S.tab=t;go('home')}return}
+if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;go('home')}return}
 if(a==='home')go('home');
 else if(a==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}
 else if(a==='slot'){S.slot=b.dataset.s;S.msg='';render()}
