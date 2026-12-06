@@ -172,6 +172,17 @@ svg.mini{width:44px;height:53px;flex:none;border-radius:10px}
 .start{background:linear-gradient(160deg,#fff4d6,#d9f1f7);min-height:calc(100vh - 60px)}
 :root[data-theme=dark] .start{background:linear-gradient(160deg,#2a2440,#0f2f3a)}
 @media(max-width:720px){.petg,.startg,.closet{grid-template-columns:minmax(0,1fr)}.petpic svg.big{max-width:240px}.cpic{position:static}.cpic svg.big{max-width:200px}}
+/* 아래 탭 */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:2px solid var(--line);padding:4px max(2vw,4px) calc(4px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,30,40,.08)}
+.tabs[hidden]{display:none}
+.tabs button{display:grid;justify-items:center;gap:2px;font-family:Jua;font-size:15px;color:var(--mute);padding:6px 0;border-radius:14px;min-height:60px}
+.tabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs svg .f{fill:currentColor;stroke:none}
+.tabs button[aria-current=page]{color:var(--lake2);background:var(--soft)}
+.tabs button[aria-current=page] svg{stroke-width:2.6}
+.qpill{display:grid;text-align:start;width:100%;margin-top:14px;border-radius:18px;padding:12px 16px;background:var(--sun);color:#3a2a00}
+.qpill b{font-family:Jua;font-weight:400;font-size:22px}.qpill span{font-size:15px}.qpill.ok{background:var(--okbg);color:var(--ok)}
+.start{min-height:calc(100vh - 60px)}
 /* 도감 */
 .search{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -183,7 +194,14 @@ svg.mini{width:44px;height:53px;flex:none;border-radius:10px}
 @media(max-width:720px){.lake .wrap{grid-template-columns:minmax(0,1fr)}.hello p{display:none}}
 @media(max-width:520px){.top .brand{display:none}.top .coin{margin-inline-start:0}.top .tog,.top .home{padding:0 10px;font-size:14px}.stats{gap:8px}.stat{padding:10px}.cbar{grid-template-columns:6.5em minmax(0,1fr) 3.4em}.opts{grid-template-columns:minmax(0,1fr)}.card3d{min-height:430px}.fcnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header class="top"><button class="brand" data-act="home">우리말 낱말 탐험</button><span class="coin" aria-label="별사탕">별사탕 <b id="coins">0</b></span><button class="tog" data-act="eng" aria-pressed="true" aria-label="영어 함께 보기">영어 보기</button><button class="home" data-act="home" hidden>← 처음으로</button></header>
+<header class="top"><button class="brand" data-act="home">우리말 낱말 탐험</button><span class="coin" aria-label="별사탕">별사탕 <b id="coins">0</b></span><button class="tog" data-act="eng" aria-pressed="true" aria-label="영어 함께 보기">영어 보기</button><button class="home" data-act="home" hidden>← 돌아가기</button></header>
+<nav class="tabs" id="tabs" aria-label="메뉴">
+<button data-act="tab" data-t="pet"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="8" ry="8.5"/><circle cx="9.3" cy="11.5" r="1.1" class="f"/><circle cx="14.7" cy="11.5" r="1.1" class="f"/><path d="M10 15q2 1.6 4 0"/></svg>말랑이</button>
+<button data-act="tab" data-t="quest"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg>퀘스트</button>
+<button data-act="tab" data-t="words"><svg viewBox="0 0 24 24"><path d="M4 5.5C7 4 10 4.5 12 6c2-1.5 5-2 8-.5V19c-3-1.5-6-1-8 .5-2-1.5-5-2-8-.5z"/><path d="M12 6v13.5"/></svg>낱말</button>
+<button data-act="tab" data-t="closet"><svg viewBox="0 0 24 24"><path d="M8 4l-4.5 3 2 4L7 10v10h10V10l1.5 1 2-4L16 4c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/></svg>옷장</button>
+<button data-act="tab" data-t="rank"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9.5 17h5"/></svg>순위</button>
+</nav>
 <main id="app"><div class="band">낱말 보물을 준비하고 있어요…</div></main>
 <script>
 {
@@ -580,7 +598,7 @@ const plain=s=>s.replace(/[{}]/g,'');
 const chip=w=>`<span class="chip"><i style="background:${CATS[w.cat].c}"></i>${CATS[w.cat].n}</span>`;
 const spk=(w,f,sm)=>`<button class="spk${sm?' sm':''}" data-act="say" data-i="${w.i}" data-f="${f}" aria-label="소리 듣기">${SPK}</button>`;
 const lvStars=id=>{const l=lvl(id);return`<span class="lv" aria-label="별 ${l}개">${[0,1,2].map(k=>`<span style="color:${k<l?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</span>`};
-const S={view:'home',cat:'all',fc:null,q:null,find:'',reset:false,eng:true};
+const S={tab:'pet',view:'home',cat:'all',fc:null,q:null,find:'',reset:false,eng:true};
 try{S.eng=localStorage.getItem(KEY+'-eng')!=='0'}catch(e){}
 function applyEng(){document.body.classList.toggle('eng-off',!S.eng);document.querySelector('.top .tog').setAttribute('aria-pressed',String(S.eng))}
 const pool=()=>S.cat==='all'?WORDS:WORDS.filter(w=>w.cat===S.cat);
@@ -609,13 +627,13 @@ ${item(s.q3,`퀴즈 ${GOAL}개 이상 맞히기`,D.tries?`가장 잘한 점수: 
 </div></section>`}
 function home(){const t=todayWord();const n=WORDS.length;const done=WORDS.filter(w=>lvl(w.id)>=3).length;
 const cats=Object.entries(CATS);
-return`${petHTML()}${questHTML()}<section class="lake band">${LAKE}<div class="wrap">
+const W=`<section class="lake band">${LAKE}<div class="wrap">
 <div class="hello"><h1>반짝반짝 우리말 낱말 탐험</h1><p>어른들도 막상 떠올리려면 생각이 안 나는 예쁜 우리말과 관용어 ${n}개! 하루 퀘스트로 조금씩 익히고, 영어로도 알아봐요.</p></div>
 <article class="today"><div class="lbl">오늘의 낱말 ${chip(t)}</div>
 <div class="word${t.w.length>6?' long':''}">${t.w} ${spk(t,'w')}</div>${detail(t)}
 <div class="row" style="margin-top:12px"><button class="btn" data-act="cardAt" data-i="${t.i}">카드로 더 보기</button></div></article>
 </div></section>
-<section class="band"><div class="wrap"><h2>더 놀아 볼까요?</h2>
+<section class="band"><div class="wrap"><h2>낱말 놀이</h2>
 <div class="cats" role="group" aria-label="주제 고르기"><button aria-pressed="${S.cat==='all'}" data-act="cat" data-c="all">전체 ${n}</button>${cats.map(([k,c])=>`<button aria-pressed="${S.cat===k}" data-act="cat" data-c="${k}"><i style="background:${c.c}"></i>${c.n}</button>`).join('')}</div>
 <div class="modes">
 <button class="mode" data-act="cards"><div class="bar" style="background:var(--sun)"></div><b>낱말 카드</b><span>카드를 눌러 뒤집으면 뜻과 예문, 영어가 나와요.</span></button>
@@ -629,7 +647,7 @@ return`${petHTML()}${questHTML()}<section class="lake band">${LAKE}<div class="w
 ${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
 <p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
 ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
-</div></section>`}
+</div></section>`;return S.tab==='quest'?questHTML():S.tab==='words'?W:petHTML()}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
 ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
@@ -784,8 +802,8 @@ function petHTML(){const m=me(),L=lvInfo();return`<section class="band pet"><div
 <div class="petpic">${charSVG(P.eq,'big')}</div>
 <div><p class="nick"><b>${esc(m.nick)}</b>의 말랑이 · <button class="linkb" data-act="renick">별명 바꾸기</button></p><h2>Lv.${L.lv} ${L.name}</h2><div class="lvbar" aria-label="다음 레벨까지 ${L.left}점"><div style="width:${L.pct}%"></div></div><p class="note" style="margin:4px 0 12px">${L.left?`다음 레벨까지 ${L.left}점 남았어요`:"가장 높은 레벨이에요!"}</p>
 <div class="stats2"><div><b>${P.coins||0}</b><span>가진 별사탕</span></div><div><b>${P.earned||0}</b><span>누적 점수</span></div></div>
-<p class="note" style="margin:6px 0 12px">퀴즈를 맞히면 별사탕 2개, 오늘의 퀘스트를 깨면 30개, 깜짝 퀴즈는 한 문제에 5개! 별사탕으로 말랑이 옷을 사 입혀요.</p>
-<div class="row"><button class="btn y" data-act="closet">옷장 가기</button><button class="btn g" data-act="rank">순위 보기</button></div>
+<p class="note" style="margin:10px 0 0">퀴즈를 맞히면 별사탕 2개, 오늘의 퀘스트를 깨면 30개, 깜짝 퀴즈는 한 문제에 5개! 별사탕으로 말랑이 옷을 사 입혀요.</p>
+${(()=>{const q=questState();const n=[q.q1,q.q2,q.q3].filter(Boolean).length;return`<button class="qpill${q.D.done?" ok":""}" data-act="tab" data-t="quest"><b>${q.D.done?"오늘의 퀘스트 완료!":"오늘의 퀘스트 "+n+" / 3"}</b><span>${q.D.done?"내일 또 만나요":"눌러서 이어 하기 →"}</span></button>`})()}
 ${S.welcome?`<p class="cmsg">반가워! 선물로 별사탕 30개를 줄게. 옷장에서 옷을 골라 봐!</p>`:''}${surpriseReady()?`<button class="surprise" data-act="surprise"><b>깜짝 퀴즈 도착!</b><span>3문제 맞히고 별사탕을 많이 받아요</span></button>`:''}
 </div></div></section>`}
 function closetView(){const sl=S.slot||'hat';const own=P.own||{};const eq=P.eq||{};const items=ITEMS.filter(i=>i.s===sl);
@@ -806,7 +824,8 @@ ${!rankOn()?`<p class="note">순위표 연결을 준비하고 있어요. 지금�
 
 function render(keepFocus){
 if(!P.me&&S.view!=='start')S.view='start';
-document.querySelector('.top .home').hidden=S.view==='home'||S.view==='start';updCoins();
+document.querySelector('.top .home').hidden=['home','start','closet','rank'].includes(S.view);updCoins();
+{const tb=document.getElementById('tabs');tb.hidden=S.view==='start';const cur=S.view==='home'?S.tab:S.view==='closet'||S.view==='rank'?S.view:(S.q&&S.view==='quiz'&&S.q.m==='daily')||(S.view==='cards'&&S.fc&&S.fc.daily)?'quest':S.view==='quiz'&&S.q&&S.q.m==='surprise'?'pet':'words';for(const x of tb.children)x.setAttribute('aria-current',x.dataset.t===cur?'page':'false')}
 if(S.view==='start'){app.innerHTML=startView();return}
 if(S.view==='closet'){app.innerHTML=closetView();return}
 if(S.view==='rank'){app.innerHTML=rankView();return}
@@ -824,6 +843,7 @@ if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
+if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');loadRank().then(()=>{if(S.view==='rank')render()})}else{S.tab=t;go('home')}return}
 if(a==='home')go('home');
 else if(a==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}
 else if(a==='slot'){S.slot=b.dataset.s;S.msg='';render()}
