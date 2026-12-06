@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리말 낱말 탐험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 신나는 그림책 선생님, 여덟 살 눈높이
+   IDEA: 햇빛에 반짝이는 호수(윤슬) 위에서 고운 낱말을 하나씩 건져 올리는 탐험 수첩
+   PICTURE: 해와 물결, 반짝이는 윤슬 위에 떠 있는 오늘의 낱말 카드
+   COLOUR/TYPE: 깊은 호수빛 청록 + 햇살 노랑 + 산호색 / Jua 제목, Gowun Dodum 본문
+   LAYOUT: 위 호수 띠(오늘의 낱말) → 놀이 고르기 → 나의 기록; 놀이 화면은 가운데 한 장 카드 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1d23);--ink:light-dark(#173038,#eaf4f3);--mute:light-dark(#57707a,#a2bcc1);
+--card:light-dark(#ffffff,#14303a);--line:light-dark(#d6e5e7,#2a4a55);--soft:light-dark(#eef7f7,#10262e);
+--lake:light-dark(#0b5d73,#08394a);--lake2:light-dark(#0f7893,#0c5266);--sun:#ffcf3f;--coral:#ff6f59;
+--ok:light-dark(#0b8f78,#38d1b2);--bad:light-dark(#d8432d,#ff8a74);--okbg:light-dark(#e3f7f2,#123d36);--badbg:light-dark(#fdebe7,#45231e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px max(5vw,16px);background:var(--lake);color:#fff}
+.top .brand{font-family:Jua;font-size:22px;padding:0 4px}
+.top .tog{margin-inline-start:auto}.top .home{background:rgba(255,255,255,.16);border-radius:999px;padding:0 16px;font-size:16px}
+.top .home[hidden]{display:none}
+/* 호수 띠 */
+.lake{position:relative;background:linear-gradient(var(--lake) 0 30%,var(--lake2));color:#fff;overflow:hidden;padding-bottom:clamp(40px,6vw,72px)}
+.lake>svg{position:absolute;inset:0;width:100%;height:100%}
+.twk{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.twk{animation:none;opacity:.7}.card3d{transition:none!important}}
+.lake .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,4vw,48px);align-items:center}
+.hello h1{font-size:clamp(34px,6vw,52px);color:#fff}
+.hello p{margin:12px 0 0;font-size:17px;color:#e3f3f6;max-width:30em}
+.today{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 40px rgba(0,30,40,.28)}
+.lbl{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:14px;background:var(--soft);color:var(--ink)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.word{font-family:Jua;font-size:clamp(40px,8vw,64px);line-height:1.05;margin:6px 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mean{font-size:19px;margin:6px 0 10px}
+.ex{background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0}
+.exl{display:flex;gap:6px;align-items:center;justify-content:space-between}.exl>span{flex:1}.exl.en{color:var(--mute);font-size:16px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.enTag{display:inline-block;font-size:12px;letter-spacing:.02em;background:var(--lake2);color:#fff;border-radius:6px;padding:1px 7px;margin-inline-end:4px;vertical-align:2px}.enx{color:var(--mute)}
+.wen{font-size:17px;color:var(--mute);font-family:'Gowun Dodum';margin-top:4px}
+.eng-off .wen,.eng-off .tile .wen{display:none}
+.top .tog{background:rgba(255,255,255,.16);border-radius:999px;padding:0 14px;font-size:15px}.top .tog[aria-pressed=true]{background:var(--sun);color:#3a2a00}
+.hl{color:var(--lake2);background:linear-gradient(transparent 60%,rgba(255,207,63,.55) 0);font-weight:700}
+:root[data-theme=dark] .hl{color:#7fe0f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hl{color:#7fe0f5}}
+.engl{font-size:16px;margin:4px 0 8px}.engl b{font-size:19px}
+.tip{font-size:15px;color:var(--mute);margin-top:6px}
+.spk{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--lake2);display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.spk svg{width:22px;height:22px}
+.spk.sm{width:36px;height:36px;min-height:36px}.spk.sm svg{width:18px;height:18px}
+body:not(.tts) .spk{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border-radius:14px;padding:0 20px;font-family:Jua;font-size:19px;background:var(--lake);color:#fff}
+.btn.y{background:var(--sun);color:#3a2a00}.btn.g{background:var(--soft);color:var(--ink)}.btn.c{background:var(--coral);color:#fff}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cats button{border-radius:999px;padding:0 16px;border:2px solid var(--line);background:var(--card);font-size:16px;display:inline-flex;align-items:center;gap:6px}
+.cats button[aria-pressed=true]{border-color:var(--lake2);background:var(--lake2);color:#fff}
+.cats i{width:10px;height:10px;border-radius:50%}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mode{text-align:start;border-radius:20px;padding:18px 18px 16px;background:var(--card);border:2px solid var(--line);display:grid;gap:6px;align-content:start}
+.mode:hover{border-color:var(--lake2)}
+.mode b{font-family:Jua;font-weight:400;font-size:24px}
+.mode span{font-size:15px;color:var(--mute)}
+.mode .bar{height:8px;border-radius:8px;width:56px}
+.soft{background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--card);border-radius:18px;padding:14px 16px}
+.stat b{display:block;font-family:Jua;font-weight:400;font-size:clamp(30px,6vw,42px);line-height:1.1}
+.stat span{font-size:15px;color:var(--mute)}
+.cbar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.cbar .tr{height:14px;border-radius:8px;background:var(--card);overflow:hidden}
+.cbar .tr div{height:100%;border-radius:8px}
+.cbar em{font-style:normal;text-align:end;white-space:nowrap;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+/* 놀이 화면 */
+.stage{max-width:680px;margin:0 auto}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:15px;color:var(--mute)}
+.prog .tr{flex:1;height:12px;border-radius:8px;background:var(--soft);overflow:hidden}
+.prog .tr div{height:100%;background:var(--sun);border-radius:8px;transition:width .3s}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px)}
+.ask{font-size:16px;color:var(--mute);margin-bottom:8px}
+.qtext{font-size:clamp(21px,4vw,26px);line-height:1.5}
+.blank{display:inline-block;min-width:3.5em;border-bottom:3px solid var(--sun);text-align:center;color:var(--mute);font-family:Jua}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opt{border-radius:16px;border:2px solid var(--line);background:var(--bg);padding:10px 12px;font-family:Jua;font-size:22px;min-height:64px}
+.opt.small{font-family:"Gowun Dodum";font-size:17px;font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--lake2)}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;border-radius:18px;padding:16px;background:var(--soft)}
+.fb h3{font-size:24px;margin-bottom:6px}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.next{margin-top:14px;width:100%}
+.result{text-align:center}
+.bigstars{display:flex;justify-content:center;gap:6px;margin:12px 0}
+.bigstars svg{width:56px;height:56px}
+.rlist{list-style:none;padding:0;margin:16px 0;text-align:start;display:grid;gap:6px}
+.rlist li{display:flex;gap:10px;align-items:baseline;background:var(--soft);border-radius:12px;padding:8px 12px;font-size:16px}
+.rlist .mk{font-family:Jua;width:1.5em;flex:none}
+/* 낱말 카드 */
+.flipwrap{perspective:1200px}
+.card3d{position:relative;transition:transform .5s;transform-style:preserve-3d;min-height:380px;cursor:pointer}
+.card3d.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);overflow:auto}
+.face.front{display:grid;place-items:center;text-align:center;background:linear-gradient(160deg,var(--card) 55%,var(--soft))}
+.face.back{transform:rotateY(180deg)}
+.front .word{justify-content:center;font-size:clamp(48px,11vw,76px)}
+.hint{font-size:15px;color:var(--mute)}
+.fcnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.fcnav .btn{padding:0 6px;font-size:17px}
+.lv{display:inline-flex;gap:2px}.lv svg{width:18px;height:18px}
+/* 도감 */
+.search{width:100%;font:inherit;font-size:17px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{text-align:start;border-radius:16px;background:var(--card);border:2px solid var(--line);padding:10px 12px;display:grid;gap:2px}
+.tile b{font-family:Jua;font-weight:400;font-size:22px}
+.tile small{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{color:var(--mute);padding:20px 0}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+@media(max-width:720px){.lake .wrap{grid-template-columns:minmax(0,1fr)}.hello p{display:none}}
+@media(max-width:520px){.top .brand{font-size:18px}.top .tog,.top .home{padding:0 10px;font-size:14px}.stats{gap:8px}.stat{padding:10px}.cbar{grid-template-columns:6.5em minmax(0,1fr) 3.4em}.opts{grid-template-columns:minmax(0,1fr)}.card3d{min-height:430px}.fcnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header class="top"><button class="brand" data-act="home">우리말 낱말 탐험</button><button class="tog" data-act="eng" aria-pressed="true" aria-label="영어 함께 보기">영어 보기</button><button class="home" data-act="home" hidden>← 처음으로</button></header>
+<main id="app"><div class="band">낱말 보물을 준비하고 있어요…</div></main>
+<script>
+{
+const CATS={snd:{n:'소리 흉내말',c:'#ff8a5b'},look:{n:'모양 흉내말',c:'#f2b400'},move:{n:'움직임 흉내말',c:'#3fa9dc'},mind:{n:'마음·기분',c:'#e0679f'},nat:{n:'자연·날씨',c:'#25a98f'},etc:{n:'알쏭달쏭 낱말',c:'#8a76e0'}};
+// [낱말, 주제, 뜻, 예문({ }=빈칸), 영어(짧게|풀이), 영어 예문, 알아 두기]
+const RAW=[
+['바스락','snd','마른 잎이나 종이를 밟거나 만질 때 나는 가벼운 소리','가을 숲길을 걸으니 낙엽이 {바스락} 소리를 냈어요.','rustle|the light, crunchy sound of dry leaves or paper','Dry leaves rustled under my feet.'],
+['후드득','snd','굵은 빗방울 같은 것이 갑자기 한꺼번에 떨어지는 소리','갑자기 빗방울이 {후드득} 떨어지기 시작했어요.','pitter-patter|the sound of big raindrops suddenly starting to fall','Big raindrops suddenly began to pitter-patter.'],
+['사각사각','snd','연필로 종이에 글씨를 쓰거나, 사과처럼 단단한 것을 씹을 때 나는 소리','조용한 교실에 연필 소리만 {사각사각} 들렸어요.','scratch-scratch, crunch|the sound of a pencil on paper, or of biting a crisp apple','Only the scratch-scratch of pencils filled the quiet classroom.'],
+['새근새근','snd','아기가 곤히 잠들어 조용히 숨 쉬는 소리','아기가 엄마 품에서 {새근새근} 잠들었어요.','breathing softly in sleep|the quiet breathing of a baby sound asleep','The baby is sleeping in Mom’s arms, breathing softly.'],
+['소곤소곤','snd','남이 못 듣게 작은 목소리로 가만가만 이야기하는 모양','친구가 내 귀에 비밀을 {소곤소곤} 말해 주었어요.','whispering|talking very quietly so others can’t hear','My friend whispered a secret in my ear.'],
+['도란도란','snd','여럿이 낮은 목소리로 정답게 이야기하는 소리','저녁을 먹고 가족이 {도란도란} 이야기를 나눴어요.','chatting softly and warmly|people talking together in gentle, friendly voices','After dinner, my family chatted softly together.'],
+['웅성웅성','snd','여러 사람이 모여 수군수군 떠드는 소리','선생님이 오시기 전, 교실이 {웅성웅성} 소란스러웠어요.','murmuring, buzzing|many people talking at once in low voices','Before the teacher came, the classroom was buzzing with murmurs.'],
+['왁자지껄','snd','여럿이 정신없을 만큼 시끄럽게 떠드는 모양','쉬는 시간이 되자 운동장이 {왁자지껄}했어요.','noisy and lively|lots of people talking and shouting loudly','At recess, the playground was noisy and lively.'],
+['키득키득','snd','웃음을 참으려다 참지 못하고 입속으로 웃는 소리','짝꿍과 눈이 마주쳐서 {키득키득} 웃음이 났어요.','giggling|laughing quietly while trying not to','My deskmate and I looked at each other and giggled.'],
+['칭얼칭얼','snd','아기가 불편하거나 마음에 안 들어 짜증 내며 자꾸 보채는 소리','졸린 동생이 {칭얼칭얼} 보채요.','whining, fussing|a small child complaining and crying a little','My sleepy little brother keeps whining and fussing.'],
+['투덜투덜','snd','마음에 안 들어서 낮은 목소리로 자꾸 불평하는 모양','형은 숙제가 많다고 {투덜투덜} 혼잣말을 했어요.','grumbling|complaining in a low voice','My big brother grumbled that he had too much homework.'],
+['찰랑찰랑','snd','물이 가득 차서 넘칠 듯 가볍게 흔들리는 모양','물을 가득 부었더니 컵이 {찰랑찰랑}해요.','brimming and sloshing|water so full it gently sways at the top','I filled the cup so full that the water sloshed at the brim.'],
+['게슴츠레','look','졸려서 눈이 흐리멍덩하고 반쯤 감긴 모양','동생이 {게슴츠레}한 눈으로 아침을 먹어요.','drowsy-eyed|sleepy eyes that are half-closed','My little sister eats breakfast with sleepy, half-closed eyes.','반대말처럼 쓰이는 말: 초롱초롱'],
+['초롱초롱','look','눈이 맑고 반짝반짝 빛나는 모양','아이들이 {초롱초롱}한 눈으로 이야기를 들었어요.','bright-eyed|clear, sparkling, wide-awake eyes','The children listened with bright, sparkling eyes.'],
+['몽글몽글','look','동글동글 뭉쳐 있고 말랑말랑 부드러운 모양','하늘에 솜사탕 같은 구름이 {몽글몽글} 떠 있어요.','soft and puffy|round, squishy, and fluffy','Soft, puffy clouds like cotton candy float in the sky.'],
+['소복이','look','눈이나 물건이 볼록하게 많이 쌓이거나 담긴 모양','밤새 하얀 눈이 {소복이} 쌓였어요.','heaped up|piled up high and round','White snow piled up high overnight.'],
+['옹기종기','look','크고 작은 것들이 여기저기 사이좋게 모여 있는 모양','병아리들이 엄마 닭 곁에 {옹기종기} 모여 있어요.','huddled together|many little things gathered close in a group','The chicks are huddled together beside the mother hen.'],
+['뭉게뭉게','look','구름이나 연기가 둥글게 뭉쳐 자꾸 피어오르는 모양','굴뚝에서 하얀 연기가 {뭉게뭉게} 피어올라요.','billowing|puffing up in big round clouds','White smoke billows up from the chimney.'],
+['부스스','look','머리카락이 어지럽게 일어나 흐트러진 모양','아빠가 {부스스}한 머리로 일어나셨어요.','messy, tousled|hair sticking up every which way (bed head)','Dad got up with messy bed hair.'],
+['반들반들','look','겉이 윤이 날 만큼 아주 매끄러운 모양','할머니가 닦으신 마룻바닥이 {반들반들}해요.','shiny and smooth|so smooth that it gleams','The floor Grandma polished is shiny and smooth.'],
+['보송보송','look','잘 말라서 물기 없이 보드라운 모양','햇볕에 말린 이불이 {보송보송}해요.','dry and fluffy|nicely dried and soft to touch','The blanket dried in the sun is soft and fluffy.'],
+['꼬질꼬질','look','옷이나 몸에 때가 많아 아주 지저분한 모양','흙장난을 했더니 옷이 {꼬질꼬질}해졌어요.','grubby, grimy|very dirty and messy','After playing in the dirt, my clothes got all grubby.'],
+['포슬포슬','look','물기가 적어서 잘 부서지고 보드라운 모양 (삶은 감자처럼)','갓 찐 감자가 {포슬포슬} 맛있어요.','fluffy and crumbly|soft and dry so it breaks apart easily, like a steamed potato','The freshly steamed potato is fluffy and crumbly.'],
+['함초롬하다','look','젖어 있거나 차분하게 서려 있는 모습이 가지런하고 고운 모양','아침 이슬에 젖은 꽃잎이 {함초롬}해요.','fresh and dewy|neat, calm, and lovely, like a flower wet with dew','The petals, wet with morning dew, look fresh and lovely.'],
+['소담하다','look','생김새가 탐스럽고 보기 좋다','접시에 딸기가 {소담}하게 담겨 있어요.','plump and lovely|nicely full and pleasing to look at','Plump, lovely strawberries are piled on the plate.'],
+['살금살금','move','남이 모르게 조심조심 가만가만 움직이는 모양','고양이가 {살금살금} 다가왔어요.','sneakily, on tiptoe|moving quietly so no one notices','The cat crept up quietly.'],
+['어슬렁어슬렁','move','몸집 큰 동물이나 사람이 천천히 이리저리 돌아다니는 모양','곰이 숲속을 {어슬렁어슬렁} 돌아다녀요.','ambling, prowling|walking around slowly and lazily','A bear ambles slowly through the forest.'],
+['뒤뚱뒤뚱','move','몸이 이쪽저쪽으로 기우뚱기우뚱 흔들리며 걷는 모양','펭귄이 {뒤뚱뒤뚱} 걸어가요.','waddling|walking while swaying from side to side','The penguin waddles along.'],
+['두리번두리번','move','눈을 크게 뜨고 여기저기 휘둘러 살펴보는 모양','길을 잃은 아이가 {두리번두리번} 엄마를 찾아요.','looking around|turning your head here and there to search','The lost child looks all around for Mom.'],
+['갸우뚱','move','고개를 한쪽으로 살짝 기울이는 모양','어려운 문제를 보고 고개를 {갸우뚱}했어요.','tilting your head|leaning your head to one side, often when puzzled','I tilted my head at the tricky question.'],
+['꾸벅꾸벅','move','졸면서 머리를 앞으로 숙였다 들었다 하는 모양','할아버지가 소파에서 {꾸벅꾸벅} 졸고 계세요.','nodding off|dozing with your head bobbing down and up','Grandpa is nodding off on the sofa.'],
+['꼼지락꼼지락','move','몸을 천천히 조금씩 자꾸 움직이는 모양','발가락을 {꼼지락꼼지락} 움직여 보세요.','wiggling|moving little by little, again and again','Try wiggling your toes.'],
+['너울너울','move','물결이나 천, 나뭇잎이 부드럽게 굽이치며 움직이는 모양','바람에 커튼이 {너울너울} 춤을 춰요.','swaying in waves|moving gently up and down like waves','The curtains sway gently in the wind.'],
+['오들오들','move','춥거나 무서워서 몸을 자꾸 떠는 모양','비를 맞은 강아지가 {오들오들} 떨고 있어요.','shivering|shaking from cold or fear','The puppy, wet from the rain, is shivering.'],
+['차곡차곡','move','물건을 가지런히 겹쳐 쌓는 모양','다 갠 옷을 서랍에 {차곡차곡} 넣었어요.','neatly stacked|piled up tidily, one on top of another','I stacked the folded clothes neatly in the drawer.'],
+['주섬주섬','move','여기저기 흩어진 물건을 하나하나 주워 챙기는 모양','놀이가 끝나고 장난감을 {주섬주섬} 챙겼어요.','picking up one by one|gathering scattered things bit by bit','After playing, I picked up my toys one by one.'],
+['허겁지겁','move','마음이 급해서 몹시 허둥대는 모양','배가 너무 고파서 밥을 {허겁지겁} 먹었어요.','in a frantic hurry|rushing because you can’t wait','I was so hungry that I gobbled my food in a hurry.'],
+['우물쭈물','move','분명하게 하지 못하고 자꾸 망설이는 모양','발표할 때 {우물쭈물}하다가 용기를 냈어요.','hesitating|not sure what to do or say, so you hold back','I hesitated at first, then found the courage to speak.'],
+['덩실덩실','move','신이 나서 팔다리를 흥겹게 움직이며 춤추는 모양','상을 받은 형이 {덩실덩실} 춤을 췄어요.','dancing for joy|moving arms and legs happily to celebrate','My brother danced for joy when he won the prize.'],
+['우두커니','move','아무것도 안 하고 멍하니 한자리에 서 있거나 앉아 있는 모양','친구를 기다리며 문 앞에 {우두커니} 서 있었어요.','standing blankly|staying still in one place, lost in thought','I stood blankly at the door, waiting for my friend.'],
+['물끄러미','move','한곳을 가만히 바라보는 모양','강아지가 내 과자를 {물끄러미} 쳐다봐요.','staring quietly|looking at one thing for a long time without moving','The puppy is quietly staring at my snack.'],
+['사부작사부작','move','크게 힘들이지 않고 가볍게 이것저것 계속 하는 모양','동생이 방에서 {사부작사부작} 무언가를 만들어요.','pottering about|quietly busy with little things','My sister is quietly busy making something in her room.'],
+['화들짝','move','갑자기 깜짝 놀라 펄쩍 뛸 듯이 움직이는 모양','천둥소리에 {화들짝} 놀랐어요.','with a start|jumping because you are suddenly surprised','I jumped with a start at the thunder.'],
+['으스스하다','mind','춥거나 무서워서 몸이 오싹해지는 느낌이 들다','불 꺼진 복도는 정말 {으스스}했어요.','creepy, eerie|so spooky or chilly that it gives you goosebumps','The dark hallway was really creepy.','‘으스스’처럼 소름 돋는 느낌을 나타내는 말: 오싹, 으슬으슬'],
+['오싹','mind','몹시 무섭거나 추워서 갑자기 소름이 돋는 모양','귀신 이야기를 듣고 등이 {오싹}했어요.','a sudden chill|the shiver down your spine when you are scared','I felt a chill down my spine after the ghost story.'],
+['머쓱하다','mind','무안하거나 흥이 깨져서 어색하고 멋쩍다','손을 흔들었는데 친구가 못 봐서 {머쓱}했어요.','awkward, embarrassed|feeling a little silly when things don’t go as planned','I waved, but my friend didn’t see me, so I felt awkward.'],
+['뾰로통하다','mind','마음에 안 들어 화난 티가 얼굴에 나타나 있다','간식을 못 먹은 동생이 {뾰로통}해졌어요.','pouty, sulky|showing you are upset with your face','My brother got pouty because he didn’t get a snack.'],
+['시큰둥하다','mind','별로 마음에 들지 않아 관심 없고 시들하다','형은 내 그림을 보고 {시큰둥}하게 대답했어요.','unimpressed|not interested and not excited','My brother looked at my drawing and answered with no interest.'],
+['뿌듯하다','mind','기쁨이나 자랑스러움이 마음에 가득 차서 벅차다','혼자 방 청소를 다 하니 마음이 {뿌듯}했어요.','proud and satisfied|happy because you did something well','I felt proud after cleaning my room all by myself.'],
+['조마조마','mind','무슨 일이 생길까 봐 마음이 졸이고 불안한 모양','이어달리기를 보며 마음이 {조마조마}했어요.','nervous|worried about what will happen next','I was so nervous watching the relay race.'],
+['안절부절','mind','마음이 불안해서 어찌할 바를 모르는 모양','숙제를 안 가져와서 {안절부절}못했어요.','fidgety with worry|so worried you can’t sit still','I forgot my homework and couldn’t sit still with worry.','‘안절부절못하다’처럼 붙여 써요.'],
+['싱숭생숭','mind','마음이 들떠서 이리저리 어수선한 모양','방학 전날이라 마음이 {싱숭생숭}해요.','restless, unsettled|excited and jumbled so you can’t focus','It’s the day before vacation, so I feel restless.'],
+['후련하다','mind','답답했던 마음이 풀려 시원하다','친구에게 사과하고 나니 마음이 {후련}했어요.','relieved|feeling light after a worry goes away','I felt relieved after saying sorry to my friend.'],
+['아늑하다','mind','따뜻하고 포근하여 편안한 느낌이 있다','이불로 만든 비밀 기지는 정말 {아늑}해요.','cozy, snug|warm, soft, and comfortable','My blanket fort is really cozy.'],
+['흐뭇하다','mind','마음에 들어서 아주 만족스럽고 기쁘다','할머니가 우리를 보며 {흐뭇}하게 웃으셨어요.','pleased|warmly happy with how things are','Grandma smiled at us, looking very pleased.'],
+['노곤하다','mind','몸이 나른하고 피곤하다','수영을 하고 나니 몸이 {노곤}해요.','tired and drowsy|worn out in a relaxed, sleepy way','After swimming, I feel tired and drowsy.'],
+['서운하다','mind','기대한 만큼 되지 않아 아쉽고 섭섭하다','친한 친구가 이사를 간다니 {서운}해요.','sad and disappointed|a little hurt or sorry that something happened','I feel sad that my best friend is moving away.'],
+['생글생글','mind','눈과 입으로 소리 없이 정답게 자꾸 웃는 모양','동생이 {생글생글} 웃으며 다가왔어요.','smiling sweetly|giving a soft, happy smile again and again','My little sister came over, smiling sweetly.'],
+['윤슬','nat','햇빛이나 달빛에 비쳐 반짝이는 잔물결','호수 위에 {윤슬}이 반짝반짝 빛나요.','sparkling ripples|sunlight or moonlight glittering on little waves','Sparkling ripples glitter on the lake.','이 앱의 반짝이는 물결 그림이 바로 윤슬이에요!'],
+['여우비','nat','해가 쨍쨍한데 잠깐 내리다 그치는 비','해가 났는데 {여우비}가 잠깐 내렸어요.','sun shower|rain that falls while the sun is shining','The sun was out, but a sun shower fell for a moment.','옛날에는 ‘여우가 시집가는 날’ 내리는 비라고 했대요.'],
+['함박눈','nat','굵고 탐스럽게 펑펑 내리는 눈','크리스마스에 {함박눈}이 펑펑 내렸어요.','big fluffy snow|large, soft snowflakes falling thickly','Big, fluffy snowflakes fell on Christmas.'],
+['진눈깨비','nat','비와 눈이 섞여서 내리는 것','{진눈깨비}가 와서 길이 질척해요.','sleet|rain and snow falling together','Sleet fell, so the road is slushy.'],
+['아지랑이','nat','따뜻한 봄날, 햇볕에 공기가 아른아른 흔들려 보이는 것','봄 들판에 {아지랑이}가 피어올라요.','heat haze|air that seems to wobble and shimmer on a warm day','Heat haze shimmers over the spring field.'],
+['꽃샘추위','nat','봄에 꽃이 필 무렵 갑자기 찾아오는 추위','{꽃샘추위} 때문에 다시 두꺼운 옷을 입었어요.','spring cold snap|a sudden chill just as flowers begin to bloom','Because of the spring cold snap, I wore a thick coat again.','꽃이 피는 걸 샘내는(질투하는) 추위라는 뜻이에요.'],
+['땅거미','nat','해가 진 뒤 어둑어둑해지는 때','{땅거미}가 지기 전에 집에 돌아왔어요.','dusk|the dim time just after the sun goes down','I came home before dusk fell.','거미가 아니에요! 저녁 어스름을 말해요.'],
+['해거름','nat','해가 서쪽으로 넘어갈 무렵','{해거름}이 되자 새들이 둥지로 돌아갔어요.','sundown|the time when the sun is setting','At sundown, the birds flew back to their nests.'],
+['휘영청','nat','달빛이 아주 밝은 모양','추석날 밤, 보름달이 {휘영청} 밝아요.','brilliantly bright (moonlight)|the moon shining very brightly','On Chuseok night, the full moon shines brilliantly.'],
+['물보라','nat','물결이 부딪쳐 사방으로 흩어지는 작은 물방울','파도가 바위에 부딪쳐 하얀 {물보라}가 일었어요.','spray|tiny drops of water flying up when waves crash','Waves crashed on the rocks, sending up white spray.'],
+['상고대','nat','나무나 풀에 내려 눈꽃처럼 하얗게 얼어붙은 서리','겨울 산 나무마다 {상고대}가 하얗게 피었어요.','rime, frost flowers|white frost that coats trees like snow','White rime covered every tree on the winter mountain.'],
+['산들바람','nat','시원하고 가볍게 부는 바람','{산들바람}이 불어서 기분이 좋아요.','gentle breeze|a cool, light wind','A gentle breeze makes me feel good.'],
+['단비','nat','꼭 필요할 때 알맞게 내리는 반가운 비','가뭄 끝에 {단비}가 내려 농부들이 기뻐했어요.','welcome rain|rain that comes just when it is needed','After the dry spell, welcome rain fell and the farmers were happy.'],
+['물안개','nat','강이나 호수에서 피어오르는 안개','이른 아침 강 위로 {물안개}가 피어올라요.','mist over water|fog rising from a river or lake','Early in the morning, mist rises over the river.'],
+['보슬보슬','nat','눈이나 비가 가늘고 조용히 내리는 모양','봄비가 {보슬보슬} 내려요.','drizzling gently|light rain falling softly and quietly','Spring rain is drizzling gently.'],
+['시시콜콜','etc','아주 작고 사소한 것까지 하나하나 다','동생은 학교에서 있었던 일을 {시시콜콜} 다 이야기해요.','every little detail|telling or asking about even the tiniest things','My little brother tells every little detail about his school day.','비슷한 말: 미주알고주알'],
+['미주알고주알','etc','아주 사소한 일까지 속속들이 낱낱이','할머니께 여행 이야기를 {미주알고주알} 들려드렸어요.','all the ins and outs|telling everything, down to the smallest bit','I told Grandma all about the trip, down to the smallest bit.'],
+['아스라이','etc','보일 듯 말 듯 아주 멀리, 또는 기억이 흐릿하게','산꼭대기에 오르니 바다가 {아스라이} 보였어요.','faintly, far away|so far off it can barely be seen','From the mountaintop, I could faintly see the sea far away.'],
+['시나브로','etc','모르는 사이에 조금씩 조금씩','책을 읽다 보니 {시나브로} 날이 어두워졌어요.','little by little|so slowly you don’t even notice','While I was reading, it grew dark little by little.'],
+['흐지부지','etc','끝까지 제대로 하지 못하고 흐리멍덩하게 끝나 버리는 모양','줄넘기 연습을 하다가 {흐지부지} 그만두었어요.','fizzling out|ending without really finishing','My jump-rope practice just fizzled out.'],
+['가물가물','etc','기억이 흐릿해서 떠오를 듯 말 듯 한 모양','아기 때 일은 {가물가물}해요.','hazy, dim|hard to remember clearly','My memories from when I was a baby are hazy.'],
+['오순도순','etc','서로 정답게 사이좋게 지내거나 이야기하는 모양','형제가 {오순도순} 사이좋게 놀아요.','getting along warmly|being kind and friendly together','The brothers play together warmly and happily.'],
+['데면데면','etc','친하지 않은 듯 서먹서먹하게 대하는 모양','처음 만난 사촌과 {데면데면}했지만 금방 친해졌어요.','distant, awkward|acting like you don’t know each other well','At first my cousin and I were a bit distant, but we soon became friends.'],
+['너스레','etc','남을 웃기려고 수다스럽게 늘어놓는 말이나 행동','삼촌은 {너스레}를 떨며 우리를 웃겨 주셨어요.','playful chatter|silly talk to make people laugh','My uncle made us laugh with his playful chatter.','‘너스레를 떨다’처럼 써요.'],
+['노루잠','etc','깊이 못 들고 자꾸 깨는 얕은 잠','소풍 전날 밤, 설레서 {노루잠}을 잤어요.','light, restless sleep|sleep where you keep waking up','The night before the field trip, I was so excited that I kept waking up.','겁 많은 노루처럼 자꾸 깨는 잠이에요.'],
+['까치발','etc','발뒤꿈치를 들고 발끝으로 선 발','{까치발}을 하고 선반 위 과자를 꺼냈어요.','tiptoe|standing up on the tips of your toes','I stood on tiptoe to reach the snack on the shelf.'],
+['곰곰이','etc','여러 가지로 깊이 생각하는 모양','엄마 생신 선물을 {곰곰이} 생각해 봤어요.','carefully, deeply (thinking)|thinking about something for a long time','I thought carefully about a birthday present for Mom.'],
+['고즈넉하다','etc','고요하고 아늑하다','눈 내린 산속 절이 {고즈넉}해요.','quiet and peaceful|calm, still, and cozy','The temple in the snowy mountains is quiet and peaceful.'],
+['오롯이','etc','모자람 없이 온전하게','이 그림은 {오롯이} 내 힘으로 그렸어요.','completely, wholly|all of it, with nothing missing','I drew this picture completely on my own.'],
+['단잠','etc','아주 달게 푹 자는 잠','놀이공원에 다녀와서 {단잠}에 빠졌어요.','sweet, deep sleep|sleeping soundly and happily','After the amusement park, I fell into a sweet, deep sleep.']
+];
+// 새 낱말: [낱말, 주제, 뜻, 예문1, 영어(짧게|풀이), 영어 예문1, 팁, 예문2, 영어 예문2]
+const MORE=[
+['보글보글','snd','물이 끓을 때 작은 거품이 생기며 나는 소리','냄비에서 된장찌개가 {보글보글} 끓어요.','bubbling|the sound of little bubbles in boiling water','The soybean stew is bubbling in the pot.','','어항 속에서 공기 방울이 {보글보글} 올라와요.','Air bubbles rise up in the fish tank.'],
+['달그락','snd','작고 단단한 물건이 서로 부딪쳐 나는 소리','부엌에서 그릇이 {달그락} 부딪치는 소리가 들려요.','clatter|the sound of small, hard things knocking together','I hear dishes clattering in the kitchen.','','필통 속 연필이 {달그락} 소리를 내요.','The pencils clatter in my pencil case.'],
+['쨍그랑','snd','유리 같은 것이 깨지거나 부딪칠 때 나는 날카로운 소리','컵이 떨어져서 {쨍그랑} 깨졌어요.','crash, smash|the sharp sound of glass breaking','The cup fell and broke with a crash.','','공이 창문에 맞아 {쨍그랑} 소리가 났어요.','The ball hit the window with a smash.'],
+['부스럭','snd','마른 잎이나 종이, 비닐 따위를 건드릴 때 나는 소리','과자 봉지에서 {부스럭} 소리가 났어요.','crinkle, rustle|the sound of moving paper or plastic','I heard the snack bag crinkle.','','밤에 덤불 속에서 무언가 {부스럭}거렸어요.','Something rustled in the bushes at night.'],
+['콜록콜록','snd','감기에 걸려 자꾸 기침하는 소리','감기에 걸린 동생이 {콜록콜록} 기침을 해요.','cough cough|the sound of coughing again and again','My sick little brother keeps coughing.','','먼지가 날려서 {콜록콜록} 기침이 났어요.','The dust made me cough and cough.'],
+['훌쩍훌쩍','snd','콧물을 들이마시거나 소리를 죽여 우는 소리','넘어진 아이가 {훌쩍훌쩍} 울어요.','sniffling|crying quietly, or sniffing a runny nose','The child who fell is sniffling.','','감기에 걸려 코를 {훌쩍훌쩍}거렸어요.','I had a cold and kept sniffling.'],
+['재잘재잘','snd','작은 목소리로 빠르게 자꾸 이야기하는 소리 (참새나 아이들처럼)','참새들이 나뭇가지에서 {재잘재잘} 떠들어요.','chattering, twittering|talking quickly and happily, like little birds','Sparrows are chattering in the tree.','','친구들과 {재잘재잘} 이야기하며 집에 갔어요.','I chattered with my friends all the way home.'],
+['똑딱똑딱','snd','시계가 일정하게 움직이며 내는 소리','조용한 방에 시계 소리만 {똑딱똑딱} 들려요.','tick-tock|the sound of a clock','Only the tick-tock of the clock fills the quiet room.','','시계가 {똑딱똑딱} 소리를 내며 밤이 깊어 가요.','The clock goes tick-tock as the night grows late.'],
+['우르릉','snd','천둥 같은 것이 무겁게 울리는 소리','먹구름 사이로 천둥이 {우르릉} 울렸어요.','rumble|the deep, rolling sound of thunder','Thunder rumbled through the dark clouds.','','트럭이 {우르릉} 소리를 내며 지나갔어요.','A truck rumbled past.'],
+['철썩','snd','파도가 바위에 부딪치거나 물을 세게 칠 때 나는 소리','파도가 바위에 {철썩} 부딪쳐요.','splash, slap|the sound of a wave hitting a rock','The waves splash against the rocks.','','물고기가 꼬리로 물을 {철썩} 쳤어요.','The fish slapped the water with its tail.'],
+['오동통하다','look','키가 작고 몸이 통통하다','아기 손이 {오동통}해요.','chubby|small and plump','The baby’s hands are chubby.','','해바라기씨를 먹은 햄스터 볼이 {오동통}해졌어요.','The hamster ate sunflower seeds, and its cheeks got chubby.'],
+['쭈글쭈글','look','구겨지거나 주름이 많이 잡힌 모양','오래 목욕했더니 손가락이 {쭈글쭈글}해졌어요.','wrinkly, crumpled|full of wrinkles or creases','After a long bath, my fingers got wrinkly.','','가방 속 시험지가 {쭈글쭈글} 구겨졌어요.','The test paper in my bag got all crumpled.'],
+['송골송골','look','땀이나 물방울이 겉에 작게 많이 맺힌 모양','달리기를 했더니 이마에 땀이 {송골송골} 맺혔어요.','beading|little drops forming all over','After running, sweat beaded on my forehead.','','차가운 컵에 물방울이 {송골송골} 맺혔어요.','Little drops of water beaded on the cold cup.'],
+['오밀조밀','look','작은 것들이 솜씨 있고 촘촘하게 모여 있는 모양','인형의 집에 작은 가구가 {오밀조밀} 놓여 있어요.','small and intricate|lots of tiny things arranged neatly and closely','Tiny furniture is neatly packed into the dollhouse.','','필통 안에 작은 지우개들이 {오밀조밀} 들어 있어요.','Tiny erasers are packed neatly in my pencil case.'],
+['말끔하다','look','티 없이 깨끗하고 깔끔하다','대청소를 했더니 교실이 {말끔}해졌어요.','spotless|neat and perfectly clean','After the big cleanup, the classroom was spotless.','','형이 머리를 {말끔}하게 자르고 왔어요.','My brother came back with a neat, clean haircut.'],
+['삐뚤빼뚤','look','이리저리 비뚤어진 모양','처음 쓴 글씨가 {삐뚤빼뚤}해요.','wobbly, crooked|not straight, going this way and that','My first handwriting was all wobbly.','','자 없이 선을 그었더니 {삐뚤빼뚤}해졌어요.','I drew a line without a ruler, and it came out crooked.'],
+['노릇노릇','look','군데군데 노르스름하게 잘 익은 모양','빵이 {노릇노릇} 맛있게 구워졌어요.','golden brown|toasted to a nice yellow-brown','The bread is toasted golden brown.','','할머니가 부치신 전이 {노릇노릇} 익어 가요.','The pancakes Grandma is frying are turning golden brown.'],
+['발그레하다','look','엷게 붉은 빛이 돌다','추운 데서 놀았더니 볼이 {발그레}해졌어요.','rosy|a little pink or red','My cheeks turned rosy after playing in the cold.','','부끄러워서 얼굴이 {발그레}해졌어요.','I felt shy, and my face turned rosy.'],
+['아롱다롱','look','여러 빛깔의 점이나 줄이 촘촘하게 무늬를 이룬 모양','나비 날개에 {아롱다롱} 예쁜 무늬가 있어요.','colorfully patterned|covered with dots and stripes of many colors','The butterfly’s wings have pretty, colorful patterns.','','꽃밭에 꽃들이 {아롱다롱} 피었어요.','Flowers bloomed in colorful patches in the garden.'],
+['엉금엉금','move','큰 동물이 느릿느릿 기어가는 모양','거북이가 모래 위를 {엉금엉금} 기어가요.','crawling slowly|moving along slowly on all fours','The turtle crawls slowly across the sand.','','아기가 {엉금엉금} 기어서 나에게 왔어요.','The baby crawled slowly over to me.'],
+['깡충깡충','move','짧은 다리로 힘 있게 자꾸 뛰어오르는 모양','토끼가 {깡충깡충} 뛰어가요.','hopping|jumping up and down with short legs','The rabbit hops along.','','기분이 좋아서 {깡충깡충} 뛰었어요.','I was so happy that I hopped around.'],
+['비틀비틀','move','몸을 가누지 못하고 쓰러질 듯 이리저리 흔들리는 모양','빙글빙글 돌고 나니 {비틀비틀} 걸음이 꼬였어요.','wobbling, staggering|swaying as if about to fall','After spinning around, I wobbled as I walked.','','처음 자전거를 탈 때 {비틀비틀}했어요.','When I first rode a bike, I wobbled all over.'],
+['성큼성큼','move','다리를 높이 들어 크게 떼며 걷는 모양','아빠가 {성큼성큼} 앞서 걸어가셨어요.','with big strides|walking with long, big steps','Dad walked ahead with big strides.','','키다리 거인이 {성큼성큼} 걸어왔어요.','The tall giant came striding over.'],
+['종종걸음','move','발을 짧게 자주 떼며 바삐 걷는 걸음','늦을까 봐 {종종걸음}으로 학교에 갔어요.','quick little steps|walking fast with short steps','Afraid of being late, I hurried to school with quick little steps.','','병아리가 엄마를 따라 {종종걸음}을 쳐요.','The chick follows its mother with quick little steps.'],
+['쭈뼛쭈뼛','move','부끄럽거나 어색해서 자꾸 머뭇거리는 모양','전학 온 친구가 {쭈뼛쭈뼛} 교실로 들어왔어요.','shyly, hesitantly|holding back because you feel shy','The new student came into the class shyly.','','동생이 {쭈뼛쭈뼛} 인사를 했어요.','My little brother said hello shyly.'],
+['빈둥빈둥','move','아무 일도 하지 않고 게으르게 노는 모양','방학이라고 하루 종일 {빈둥빈둥} 놀았어요.','lazing around|doing nothing at all','Since it was vacation, I lazed around all day.','','고양이가 소파에서 {빈둥빈둥} 누워 있어요.','The cat is lazing around on the sofa.'],
+['꿈틀꿈틀','move','몸을 이리저리 구부리며 자꾸 움직이는 모양','비 온 뒤 지렁이가 {꿈틀꿈틀} 기어가요.','wriggling|twisting and bending your body as you move','After the rain, an earthworm wriggles along.','','애벌레가 나뭇잎 위에서 {꿈틀꿈틀} 움직여요.','A caterpillar wriggles on the leaf.'],
+['데굴데굴','move','큰 물건이 계속 굴러가는 모양','공이 언덕 아래로 {데굴데굴} 굴러갔어요.','rolling over and over|turning round and round as it moves','The ball rolled over and over down the hill.','','너무 웃겨서 바닥을 {데굴데굴} 굴렀어요.','It was so funny that I rolled around on the floor.'],
+['기웃기웃','move','무엇을 보려고 고개를 이쪽저쪽 자꾸 내미는 모양','동생이 부엌을 {기웃기웃} 들여다봐요.','peeking in|stretching your neck to sneak a look','My sister keeps peeking into the kitchen.','','고양이가 상자 안을 {기웃기웃} 살펴요.','The cat peeks into the box.'],
+['흐느적흐느적','move','힘없이 늘어져 자꾸 흔들리는 모양','바람 인형이 {흐느적흐느적} 춤을 춰요.','floppy, limp|swaying loosely with no strength','The inflatable tube man dances all floppy.','','너무 피곤해서 {흐느적흐느적} 걸었어요.','I was so tired that I walked all floppy.'],
+['옴짝달싹','move','몸을 아주 조금 움직이는 모양 (주로 ‘못하다’와 함께 써요)','사람이 너무 많아서 {옴짝달싹} 못했어요.','(can’t) budge|not able to move even a tiny bit','There were so many people that I couldn’t budge an inch.','‘옴짝달싹 못하다’처럼 써요.','이불에 꽁꽁 싸여서 {옴짝달싹}할 수 없었어요.','Wrapped tight in the blanket, I couldn’t move at all.'],
+['설레다','mind','기대되는 마음에 들떠서 가슴이 두근거리다','내일 소풍을 간다니 마음이 {설레}요.','excited, heart fluttering|so happy waiting for something that your heart beats fast','I’m so excited because we’re going on a field trip tomorrow.','‘설레이다’가 아니라 ‘설레다’가 맞는 말이에요.','새 학년 첫날이라 가슴이 {설레}었어요.','It was the first day of the new school year, and my heart fluttered.'],
+['겸연쩍다','mind','쑥스럽고 미안해서 어색하다','친구 이름을 잘못 불러서 {겸연쩍}게 웃었어요.','sheepish|a little embarrassed and sorry','I called my friend by the wrong name and smiled sheepishly.','','칭찬을 받으니 {겸연쩍}어서 머리를 긁적였어요.','I felt sheepish at the praise and scratched my head.'],
+['짓궂다','mind','장난으로 남을 귀찮게 하거나 괴롭히는 데가 있다','{짓궂}은 오빠가 내 인형을 숨겼어요.','mischievous, teasing|playfully bothering others','My mischievous big brother hid my doll.','','친구가 {짓궂}게 내 모자를 가져갔어요.','My friend teasingly took my hat.'],
+['시무룩하다','mind','마음에 들지 않아 말없이 언짢은 얼굴을 하다','비 때문에 소풍이 취소되자 동생이 {시무룩}해졌어요.','glum|quiet and unhappy-looking','My sister turned glum when the picnic was canceled because of rain.','','혼난 강아지가 {시무룩}하게 엎드려 있어요.','The puppy is lying down glumly after being scolded.'],
+['홀가분하다','mind','짐이나 걱정이 없어서 가볍고 편안하다','숙제를 다 끝내니 마음이 {홀가분}해요.','light and free|carefree, with nothing weighing on you','With all my homework done, I feel light and free.','','무거운 가방을 내려놓으니 {홀가분}했어요.','I felt light and free after putting down my heavy bag.'],
+['얼떨떨하다','mind','뜻밖의 일에 놀라서 정신이 얼떨하다','갑자기 상을 받아서 {얼떨떨}했어요.','dazed, stunned|so surprised you can’t think clearly','I won a prize so suddenly that I felt dazed.','','깜짝 파티에 {얼떨떨}해서 말이 안 나왔어요.','I was so stunned by the surprise party that I couldn’t speak.'],
+['애틋하다','mind','서로 아끼고 그리워하는 마음이 깊고 안타깝다','할머니와 헤어질 때 마음이 {애틋}했어요.','tender, full of love|caring deeply and missing someone','Saying goodbye to Grandma made my heart ache with love.','','언니가 동생을 {애틋}하게 안아 주었어요.','The older sister hugged her little sister tenderly.'],
+['의젓하다','mind','말이나 행동이 점잖고 어른스럽다','동생을 잘 돌봐서 {의젓}하다는 칭찬을 들었어요.','mature, grown-up|calm and behaving like an older person','I was praised for being so grown-up when I looked after my brother.','','발표하는 모습이 아주 {의젓}했어요.','You looked very grown-up when you gave your talk.'],
+['살갑다','mind','마음씨가 부드럽고 정답다','이웃 할머니는 늘 {살갑}게 인사해 주세요.','warm and affectionate|gentle and friendly','The grandma next door always greets me warmly.','','고양이가 {살갑}게 내 다리에 몸을 비벼요.','The cat rubs against my leg affectionately.'],
+['포근하다','mind','따뜻하고 부드러워 편안하다','엄마 품은 언제나 {포근}해요.','soft and warm|warm, gentle, and comforting','Mom’s hug is always soft and warm.','','겨울인데도 오늘은 날씨가 {포근}해요.','Even though it’s winter, the weather is mild and warm today.'],
+['해맑다','mind','티 없이 맑고 밝다','아기가 {해맑}게 웃어요.','bright and innocent|pure, clear, and cheerful','The baby smiles brightly and innocently.','','동생의 {해맑}은 얼굴을 보면 기분이 좋아요.','Seeing my brother’s bright, innocent face makes me happy.'],
+['는개','nat','안개보다 조금 굵고 이슬비보다 가는 비','아침부터 {는개}가 내려 안경이 뿌예졌어요.','misty drizzle|rain finer than drizzle, almost like fog','A misty drizzle fell all morning and fogged up my glasses.','가는 비 순서: 는개 → 이슬비 → 가랑비','우산을 쓰기도 애매한 {는개}가 내려요.','A misty drizzle is falling, too light for an umbrella.'],
+['이슬비','nat','아주 가늘게 내리는 비','{이슬비}에 옷이 살짝 젖었어요.','fine drizzle|very thin, light rain','My clothes got a little wet in the fine drizzle.','','창밖에 {이슬비}가 소리 없이 내려요.','A fine drizzle falls silently outside the window.'],
+['장대비','nat','장대처럼 굵고 거세게 쏟아지는 비','갑자기 {장대비}가 쏟아져서 흠뻑 젖었어요.','downpour|very heavy, pouring rain','A sudden downpour soaked me through.','','여름밤에 {장대비}가 쏴아 쏟아졌어요.','Heavy rain poured down on the summer night.'],
+['싸라기눈','nat','빗방울이 찬바람을 만나 얼어서 쌀알처럼 떨어지는 눈','창문에 {싸라기눈}이 톡톡 부딪혀요.','snow pellets|tiny bits of icy snow, like grains of rice','Tiny snow pellets tap against the window.','','{싸라기눈}이 내려서 땅이 하얗게 반짝였어요.','Snow pellets fell and made the ground sparkle white.'],
+['눈보라','nat','바람에 휘몰아쳐 날리는 눈','밖에 {눈보라}가 몰아쳐서 집에만 있었어요.','snowstorm, blizzard|snow blown wildly by strong wind','A snowstorm was blowing outside, so we stayed home.','','{눈보라} 속에서 앞이 하나도 안 보였어요.','I couldn’t see anything in the blizzard.'],
+['해넘이','nat','해가 막 넘어가는 때, 또는 그 모습','바닷가에서 붉은 {해넘이}를 보았어요.','sunset|the sun going down','We watched a red sunset at the beach.','반대말: 해돋이','{해넘이}가 끝나자 하늘이 보랏빛으로 물들었어요.','After the sunset, the sky turned purple.'],
+['해돋이','nat','해가 막 솟아오르는 때, 또는 그 모습','새해 첫날 산에 올라 {해돋이}를 보았어요.','sunrise|the sun coming up','On New Year’s Day, we climbed a mountain to watch the sunrise.','반대말: 해넘이','{해돋이} 때 바다가 금빛으로 물들었어요.','At sunrise, the sea turned gold.'],
+['샛별','nat','새벽 동쪽 하늘에 밝게 빛나는 금성','새벽하늘에 {샛별}이 반짝여요.','morning star|the bright planet Venus shining at dawn','The morning star twinkles in the dawn sky.','','할아버지는 일찍 일어나 {샛별}을 보며 산책하세요.','Grandpa gets up early and walks under the morning star.'],
+['실바람','nat','실처럼 가늘고 약하게 솔솔 부는 바람','{실바람}에 민들레 씨앗이 날아가요.','faint breeze|a very soft, thin little wind','Dandelion seeds float away on a faint breeze.','','{실바람}이 불어 머리카락이 살랑거려요.','A faint breeze makes my hair flutter.'],
+['서리','nat','추운 밤에 땅이나 풀에 하얗게 얼어붙은 얼음 알갱이','아침에 보니 풀잎에 하얀 {서리}가 내렸어요.','frost|thin white ice that forms on cold nights','In the morning, white frost covered the grass.','','자동차 유리에 {서리}가 끼었어요.','Frost formed on the car window.'],
+['고드름','nat','처마 끝에서 물이 흘러내리다 얼어 길게 매달린 얼음','처마 끝에 {고드름}이 주렁주렁 달렸어요.','icicle|a long stick of ice hanging down','Icicles hang from the edge of the roof.','','{고드름}이 햇볕에 녹아 똑똑 떨어져요.','The icicles melt in the sun and drip, drip.'],
+['메아리','nat','산이나 골짜기에서 소리치면 되울려 오는 소리','산에서 ‘야호!’ 하고 외치니 {메아리}가 돌아왔어요.','echo|a sound that bounces back to you','I shouted “Yahoo!” on the mountain, and an echo came back.','','동굴 안에서 내 목소리가 {메아리}로 울렸어요.','My voice echoed inside the cave.'],
+['알쏭달쏭','etc','이런지 저런지 헷갈려서 잘 모르겠는 모양','수수께끼가 너무 {알쏭달쏭}해요.','puzzling|confusing, hard to figure out','The riddle is so puzzling.','','쌍둥이 얼굴이 똑같아서 {알쏭달쏭}했어요.','The twins look so alike that I was confused.'],
+['안간힘','etc','어떻게든 해내려고 몹시 애쓰는 힘','병뚜껑을 열려고 {안간힘}을 썼어요.','all your might|trying as hard as you possibly can','I tried with all my might to open the bottle cap.','‘안간힘을 쓰다’처럼 써요.','개미가 {안간힘}을 다해 과자 조각을 옮겨요.','The ant carries the cookie crumb with all its might.'],
+['군것질','etc','끼니 말고 과자나 사탕 같은 것을 먹는 일','저녁 먹기 전에 {군것질}을 하면 밥맛이 없어요.','snacking|eating treats between meals','If I snack before dinner, I lose my appetite.','','할머니 댁에 가면 {군것질}거리가 많아요.','There are lots of snacks at Grandma’s house.'],
+['마중','etc','오는 사람을 나가서 맞이하는 일','비가 와서 우산을 들고 엄마 {마중}을 나갔어요.','going out to meet someone|welcoming someone who is arriving','It was raining, so I went out with an umbrella to meet Mom.','반대말: 배웅','강아지가 꼬리를 흔들며 {마중}을 나왔어요.','The puppy came out to greet me, wagging its tail.'],
+['배웅','etc','떠나는 사람을 따라 나가서 보내는 일','할아버지를 기차역까지 {배웅}해 드렸어요.','seeing someone off|going with someone to say goodbye as they leave','We saw Grandpa off at the train station.','반대말: 마중','친구를 대문 앞까지 {배웅}하고 손을 흔들었어요.','I saw my friend off at the gate and waved.'],
+['어처구니없다','etc','너무 뜻밖이라 기가 막히다','바나나 껍질에 미끄러지다니 {어처구니없}었어요.','ridiculous|so silly or unexpected you can’t believe it','Slipping on a banana peel was just ridiculous.','','동생이 {어처구니없}는 핑계를 댔어요.','My brother made a ridiculous excuse.'],
+['생떼','etc','억지로 쓰는 떼','동생이 장난감을 사 달라고 {생떼}를 썼어요.','a tantrum|stubbornly demanding something','My little brother threw a tantrum for a toy.','‘생떼를 쓰다’처럼 써요.','마트에서 {생떼}를 쓰는 아이를 보았어요.','I saw a child throwing a tantrum at the store.'],
+['덤','etc','물건을 살 때 조금 더 얹어 주는 것','가게 아주머니가 사과 하나를 {덤}으로 주셨어요.','a little extra|something added for free','The shopkeeper gave me one more apple for free.','','숙제를 빨리 끝내서 놀이 시간이 {덤}으로 생겼어요.','I finished my homework early, so I got extra playtime.'],
+['새침데기','etc','쌀쌀맞게 모르는 척 시치미를 떼는 사람','우리 집 고양이는 불러도 모르는 척하는 {새침데기}예요.','a little prim one|someone who acts cool and aloof on purpose','Our cat is a prim little thing who ignores us when we call.','','친구가 {새침데기}처럼 고개를 홱 돌렸어요.','My friend turned away primly.'],
+['개구쟁이','etc','짓궂은 장난을 많이 하는 아이','우리 반 {개구쟁이}가 또 장난을 쳤어요.','a little rascal|a kid who loves playing pranks','Our class’s little rascal played another prank.','','동생은 {개구쟁이}지만 마음은 착해요.','My brother is a little rascal, but he has a kind heart.'],
+['얼렁뚱땅','etc','남을 슬쩍 속이거나 대충 넘어가는 모양','청소를 {얼렁뚱땅} 해치웠다가 다시 했어요.','sloppily, fudging it|doing something carelessly and hoping no one notices','I rushed through cleaning sloppily and had to do it again.','','형이 질문에 {얼렁뚱땅} 대답했어요.','My brother fudged his answer to the question.'],
+['이따금','etc','얼마쯤씩 있다가 가끔','밤에 {이따금} 부엉이 소리가 들려요.','now and then|sometimes, once in a while','Now and then, I hear an owl at night.','','할머니는 {이따금} 옛날이야기를 들려주세요.','Grandma tells me old stories now and then.'],
+['부랴부랴','etc','매우 급하게 서두르는 모양','늦잠을 자서 {부랴부랴} 학교에 갔어요.','in a big rush|hurrying as fast as you can','I overslept, so I rushed off to school.','','비가 오자 {부랴부랴} 빨래를 걷었어요.','When it started to rain, we hurried to bring in the laundry.'],
+['넌지시','etc','드러나지 않게 가만히, 슬쩍','엄마 생신 선물을 아빠께 {넌지시} 여쭤봤어요.','quietly, as a hint|saying something gently and indirectly','I quietly asked Dad about a gift for Mom’s birthday.','','선생님께서 힌트를 {넌지시} 알려 주셨어요.','The teacher quietly gave us a hint.']
+];
+// 처음 88개 낱말의 두 번째 예문
+const EX2={
+'바스락':['생쥐가 상자 속에서 {바스락}거렸어요.','A mouse rustled inside the box.'],
+'후드득':['바람이 불자 나뭇잎의 빗물이 {후드득} 떨어졌어요.','When the wind blew, raindrops pattered down from the leaves.'],
+'사각사각':['사과를 {사각사각} 베어 먹었어요.','I crunched into an apple.'],
+'새근새근':['강아지가 내 옆에서 {새근새근} 자요.','The puppy is sleeping softly beside me.'],
+'소곤소곤':['도서관에서는 {소곤소곤} 작게 말해요.','In the library, we whisper quietly.'],
+'도란도란':['할머니와 {도란도란} 옛날이야기를 했어요.','Grandma and I chatted softly about the old days.'],
+'웅성웅성':['무대 막이 오르기 전에 사람들이 {웅성웅성}했어요.','People murmured before the curtain went up.'],
+'왁자지껄':['생일 파티는 친구들로 {왁자지껄}했어요.','The birthday party was noisy and full of friends.'],
+'키득키득':['만화책을 보며 혼자 {키득키득} 웃었어요.','I giggled to myself while reading a comic book.'],
+'칭얼칭얼':['배고픈 아기가 {칭얼칭얼} 보채요.','The hungry baby is fussing.'],
+'투덜투덜':['동생이 당근이 싫다고 {투덜투덜}했어요.','My brother grumbled that he hates carrots.'],
+'찰랑찰랑':['걸을 때마다 양동이 물이 {찰랑찰랑} 흔들려요.','The water in the bucket sloshes with every step.'],
+'게슴츠레':['고양이가 햇볕 아래서 눈을 {게슴츠레} 뜨고 있어요.','The cat lies in the sun with its eyes half-open.'],
+'초롱초롱':['밤하늘에 별이 {초롱초롱} 빛나요.','Stars shine brightly in the night sky.'],
+'몽글몽글':['데운 우유 위에 거품이 {몽글몽글} 생겼어요.','Soft little bubbles formed on top of the warm milk.'],
+'소복이':['할머니가 밥을 그릇에 {소복이} 담아 주셨어요.','Grandma piled rice high in my bowl.'],
+'옹기종기':['친구들이 난로 앞에 {옹기종기} 모여 앉았어요.','My friends sat huddled together in front of the heater.'],
+'뭉게뭉게':['여름 하늘에 흰 구름이 {뭉게뭉게} 피어올라요.','White clouds billow up in the summer sky.'],
+'부스스':['목욕한 강아지 털이 {부스스}해요.','The puppy’s fur is all fluffy and messy after its bath.'],
+'반들반들':['새 구두가 {반들반들} 빛나요.','The new shoes shine smooth and bright.'],
+'보송보송':['아기 볼이 {보송보송} 보드라워요.','The baby’s cheeks are soft and smooth.'],
+'꼬질꼬질':['오래 갖고 논 곰 인형이 {꼬질꼬질}해요.','My old teddy bear is all grubby.'],
+'포슬포슬':['고구마가 {포슬포슬} 잘 익었어요.','The sweet potato is cooked soft and crumbly.'],
+'함초롬하다':['비 온 뒤 풀잎이 {함초롬}하게 젖어 있어요.','After the rain, the blades of grass are fresh and dewy.'],
+'소담하다':['마당에 함박눈이 {소담}하게 쌓였어요.','Thick, lovely snow piled up in the yard.'],
+'살금살금':['동생 몰래 {살금살금} 방을 빠져나왔어요.','I tiptoed out of the room so my brother wouldn’t notice.'],
+'어슬렁어슬렁':['고양이가 골목을 {어슬렁어슬렁} 돌아다녀요.','A cat ambles around the alley.'],
+'뒤뚱뒤뚱':['오리들이 줄지어 {뒤뚱뒤뚱} 걸어가요.','The ducks waddle along in a line.'],
+'두리번두리번':['처음 간 박물관을 {두리번두리번} 구경했어요.','I looked all around the museum I was visiting for the first time.'],
+'갸우뚱':['강아지가 내 말을 듣고 고개를 {갸우뚱}했어요.','The puppy tilted its head when I spoke.'],
+'꾸벅꾸벅':['버스에서 {꾸벅꾸벅} 졸다가 내릴 곳을 지나칠 뻔했어요.','I nodded off on the bus and almost missed my stop.'],
+'꼼지락꼼지락':['아기가 손가락을 {꼼지락꼼지락} 움직여요.','The baby wiggles her fingers.'],
+'너울너울':['나비가 꽃밭 위를 {너울너울} 날아요.','A butterfly flutters gently over the flowers.'],
+'오들오들':['겨울바람에 {오들오들} 떨면서 버스를 기다렸어요.','I waited for the bus, shivering in the winter wind.'],
+'차곡차곡':['동전을 저금통에 {차곡차곡} 모았어요.','I saved up coins in my piggy bank, one by one.'],
+'주섬주섬':['형이 가방에 책을 {주섬주섬} 챙겨 넣었어요.','My brother gathered his books into his bag one by one.'],
+'허겁지겁':['지각할까 봐 {허겁지겁} 옷을 입었어요.','Afraid of being late, I threw on my clothes in a hurry.'],
+'우물쭈물':['동생은 무엇을 고를지 {우물쭈물} 망설였어요.','My sister hesitated over what to choose.'],
+'덩실덩실':['풍물 소리에 할아버지가 {덩실덩실} 어깨춤을 추셨어요.','Grandpa danced happily to the traditional music.'],
+'우두커니':['비 오는 창밖을 {우두커니} 바라보았어요.','I stared blankly out the rainy window.'],
+'물끄러미':['아기가 나를 {물끄러미} 바라봐요.','The baby looks at me quietly.'],
+'사부작사부작':['할머니가 텃밭에서 {사부작사부작} 일하세요.','Grandma is quietly pottering in her garden.'],
+'화들짝':['문이 쾅 닫혀서 {화들짝} 놀랐어요.','The door slammed, and I jumped with a start.'],
+'으스스하다':['밤에 본 빈 놀이터가 {으스스}했어요.','The empty playground at night felt creepy.'],
+'오싹':['찬물에 발을 담갔더니 {오싹} 소름이 돋았어요.','I dipped my feet in cold water and got goosebumps.'],
+'머쓱하다':['혼자 박수를 쳤다가 {머쓱}해졌어요.','I clapped all by myself and felt awkward.'],
+'뾰로통하다':['언니가 {뾰로통}한 얼굴로 방에 들어갔어요.','My sister went into her room with a pouty face.'],
+'시큰둥하다':['고양이는 새 장난감에 {시큰둥}했어요.','The cat was unimpressed by the new toy.'],
+'뿌듯하다':['처음으로 줄넘기를 백 번 해서 {뿌듯}했어요.','I felt proud when I jumped rope 100 times for the first time.'],
+'조마조마':['받아쓰기 점수를 기다리며 {조마조마}했어요.','I was nervous waiting for my spelling test score.'],
+'안절부절':['강아지가 천둥소리에 {안절부절}못했어요.','The puppy couldn’t settle down because of the thunder.'],
+'싱숭생숭':['봄바람이 불면 마음이 {싱숭생숭}해요.','When the spring breeze blows, I feel restless.'],
+'후련하다':['흔들리던 이를 뽑고 나니 {후련}했어요.','I felt relieved after my wobbly tooth came out.'],
+'아늑하다':['작은 다락방이 {아늑}해서 좋아요.','I love the little attic because it’s so cozy.'],
+'흐뭇하다':['텃밭에서 자란 토마토를 보니 {흐뭇}했어요.','I felt pleased when I saw the tomatoes growing in the garden.'],
+'노곤하다':['따뜻한 물에 목욕하고 나니 {노곤}해서 잠이 와요.','After a warm bath, I feel drowsy and sleepy.'],
+'서운하다':['친구가 내 생일을 잊어버려서 {서운}했어요.','I felt hurt that my friend forgot my birthday.'],
+'생글생글':['선생님이 {생글생글} 웃으며 칭찬해 주셨어요.','My teacher praised me with a sweet smile.'],
+'윤슬':['달밤 바다에 {윤슬}이 은빛으로 흔들려요.','Silver ripples of moonlight sway on the night sea.'],
+'여우비':['{여우비}가 그치자 하늘에 무지개가 떴어요.','After the sun shower stopped, a rainbow appeared.'],
+'함박눈':['{함박눈}이 내려서 눈사람을 만들었어요.','Big fluffy snow fell, so we built a snowman.'],
+'진눈깨비':['{진눈깨비}가 내리니 우산을 꼭 챙기세요.','Sleet is falling, so be sure to take an umbrella.'],
+'아지랑이':['뜨거운 도로 위로 {아지랑이}가 아른거려요.','Heat haze shimmers over the hot road.'],
+'꽃샘추위':['개나리가 피었는데 {꽃샘추위}가 찾아왔어요.','The forsythias bloomed, but then a spring cold snap came.'],
+'땅거미':['{땅거미}가 내려앉자 가로등이 켜졌어요.','As dusk settled, the streetlights came on.'],
+'해거름':['{해거름}에 할아버지와 산책을 했어요.','I took a walk with Grandpa at sundown.'],
+'휘영청':['{휘영청} 밝은 달 아래에서 소원을 빌었어요.','I made a wish under the brilliantly bright moon.'],
+'물보라':['분수에서 {물보라}가 튀어서 시원했어요.','Spray from the fountain cooled me off.'],
+'상고대':['아침 햇살에 {상고대}가 반짝반짝 빛났어요.','The rime sparkled in the morning sunlight.'],
+'산들바람':['창문을 여니 {산들바람}이 들어왔어요.','When I opened the window, a gentle breeze came in.'],
+'단비':['오랜만에 내린 {단비}에 꽃들이 활짝 피었어요.','The flowers bloomed after a long-awaited welcome rain.'],
+'물안개':['호수에 {물안개}가 껴서 꿈속 같아요.','Mist covers the lake, and it looks like a dream.'],
+'보슬보슬':['눈이 {보슬보슬} 내려 길이 하얘졌어요.','Light snow fell softly and turned the road white.'],
+'시시콜콜':['엄마는 내 하루를 {시시콜콜} 궁금해하세요.','Mom wants to know every little detail of my day.'],
+'미주알고주알':['동생이 친구랑 다툰 일을 {미주알고주알} 일러바쳤어요.','My brother told on his friend, down to the tiniest detail.'],
+'아스라이':['할머니는 어린 시절이 {아스라이} 떠오른다고 하셨어요.','Grandma said memories of her childhood come back faintly.'],
+'시나브로':['화분 속 새싹이 {시나브로} 자랐어요.','The sprout in the pot grew little by little.'],
+'흐지부지':['우리 반 화분 가꾸기가 {흐지부지}되었어요.','Our class plant project just fizzled out.'],
+'가물가물':['어제 외운 단어가 벌써 {가물가물}해요.','The words I memorized yesterday are already hazy.'],
+'오순도순':['우리 가족은 {오순도순} 모여 저녁을 먹어요.','My family gathers warmly together for dinner.'],
+'데면데면':['다툰 뒤로 친구와 {데면데면} 지냈어요.','After our fight, my friend and I were distant.'],
+'너스레':['짝꿍이 {너스레}를 떨어서 다 같이 웃었어요.','My deskmate’s silly chatter made us all laugh.'],
+'노루잠':['동생이 밤새 기침을 해서 {노루잠}을 잤어요.','My brother coughed all night, so I slept lightly and kept waking up.'],
+'까치발':['동생이 {까치발}로 살금살금 걸어와요.','My sister tiptoes up quietly.'],
+'곰곰이':['수수께끼의 답을 {곰곰이} 생각했어요.','I thought hard about the answer to the riddle.'],
+'고즈넉하다':['비 오는 날 할머니 댁 마당은 {고즈넉}해요.','Grandma’s yard is quiet and peaceful on a rainy day.'],
+'오롯이':['오늘 하루는 {오롯이} 가족과 함께 보냈어요.','I spent the whole day with my family, just us.'],
+'단잠':['낮에 신나게 뛰어놀았더니 밤에 {단잠}을 잤어요.','I played hard all day, so I slept sweetly all night.']
+};
+
+const ALL=RAW.map(a=>{const e=EX2[a[0]]||['',''];return[...a.slice(0,6),a[6]||'',e[0],e[1]]}).concat(MORE);
+const CORDER=Object.keys(CATS);
+const WORDS=ALL.sort((a,b)=>CORDER.indexOf(a[1])-CORDER.indexOf(b[1])).map((a,i)=>{const[s,x]=a[4].split('|');return{i,id:a[0],w:a[0],cat:a[1],m:a[2],ex:a[3],en:s,enx:x||'',ee:a[5],tip:a[6]||'',ex2:a[7]||'',ee2:a[8]||''}});
+const CONF=[['우두커니','물끄러미'],['시시콜콜','미주알고주알'],['소곤소곤','도란도란'],['도란도란','오순도순'],['웅성웅성','왁자지껄'],['해거름','땅거미'],['오싹','으스스하다'],['오싹','오들오들'],['으스스하다','오들오들'],['조마조마','안절부절'],['아스라이','가물가물'],['뭉게뭉게','몽글몽글'],['흐뭇하다','뿌듯하다'],['아늑하다','고즈넉하다'],['노곤하다','꾸벅꾸벅'],['단잠','노루잠'],['살금살금','사부작사부작'],['함박눈','소복이'],['보슬보슬','여우비'],['보슬보슬','단비'],['머쓱하다','데면데면'],['생글생글','키득키득'],['물끄러미','두리번두리번'],['소담하다','소복이'],['서운하다','뾰로통하다'],['싱숭생숭','안절부절'],['바스락','부스럭'],['옹기종기','오밀조밀'],['우물쭈물','쭈뼛쭈뼛'],['두리번두리번','기웃기웃'],['머쓱하다','겸연쩍다'],['뾰로통하다','시무룩하다'],['서운하다','시무룩하다'],['후련하다','홀가분하다'],['아늑하다','포근하다'],['생글생글','해맑다'],['는개','이슬비'],['보슬보슬','이슬비'],['보슬보슬','는개'],['해거름','해넘이'],['땅거미','해넘이'],['산들바람','실바람'],['상고대','서리'],['마중','배웅'],['짓궂다','개구쟁이'],['흐지부지','얼렁뚱땅'],['허겁지겁','부랴부랴'],['살금살금','까치발'],['엉금엉금','꿈틀꿈틀'],['비틀비틀','흐느적흐느적'],['함박눈','눈보라'],['진눈깨비','싸라기눈'],['꼬질꼬질','쭈글쭈글'],['데굴데굴','깡충깡충'],['오동통하다','소담하다'],['재잘재잘','도란도란'],['재잘재잘','소곤소곤'],['재잘재잘','왁자지껄'],['해맑다','초롱초롱'],['설레다','싱숭생숭'],['얼떨떨하다','화들짝']];
+const conf=new Set();CONF.forEach(([a,b])=>{conf.add(a+'|'+b);conf.add(b+'|'+a)});
+const stem=w=>w.replace(/하다$/,'').replace(/다$/,'');
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 6 6.6.7-4.9 4.5 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5-4.9-4.5 6.6-.7z"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const app=document.getElementById('app');
+const KEY='urimal-tamheom-v1';
+const blankP=()=>({w:{},stars:0,last:'',streak:0,t:0});
+let P=blankP();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.w)P=Object.assign(blankP(),v)}catch(e){}
+let dbDoc=null,saveT=null,tts=null,synced=false;
+function save(){P.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)Promise.resolve().then(()=>dbDoc.set(P)).catch(()=>{})},1500)}
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function touch(){const t=fmt(new Date());if(P.last===t)return;const y=new Date();y.setDate(y.getDate()-1);P.streak=P.last===fmt(y)?P.streak+1:1;P.last=t}
+const lvl=id=>Math.min(3,(P.w[id]||{}).c||0);
+function rec(id,ok,star){const r=P.w[id]||(P.w[id]={c:0,x:0});if(ok){r.c=Math.min(5,r.c+1);if(star)P.stars++}else{r.x++;r.c=Math.max(0,r.c-1)}touch();save()}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hl=s=>s.replace(/\{(.+?)\}/,'<b class="hl">$1</b>');
+const plain=s=>s.replace(/[{}]/g,'');
+const chip=w=>`<span class="chip"><i style="background:${CATS[w.cat].c}"></i>${CATS[w.cat].n}</span>`;
+const spk=(w,f,sm)=>`<button class="spk${sm?' sm':''}" data-act="say" data-i="${w.i}" data-f="${f}" aria-label="소리 듣기">${SPK}</button>`;
+const lvStars=id=>{const l=lvl(id);return`<span class="lv" aria-label="별 ${l}개">${[0,1,2].map(k=>`<span style="color:${k<l?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</span>`};
+const S={view:'home',cat:'all',fc:null,q:null,find:'',reset:false,eng:true};
+try{S.eng=localStorage.getItem(KEY+'-eng')!=='0'}catch(e){}
+function applyEng(){document.body.classList.toggle('eng-off',!S.eng);document.querySelector('.top .tog').setAttribute('aria-pressed',String(S.eng))}
+const pool=()=>S.cat==='all'?WORDS:WORDS.filter(w=>w.cat===S.cat);
+function todayWord(){const t=fmt(new Date());let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))%9973;return WORDS[h%WORDS.length]}
+function exBox(w,k){const ko=k===2?w.ex2:w.ex,en=k===2?w.ee2:w.ee;if(!ko)return'';return`<div class="ex"><div class="exl"><span>${hl(ko)}</span>${spk(w,k===2?'ex2':'ex',1)}</div><div class="exl en" lang="en"><span>${en}</span>${spk(w,k===2?'ee2':'ee',1)}</div></div>`}
+function detail(w){return`<div class="mean">${w.m}</div>
+<div class="engl" lang="en"><span class="enTag">English</span> <b>${w.en}</b>${w.enx?`<span class="enx"> · ${w.enx}</span>`:''}</div>
+${exBox(w,1)}${exBox(w,2)}
+${w.tip?`<div class="tip">알아 두기 · ${w.tip}</div>`:''}`}
+const LAKE=`<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="860" cy="70" r="120" fill="#ffcf3f" opacity=".16"/><circle cx="860" cy="70" r="58" fill="#ffcf3f"/>
+<path d="M0 250 Q120 205 250 235 T520 228 T780 240 T1000 222 V420 H0z" fill="#0a4e62" opacity=".55"/>
+<path d="M0 300 Q160 270 330 292 T680 288 T1000 280 V420 H0z" fill="#06394a" opacity=".5"/>
+${Array.from({length:22},(_,k)=>{const x=(k*97+40)%1000,y=255+(k*53)%150,s=4+(k%4)*2,d=(k%7)*.35;return`<g transform="translate(${x} ${y})"><path class="twk" style="animation-delay:${d}s;transform-origin:0 0" d="M0 -${s*2}L${s*.5} -${s*.5} ${s*2} 0 ${s*.5} ${s*.5} 0 ${s*2} -${s*.5} ${s*.5} -${s*2} 0 -${s*.5} -${s*.5}z" fill="#fff6cc"/></g>`}).join('')}
+${Array.from({length:7},(_,k)=>`<path d="M${80+k*130} ${330+(k%3)*22} q22 -8 44 0" stroke="#bfe9f3" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>`).join('')}
+</svg>`;
+function home(){const t=todayWord();const n=WORDS.length;const done=WORDS.filter(w=>lvl(w.id)>=3).length;
+const cats=Object.entries(CATS);
+return`<section class="lake band">${LAKE}<div class="wrap">
+<div class="hello"><h1>반짝반짝 우리말 낱말 탐험</h1><p>어른들도 막상 떠올리려면 생각이 안 나는 예쁜 우리말 ${n}개! 카드로 보고, 퀴즈로 맞히고, 영어로도 알아봐요.</p></div>
+<article class="today"><div class="lbl">오늘의 낱말 ${chip(t)}</div>
+<div class="word">${t.w} ${spk(t,'w')}</div>${detail(t)}
+<div class="row" style="margin-top:12px"><button class="btn" data-act="cardAt" data-i="${t.i}">카드로 더 보기</button></div></article>
+</div></section>
+<section class="band"><div class="wrap"><h2>무엇을 해 볼까요?</h2>
+<div class="cats" role="group" aria-label="주제 고르기"><button aria-pressed="${S.cat==='all'}" data-act="cat" data-c="all">전체 ${n}</button>${cats.map(([k,c])=>`<button aria-pressed="${S.cat===k}" data-act="cat" data-c="${k}"><i style="background:${c.c}"></i>${c.n}</button>`).join('')}</div>
+<div class="modes">
+<button class="mode" data-act="cards"><div class="bar" style="background:var(--sun)"></div><b>낱말 카드</b><span>카드를 눌러 뒤집으면 뜻과 예문, 영어가 나와요.</span></button>
+<button class="mode" data-act="quiz" data-m="fill"><div class="bar" style="background:#ff8a5b"></div><b>빈칸 채우기</b><span>문장 속 빈칸에 꼭 맞는 낱말을 골라요.</span></button>
+<button class="mode" data-act="quiz" data-m="mean"><div class="bar" style="background:#3fa9dc"></div><b>뜻 맞히기</b><span>뜻을 읽고 어떤 낱말인지 찾아요.</span></button>
+<button class="mode" data-act="quiz" data-m="en"><div class="bar" style="background:#8a76e0"></div><b>영어 짝꿍</b><span>우리말과 영어 표현을 짝지어요.</span></button>
+<button class="mode" data-act="list"><div class="bar" style="background:#25a98f"></div><b>낱말 도감</b><span>모든 낱말과 내가 모은 별을 한눈에 봐요.</span></button>
+</div></div></section>
+<section class="band soft"><div class="wrap"><h2>나의 탐험 기록</h2>
+<div class="stats"><div class="stat"><b>${P.stars}</b><span>모은 별</span></div><div class="stat"><b>${done}<small style="font-size:.5em"> / ${n}</small></b><span>익힌 낱말 (별 3개)</span></div><div class="stat"><b>${P.streak||0}일</b><span>연속 탐험</span></div></div>
+${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
+<p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
+${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
+</div></section>`}
+function cardsView(){const f=S.fc;const w=f.list[f.i];
+return`<section class="band"><div class="stage">
+<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
+<div class="flipwrap"><div class="card3d${f.flip?' on':''}" data-act="flip" role="button" tabindex="0" aria-label="카드 뒤집기">
+<div class="face front" aria-hidden="${f.flip}"><div><div class="lbl" style="justify-content:center">${chip(w)}</div><div class="word">${w.w}</div><div class="wen" lang="en">${w.en}</div><div class="row" style="justify-content:center;margin-top:8px">${spk(w,'w')}</div><p class="hint">무슨 뜻일까? 생각해 보고 카드를 눌러 봐요</p></div></div>
+<div class="face back" aria-hidden="${!f.flip}"><div class="lbl">${chip(w)}</div><div class="word" style="font-size:40px">${w.w} ${spk(w,'w')}</div>${detail(w)}</div>
+</div></div>
+<div class="fcnav"><button class="btn g" data-act="fcPrev">← 앞으로</button><button class="btn c" data-act="fcMark" data-ok="0">아직 몰라요</button><button class="btn y" data-act="fcMark" data-ok="1">알아요!</button><button class="btn g" data-act="fcNext">다음 →</button></div>
+<p class="note">‘알아요!’를 누르면 별이 하나 쌓이고, ‘아직 몰라요’는 하나 줄어요. 키보드의 ← → 와 스페이스바도 쓸 수 있어요.</p>
+</div></section>`}
+function mkQuiz(m){const p=pool();const n=Math.min(10,p.length);
+const pick=shuffle(shuffle(p.slice()).sort((a,b)=>lvl(a.id)-lvl(b.id)).slice(0,n));
+const qs=pick.map((w,k)=>{const cands=shuffle(WORDS.filter(o=>o!==w&&!conf.has(w.id+'|'+o.id)&&stem(o.w)!==stem(w.w)));const same=cands.filter(o=>o.cat===w.cat),other=cands.filter(o=>o.cat!==w.cat);
+const ds=[...same.slice(0,2),...other].slice(0,3);return{w,dir:m==='en'?k%2:0,s:(w.ex2&&Math.random()<.5)?w.ex2:w.ex,opts:shuffle([w,...ds]),pick:-1}});
+S.q={m,qs,i:0,score:0};S.view='quiz';touch();save();render()}
+const QN={fill:'빈칸 채우기',mean:'뜻 맞히기',en:'영어 짝꿍'};
+function quizView(){const Q=S.q;
+if(Q.i>=Q.qs.length){const n=Q.qs.length,s=Q.score,st=s===n?3:s>=n*.7?2:s>=n*.4?1:0;
+const msg=['괜찮아요! 다시 해 보면 훨씬 잘할 거예요.','좋아요! 조금씩 익혀 가고 있어요.','멋져요! 거의 다 맞혔어요.','완벽해요! 낱말 탐험 대장이에요!'][st];
+return`<section class="band"><div class="stage"><div class="qcard result"><h2>${QN[Q.m]} 끝!</h2>
+<div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
+<p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p><p>${msg}</p>
+<ul class="rlist">${Q.qs.map(q=>{const ok=q.opts[q.pick]===q.w;return`<li><span class="mk" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'O':'X'}</span><span><b>${q.w.w}</b> <span class="wen" lang="en" style="display:inline;font-size:14px">(${q.w.en})</span> · ${q.w.m}</span></li>`}).join('')}</ul>
+<div class="row" style="justify-content:center"><button class="btn y" data-act="quiz" data-m="${Q.m}">한 번 더!</button><button class="btn g" data-act="home">처음으로</button></div></div></div></section>`}
+const q=Q.qs[Q.i],w=q.w,done=q.pick>=0;let ask,body,lab,small=false;
+if(Q.m==='fill'){ask='빈칸에 들어갈 알맞은 낱말은?';body=`<div class="qtext">${done?hl(q.s):q.s.replace(/\{(.+?)\}/,'<span class="blank">?</span>')}</div>`;lab=o=>stem(o.w)}
+else if(Q.m==='mean'){ask='이런 뜻을 가진 낱말은 무엇일까요?';body=`<div class="qtext">“${w.m}”</div>`;lab=o=>o.w}
+else if(q.dir===0){ask='이 영어 표현과 짝이 되는 우리말은?';body=`<div class="qtext" lang="en"><b>${w.en}</b></div><div class="hint" lang="en">${w.enx}</div>`;lab=o=>o.w}
+else{ask='이 우리말과 짝이 되는 영어 표현은?';body=`<div class="word" style="font-size:44px">${w.w} ${spk(w,'w')}</div>`;lab=o=>o.en;small=true}
+const right=q.opts[q.pick]===w;
+return`<section class="band"><div class="stage">
+<div class="prog"><span>${Q.i+1} / ${Q.qs.length}</span><div class="tr"><div style="width:${(Q.i+(done?1:0))/Q.qs.length*100}%"></div></div><span>맞힌 개수 ${Q.score}</span></div>
+<div class="qcard"><div class="ask">${QN[Q.m]} · ${ask}</div>${body}
+<div class="opts">${q.opts.map((o,k)=>{let c='opt'+(small?' small':'');if(done){if(o===w)c+=' right';else if(k===q.pick)c+=' wrong'}return`<button class="${c}" data-act="ans" data-k="${k}" ${done?'disabled':''} ${small?'lang="en"':''}>${lab(o)}</button>`}).join('')}</div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?'딩동댕! 맞았어요':'아쉬워요! 정답은 ‘'+w.w+'’'}</h3><div class="row" style="gap:8px"><b class="jua" style="font-size:26px">${w.w}</b>${spk(w,'w',1)}</div>${detail(w)}</div>
+<button class="btn y next" data-act="qNext">${Q.i+1<Q.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}
+</div></div></section>`}
+function listView(){const f=S.find.trim();const ws=pool().filter(w=>!f||w.w.includes(f)||w.m.includes(f)||w.en.toLowerCase().includes(f.toLowerCase()));
+return`<section class="band"><div class="wrap"><h2>낱말 도감 ${S.cat==='all'?'':'· '+CATS[S.cat].n}</h2>
+<input class="search" id="find" type="search" placeholder="낱말, 뜻, 영어로 찾아보기" value="" aria-label="낱말 찾기">
+<div class="grid" id="grid">${ws.length?ws.map(w=>`<button class="tile" data-act="cardAt" data-i="${w.i}"><span class="row" style="justify-content:space-between;gap:4px"><b>${w.w}</b>${lvStars(w.id)}</span><span class="wen" lang="en" style="font-size:14px;margin:0">${w.en}</span><small>${w.m}</small></button>`).join(''):'<p class="empty">찾는 낱말이 없어요. 다른 말로 찾아볼까요?</p>'}</div>
+</div></section>`}
+function render(keepFocus){
+document.querySelector('.top .home').hidden=S.view==='home';
+if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+}
+function go(v){S.view=v;S.reset=false;render();window.scrollTo(0,0)}
+function openCards(list,i){S.fc={list,i,flip:false};go('cards')}
+const hasSS=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+if(hasSS)document.body.classList.add('tts');
+function ssSay(text,en){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=en?'en-US':'ko-KR';u.rate=en?.9:.85;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith(en?'en':'ko'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+async function say(w,f){const en=f==='ee'||f==='ee2';const text={w:w.w,ex:plain(w.ex),ex2:plain(w.ex2),ee:w.ee,ee2:w.ee2}[f]||w.w;
+if(tts){try{await tts.speak(text,{language:en?'en':'ko',rate:f==='w'?.85:.95});return}catch(e){}}
+if(hasSS)ssSay(text,en)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
+if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
+if(a==='home')go('home');
+else if(a==='cat'){S.cat=b.dataset.c;render()}
+else if(a==='cards')openCards(pool(),0);
+else if(a==='cardAt'){const w=WORDS[+b.dataset.i];const l=S.view==='list'?pool():WORDS;openCards(l,Math.max(0,l.indexOf(w)))}
+else if(a==='list'){S.find='';go('list')}
+else if(a==='quiz'){mkQuiz(b.dataset.m);window.scrollTo(0,0)}
+else if(a==='flip'){S.fc.flip=!S.fc.flip;render()}
+else if(a==='fcPrev'){S.fc.i=(S.fc.i-1+S.fc.list.length)%S.fc.list.length;S.fc.flip=false;render()}
+else if(a==='fcNext'){S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
+else if(a==='fcMark'){rec(S.fc.list[S.fc.i].id,b.dataset.ok==='1',false);S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
+else if(a==='ans'){const q=S.q.qs[S.q.i];if(q.pick>=0)return;q.pick=+b.dataset.k;const ok=q.opts[q.pick]===q.w;if(ok)S.q.score++;rec(q.w.id,ok,true);render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+else if(a==='qNext'){S.q.i++;render();window.scrollTo(0,0)}
+else if(a==='reset'){S.reset=true;render()}
+else if(a==='resetNo'){S.reset=false;render()}
+else if(a==='resetYes'){P=blankP();S.reset=false;save();render()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='find'){S.find=e.target.value;render(true)}});
+document.addEventListener('keydown',e=>{if(S.view!=='cards'||e.target.tagName==='INPUT')return;
+if(e.key==='ArrowRight'){S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
+else if(e.key==='ArrowLeft'){S.fc.i=(S.fc.i-1+S.fc.list.length)%S.fc.list.length;S.fc.flip=false;render()}
+else if(e.key===' '||e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();S.fc.flip=!S.fc.flip;render()}});
+applyEng();render();
+(async()=>{if(!window.claude||!window.claude.use)return;
+claude.use('tts').then(t=>{if(t){tts=t;document.body.classList.add('tts')}}).catch(()=>{});
+try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+const doc=db.collection('data/users/'+id).doc('progress');
+const timer=new Promise(r=>setTimeout(()=>r(null),10000));
+const r=await Promise.race([doc.get(),timer]);
+const un=x=>{if(!x)return null;if(typeof x.data==='function')return x.data();if(x.w)return x;if(x.data&&x.data.w)return x.data;if(x.value&&x.value.w)return x.value;return null};
+const d=un(r);dbDoc=doc;synced=true;
+if(d&&d.w&&(d.t||0)>(P.t||0)){P=Object.assign(blankP(),d);try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+else if(P.t)save();
+if(S.view==='home')render()}catch(e){}})();
+}
+</script>
+</body></html>
