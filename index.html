@@ -227,6 +227,37 @@ table.mt.grid th{white-space:nowrap;font-size:15px;padding:4px 6px}table.mt.grid
 .ckey{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;width:100%}.ckey span{display:grid;justify-items:center;background:#fff;border-radius:12px;border:2px solid var(--line);padding:4px}.ckey i{font-style:normal;font-size:26px}.ckey b{font-family:Jua;font-weight:400;font-size:22px}
 .coded{margin-top:12px;font-size:42px;letter-spacing:4px;background:#173038;border-radius:14px;padding:8px 18px}
 .mtile.mix{background:#173038;color:#fff}.mtile.mix span{color:#cfe0e3}
+.dcard{display:flex;align-items:center;gap:12px;background:#173038;color:#fff;border-radius:20px;padding:12px 16px;margin:0 0 12px}.dcard>div{display:grid}.dcard span{font-size:14px;color:#cfe0e3}.dcard b{font-family:Jua;font-weight:400;font-size:24px}.dcard em{font-style:normal;font-size:14px;color:#ffe08a}.dcard svg{width:64px;height:64px;flex:none}
+.cfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cfile{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:18px;background:#fff8e6;border:3px solid #e8c98a;box-shadow:0 4px 0 #e8c98a;text-align:center}
+.cfile .cno{font-size:13px;color:#8a6a2a;font-weight:700}.cfile .cem{font-size:40px;line-height:1.2}.cfile b{font-family:Jua;font-weight:400;font-size:20px}.cfile .cst{font-size:14px;color:#c08a00}
+.cfile.done{background:#eefaf2;border-color:#8fd3a8;box-shadow:0 4px 0 #8fd3a8}.cfile.lock{background:#eef2f3;border-color:#cdd8da;box-shadow:none;color:#8aa0a5;cursor:default}.cfile.lock .cst{color:#8aa0a5}
+.qcard.case{display:grid;gap:12px}.chead{display:grid;gap:2px}.chead span{font-size:14px;color:var(--mute);font-weight:700}.chead b{font-family:Jua;font-weight:400;font-size:clamp(26px,6vw,34px)}
+.story{font-size:clamp(18px,4.4vw,21px);line-height:1.7;margin:0;background:#fff8e6;border-radius:16px;padding:14px 16px}
+.suslist{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.suslist .who{flex-direction:column;gap:0}.suslist.big{gap:10px}
+.sus{display:grid;justify-items:center;gap:2px;padding:10px 12px;border-radius:18px;border:3px solid var(--line);background:#fff;min-width:88px}.sus b{font-family:Jua;font-weight:400;font-size:20px}.sus.wrong{opacity:.4;border-color:var(--bad)}
+.btn.wide{width:100%;font-size:22px;padding:14px}
+.scene{position:relative;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:3px solid var(--ink)}
+.sc-kitchen{background:linear-gradient(#fff3dc 0 58%,#e7c79c 58%),#fff3dc}.sc-kitchen::after{content:"";position:absolute;left:0;right:0;top:58%;bottom:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(0,0,0,.06) 38px 40px)}
+.sc-library{background:linear-gradient(#e6efff 0 60%,#c49a6c 60%)}.sc-library::after{content:"📚📚📚";position:absolute;left:24%;top:8%;font-size:26px;opacity:.35;letter-spacing:6px}
+.sc-classroom{background:linear-gradient(#eaf7ee 0 60%,#d9b88a 60%)}.sc-classroom::after{content:"";position:absolute;left:56%;top:6%;width:38%;height:24%;background:#2f5d46;border-radius:6px;opacity:.85}
+.sc-art{background:linear-gradient(#fff0f5 0 60%,#cfd8dc 60%)}
+.sc-pirate{background:linear-gradient(#cfeeff 0 55%,#f5deb3 55%)}.sc-pirate::after{content:"🏴‍☠️";position:absolute;left:44%;top:6%;font-size:30px;opacity:.5}
+.sc-snow{background:linear-gradient(#cfe6ff 0 45%,#fff 45%)}.sc-snow::after{content:"❄ ❄ ❄ ❄";position:absolute;left:8%;top:4%;font-size:22px;color:#fff;letter-spacing:14px}
+.sc-field{background:linear-gradient(#cdeeff 0 45%,#8fd17a 45%)}.sc-field::after{content:"";position:absolute;left:0;right:0;top:66%;height:6px;background:#fff;opacity:.8}
+.hot{position:absolute;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;font-size:34px;line-height:1;display:grid;place-items:center;background:rgba(255,255,255,.55);border:2px dashed rgba(23,48,56,.35);z-index:1;padding:0;animation:twk 2.4s ease-in-out infinite}
+.hot:not(.seen)::after{content:"✦";position:absolute;right:-4px;top:-6px;font-size:16px;color:#f2b400}
+.hot.seen{animation:none;background:rgba(255,255,255,.3);border-style:solid;border-color:rgba(23,48,56,.15)}.hot.got{background:#fff;border:3px solid var(--ok)}.hot.got::before{content:"✓";position:absolute;right:-6px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:700}
+.hot.on{outline:4px solid var(--coral);outline-offset:2px}
+@keyframes twk{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.hot{animation:none}}
+.clue{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;min-height:64px}.clue b{font-family:Jua;font-weight:400;font-size:21px}.clue p{margin:4px 0;font-size:clamp(17px,4.2vw,19px);line-height:1.6}.clue em{font-style:normal;color:var(--ok);font-weight:700;font-size:15px}.clue.real{border-color:#f2b400;background:#fffbea}
+.coded.sm{display:inline-block;font-size:30px;padding:4px 12px;margin:0}
+.nbook{background:#fffbea;border:2px solid #f0d98a;border-radius:16px;padding:8px 12px}.nbook summary{font-family:Jua;font-size:19px;cursor:pointer}.nbook ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.nbook li{display:grid;gap:2px;font-size:16px;line-height:1.5;border-top:1px dashed #e6cf7a;padding-top:6px}
+.opt.rs{font-family:inherit;font-size:clamp(16px,4vw,19px);text-align:start;line-height:1.5;padding:12px 14px;font-weight:700}
+.solved{font-family:Jua;font-size:40px;text-align:center;color:var(--coral)}
+.qcard.case .talk .bub{font-size:clamp(16px,4vw,18px);line-height:1.6;font-weight:400}
+.lgh{margin:22px 0 10px}
 .combo{font-family:Jua;color:var(--mute);white-space:nowrap}.combo.hot{color:var(--coral)}
 .encard .word{flex-wrap:wrap}
 /* 도감 */
@@ -694,7 +725,7 @@ const W=`<section class="lake band">${LAKE}<div class="wrap">
 ${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
 <p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
 ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
-</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='logic'?`<section class="band"><div class="wrap"><h2>탐정 추리 놀이</h2><p class="note" style="margin-top:0">몽이, 콩이, 보리, 단비, 초롱이와 함께 단서를 모아 수수께끼를 풀어요.</p>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
+</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='logic'?`<section class="band"><div class="wrap"><h2>사건 파일</h2><p class="note" style="margin-top:0">강아지 몽이, 개구리 콩이, 고양이 보리, 토끼 단비, 반딧불이 초롱이에게 사건이 생겼어요! 현장을 조사하고 범인을 밝혀요.</p>${casesHub()}<h2 class="lgh">추리 연습 문제</h2>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
 ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
@@ -1184,6 +1215,192 @@ function logicHub(){return`<div class="mhub">${LT.map(t=>{const r=(P.mt||{})[t.i
 <button class="mtile mix" data-act="mgo" data-id="lmix" style="--mc:#173038"><b>모두 섞기</b><span>여섯 가지 추리가 골고루 나와요</span><span class="ml">10문제</span></button></div>
 <p class="note">추리는 한 문제 맞힐 때마다 별사탕 3개! 단서를 하나씩 따져 보면 꼭 풀 수 있어요.</p>`}
 
+// ===== 사건 파일 (이야기 추리) — 모두 오리지널 이야기와 캐릭터 =====
+// 강아지 몽이, 개구리 콩이, 고양이 보리, 토끼 단비, 반딧불이 초롱이, 부엉 선생님, 곰 아저씨
+const CASEF=[
+{id:'c1',t:'사라진 딸기',em:'🍓',sc:'kitchen',
+ brief:'토요일 오후, 몽이네 집에서 생일 파티 준비가 한창이에요. 그런데 식탁 위 케이크에서 <b>딸기만 몽땅 사라졌어요!</b> 그때 집에 있던 친구는 강아지 몽이, 고양이 보리, 토끼 단비 셋뿐이에요.',
+ sus:['몽이','보리','단비'],
+ items:[{e:'🍰',x:50,y:42,n:'케이크',c:'딸기만 쏙쏙 사라졌어요. 크림에 포크로 콕콕 찍은 자국이 남아 있어요.'},
+  {e:'🍴',x:80,y:58,n:'싱크대 옆 포크',c:'딸기 물이 묻은 포크예요. 손잡이에 <b>하늘색 리본</b>이 묶여 있어요.'},
+  {e:'📋',x:16,y:26,n:'냉장고 메모',c:'포크 주인 메모: 몽이는 주황 리본, 보리는 노란 리본, 단비는 <b>하늘색 리본</b>.'},
+  {e:'🐾',x:36,y:80,n:'바닥 발자국',c:'크림이 묻은 발자국이에요. 동그란 발바닥에 발가락 네 개, 그런데 <b>발톱 자국은 없어요.</b>'},
+  {e:'📖',x:88,y:22,n:'동물 발자국 도감',c:'강아지 발: 발톱 자국이 찍혀요. 고양이 발: 걸을 때 발톱을 숨겨서 <b>발톱 자국이 없어요.</b> 토끼 발: 뒷발이 길쭉해요.'},
+  {e:'🪴',x:8,y:70,n:'화분',c:null,d:'흙이 조금 말라 있어요. 사건과는 상관없어 보여요.'},
+  {e:'🎈',x:64,y:16,n:'풍선',c:null,d:'파티용 풍선이에요. 아직 바람을 다 넣지 않았네요.'}],
+ talkNote:'탐정은 아직 아무에게도 단서를 말하지 않았어요. 친구들 말을 잘 들어 봐요!',
+ talk:{몽이:'나는 아까부터 마당에서 공놀이만 했어. 봐, 발에 흙이 잔뜩 묻었잖아.',보리:'나는 소파에서 낮잠 자고 있었어. 그런데 하늘색 리본 포크가 나왔다며? 그럼 단비가 범인이네!',단비:'내 포크? 아까부터 안 보여서 찾고 있었는데….'},
+ steps:[{q:'포크만 보면 누가 먼저 의심받을까요?',o:['몽이','보리','단비'],a:2,h:'냉장고 메모에서 하늘색 리본이 누구 것인지 찾아봐요.',w:'하늘색 리본 포크는 단비 것이에요. 하지만 포크는 누구나 집을 수 있어요. 다른 단서도 살펴봐요!'},
+  {q:'바닥의 크림 발자국은 어떤 동물의 발일까요?',o:['강아지 발','고양이 발','토끼 발'],a:1,h:'도감을 다시 읽어 봐요. 발톱 자국이 있었나요?',w:'발톱 자국이 없는 동그란 발은 고양이 발이에요. 고양이는… 보리!'},
+  {q:'보리의 말에서 이상한 점은 무엇일까요?',o:['낮잠을 잤다고 했어요','아무도 말해 주지 않은 포크 리본 색을 알고 있었어요','단비를 친구라고 불렀어요'],a:1,h:'탐정은 아직 단서를 아무에게도 말하지 않았어요.',w:'포크를 찾은 건 탐정뿐인데, 보리는 리본 색까지 알고 있었어요. 직접 본 사람만 알 수 있는 거예요!'}],
+ cul:'보리',accQ:'딸기를 먹은 범인은 누구일까요?',
+ rs:['크림 발자국이 고양이 발이고, 보리는 아무도 모르는 포크 리본 색을 알고 있었어요.','포크에 하늘색 리본이 묶여 있었어요.','보리가 소파에서 낮잠을 잤어요.'],
+ end:'보리가 귀를 축 늘어뜨렸어요. “딸기가 너무 반짝여서 하나만 먹으려다…. 단비 포크로 먹으면 아무도 모를 줄 알았어.” 보리는 단비에게 사과했고, 다 같이 새 딸기를 사 와서 케이크를 다시 꾸몄어요. 🍓',
+ tip:'범인만 아는 것을 말해 버리는 걸 ‘말실수’라고 해요. 탐정의 중요한 단서예요!'},
+
+{id:'c2',t:'찢어진 보물 지도',em:'🗺️',sc:'library',
+ brief:'학교 도서관에 걸어 둔 <b>보물찾기 지도</b>가 사라졌어요! 부엉 선생님은 3시 30분에 지도를 봤는데, 4시에 다시 보니 없어졌대요. 오늘 도서관에 온 친구는 콩이, 몽이, 초롱이예요.',
+ sus:['콩이','몽이','초롱이'],
+ items:[{e:'📒',x:18,y:32,n:'출입 기록장',c:'콩이: 3시 들어옴 → <b>3시 20분</b> 나감<br>몽이: 3시 10분 들어옴 → <b>3시 50분</b> 나감<br>초롱이: <b>3시 40분</b> 들어옴 → 4시 10분 나감'},
+  {e:'🖼️',x:52,y:28,n:'빈 액자',c:'지도가 들어 있던 액자예요. 모서리에 찢어진 종이가 조금 남아 있어요.'},
+  {e:'🧩',x:70,y:80,n:'바닥의 종이 조각',c:'지도 조각이에요. <b>초록색 물감 손자국</b>이 찍혀 있어요!'},
+  {e:'📌',x:88,y:30,n:'게시판',c:'오늘 3시 미술 시간: ‘초록 물감으로 숲 그리기’ — <b>몽이네 반</b>'},
+  {e:'📚',x:38,y:70,n:'책꽂이',c:null,d:'책이 가지런히 꽂혀 있어요. 사건과는 상관없어 보여요.'},
+  {e:'🪑',x:10,y:78,n:'의자',c:null,d:'의자 위에 아무것도 없어요.'}],
+ talk:{콩이:'나 보물찾기 꼭 1등 하고 싶었어! 그래도 나는 3시 20분에 집에 갔어.',몽이:'나는 미술 시간 끝나고 손도 안 씻고 와서 책만 봤어.',초롱이:'나는 3시 40분에 와서 만화책을 읽었어. 액자 쪽은 쳐다보지도 않았어.'},
+ steps:[{q:'지도가 사라진 시간(3시 30분 ~ 4시)에 도서관에 있었던 친구는 누구누구일까요?',o:['콩이와 몽이','몽이와 초롱이','콩이와 초롱이'],a:1,h:'출입 기록장을 봐요. 콩이는 언제 나갔나요?',w:'몽이(3시 10분 ~ 3시 50분)와 초롱이(3시 40분 ~ 4시 10분)가 있었어요. 콩이는 1등을 하고 싶었지만 그때 이미 집에 갔어요!'},
+  {q:'종이 조각의 초록 물감 손자국은 누구와 관련이 있을까요?',o:['콩이','몽이','초롱이'],a:1,h:'게시판에서 초록 물감을 쓴 반을 찾아봐요.',w:'초록 물감은 몽이네 반이 썼어요. 몽이는 손도 안 씻었다고 했지요.'}],
+ cul:'몽이',accQ:'지도를 가져간 친구는 누구일까요?',
+ rs:['지도가 사라진 시간에 도서관에 있었고, 지도 조각에 초록 물감 손자국이 있었어요.','콩이가 보물찾기 1등을 하고 싶다고 했어요.','초롱이가 가장 늦게 도서관에서 나갔어요.'],
+ end:'몽이가 고개를 푹 숙였어요. “지도를 살짝 보려다가 물감 묻은 손에 찢어졌어. 혼날까 봐 사물함에 숨겼어.” 몽이는 부엉 선생님께 솔직하게 말씀드렸고, 다 같이 테이프로 지도를 붙였어요. 보물찾기는 내일 다시 시작! 🗺️',
+ tip:'‘하고 싶었다’는 마음만으로는 범인이라고 할 수 없어요. 시간과 증거가 중요해요!'},
+
+{id:'c3',t:'그림 암호 쪽지',em:'📜',sc:'classroom',
+ brief:'아침에 초롱이 책상 서랍에서 이상한 쪽지가 나왔어요. <b>그림만 잔뜩</b> 그려져 있고 이름도 없어요. 무슨 말일까요? 누가 보냈을까요?',
+ sus:['단비','몽이','콩이'],
+ items:[{e:'📜',x:50,y:56,n:'수상한 쪽지',c:'<span class="coded sm">🌙⭐☀️ 🍀💧</span><br><b>보라색 색연필</b>로 그렸어요.'},
+  {e:'📘',x:20,y:40,n:'단비의 공책',c:'뒷장에 암호표가 있어요. 🌙 = 놀, ⭐ = 이, 🍀 = 3'},
+  {e:'🟩',x:76,y:20,n:'칠판 구석',c:'작은 낙서가 있어요. ☀️ = 터, 💧 = 시, 🔥 = 밥'},
+  {e:'🎒',x:86,y:74,n:'몽이의 가방',c:'앞주머니에 <b>보라색 색연필</b>이 꽂혀 있어요. 우리 반에서 보라색 색연필은 몽이만 갖고 있대요.'},
+  {e:'🖍️',x:30,y:82,n:'크레파스 상자',c:null,d:'보라색 크레파스는 한 번도 안 쓴 새것이에요. 쪽지는 크레파스가 아니라 색연필로 그렸어요.'},
+  {e:'🌵',x:8,y:18,n:'선인장',c:null,d:'교실 선인장이에요. 따가워요!'}],
+ talk:{단비:'그 암호표는 내가 만든 거야! 그런데 어제 몽이가 빌려 가서 오늘 아침에 돌려줬어.',몽이:'으, 응? 나는 암호 같은 거 잘 몰라….',콩이:'나는 보라색 색연필이 없어. 나는 파란색만 써!'},
+ steps:[{q:'공책과 칠판의 암호표를 합쳐서 쪽지를 풀어요. 쪽지에 적힌 말은?',o:['놀이터 3시','놀이 밥 3시','이터 놀 시'],a:0,h:'🌙⭐☀️을 한 글자씩 바꾸고, 🍀💧도 바꿔 봐요.',w:'🌙⭐☀️ = 놀이터, 🍀💧 = 3시. ‘3시에 놀이터로 와!’라는 뜻이에요.'},
+  {q:'쪽지를 그린 보라색 색연필을 가진 친구는?',o:['단비','몽이','콩이'],a:1,h:'가방에서 찾은 단서를 떠올려 봐요.',w:'보라색 색연필은 몽이만 갖고 있어요. 그리고 몽이는 어제 암호표 공책을 빌려 갔지요!'}],
+ cul:'몽이',accQ:'쪽지를 보낸 친구는 누구일까요?',
+ rs:['보라색 색연필은 몽이만 갖고 있고, 몽이는 어제 암호표 공책을 빌려 갔어요.','단비가 암호표를 만들었어요.','콩이는 파란색만 써요.'],
+ end:'3시, 놀이터에 가 보니… “깜짝이야!” 몽이와 친구들이 풍선을 들고 기다리고 있었어요. 오늘은 초롱이 생일이었거든요! 몽이는 암호로 깜짝 초대장을 보내고 싶었대요. 🎉',
+ tip:'암호표가 여러 곳에 나뉘어 있으면, 조각을 모아서 합쳐 봐요.'},
+
+{id:'c4',t:'멈춘 시계의 비밀',em:'🕰️',sc:'art',
+ brief:'쨍그랑! 미술실 창가의 화분이 떨어져 깨졌어요. 떨어진 화분이 벽시계를 건드려서 <b>시계가 멈췄어요.</b> 오늘 미술실에 들렀던 친구는 콩이, 보리, 단비예요.',
+ sus:['콩이','보리','단비'],
+ items:[{e:'🕰️',x:50,y:18,n:'멈춘 시계',c:'시곗바늘이 <b>2시 50분</b>에서 멈춰 있어요.'},
+  {e:'📝',x:70,y:22,n:'시계 옆 쪽지',c:'“이 시계는 <b>10분 느려요.</b> 고쳐 주세요!” — 관리 아저씨'},
+  {e:'📋',x:14,y:38,n:'방과 후 시간표',c:'콩이: 2시 40분 ~ <b>2시 55분</b> 청소<br>보리: <b>2시 55분 ~ 3시 10분</b> 그림 그리기<br>단비: <b>3시 5분</b>에 붓 가지러 옴'},
+  {e:'🪴',x:82,y:72,n:'깨진 화분',c:'흙 위에 동그란 발자국과 <b>노란 털</b> 한 가닥이 있어요.'},
+  {e:'🖼️',x:30,y:22,n:'해바라기 그림',c:null,d:'멋진 해바라기 그림이에요.'},
+  {e:'🪣',x:10,y:80,n:'양동이',c:null,d:'청소 양동이예요. 물이 깨끗해요.'}],
+ talk:{보리:'시계 봐! 2시 50분에 멈췄잖아. 그 시간엔 콩이가 청소하고 있었으니까 콩이가 범인이야!',콩이:'나는 2시 55분에 청소를 끝내고 바로 나갔어. 그때까지 화분은 멀쩡했어.',단비:'내가 3시 5분에 왔을 때는 화분이 벌써 깨져 있었어.'},
+ steps:[{q:'시계는 10분 느려요. 화분이 깨진 진짜 시각은 몇 시일까요?',o:['2시 40분','2시 50분','3시'],a:2,h:'느린 시계는 진짜 시각보다 덜 가 있어요. 10분을 더해 봐요.',w:'2시 50분 + 10분 = 3시. 화분은 진짜로 3시에 깨졌어요!'},
+  {q:'3시에 미술실에 있던 친구는 누구일까요?',o:['콩이','보리','단비'],a:1,h:'시간표에서 3시에 미술실에 있던 친구를 찾아봐요.',w:'콩이는 2시 55분에 나갔고, 단비는 3시 5분에 왔어요. 3시에 있던 친구는 보리뿐이에요.'}],
+ cul:'보리',accQ:'화분을 깨뜨린 친구는 누구일까요?',
+ rs:['시계가 10분 느려서 진짜로는 3시에 깨졌고, 그때 미술실에 있던 건 보리뿐이에요.','시계가 2시 50분에 멈췄으니 그때 청소하던 콩이가 범인이에요.','단비가 화분이 깨져 있었다고 말했어요.'],
+ end:'보리가 꼬리를 감추며 말했어요. “창가에서 햇볕을 쬐다가 꼬리로 화분을 툭 쳤어. 무서워서 콩이 탓을 했어. 미안해, 콩이야.” 콩이는 웃으며 용서해 주었고, 둘은 함께 새 화분에 해바라기 씨앗을 심었어요. 🌻',
+ tip:'시계나 기록을 그대로 믿지 말고, 틀린 곳이 없는지 확인해요!'},
+
+{id:'c5',t:'가짜 금화 소동',em:'🪙',sc:'pirate',
+ brief:'해적 놀이 보물 상자에는 똑같이 생긴 <b>금화 9개</b>가 있어요. 그런데 그중 1개가 진짜보다 가벼운 <b>가짜</b>로 바뀌었대요! 가짜 금화를 찾고, 바꿔치기한 범인도 찾아봐요. 상자 근처에 갔던 친구는 콩이, 몽이, 초롱이예요.',
+ sus:['콩이','몽이','초롱이'],
+ items:[{e:'💰',x:50,y:58,n:'보물 상자',c:'금화 9개가 있어요. 눈으로 봐서는 모두 똑같아요.'},
+  {e:'⚖️',x:24,y:36,n:'양팔 저울',c:'양쪽 접시에 올려 무게를 비교해요. <b>가벼운 쪽이 위로</b> 올라가요.'},
+  {e:'🗑️',x:84,y:80,n:'휴지통',c:'<b>금색 초콜릿 포장지</b>가 버려져 있어요.'},
+  {e:'🎩',x:76,y:22,n:'걸려 있는 해적 모자',c:'콩이가 아까까지 쓰던 모자예요. 안쪽에서 무언가 반짝… <b>진짜 금화 1개</b>가 숨어 있어요!'},
+  {e:'🦜',x:10,y:18,n:'앵무새 인형',c:null,d:'“보물! 보물!” 하고 말하는 인형이에요.'},
+  {e:'🧭',x:36,y:84,n:'나침반',c:null,d:'북쪽을 가리키고 있어요.'}],
+ talk:{콩이:'나는 모자를 한 번도 벗지 않았어. 상자 근처에도 안 갔어!',몽이:'나는 초콜릿을 좋아하지만, 오늘은 하나도 안 먹었어.',초롱이:'나는 요즘 이가 아파서 단것을 못 먹어.'},
+ steps:[{q:'금화를 3개씩 세 무더기(가, 나, 다)로 나눴어요. 가와 나를 저울에 올렸더니 평평했어요. 가짜는 어느 무더기에 있을까요?',o:['가','나','다'],a:2,h:'저울이 평평하면 양쪽 무게가 같아요. 가벼운 가짜가 저울 위에 있었을까요?',w:'가와 나는 무게가 같으니 둘 다 진짜! 가짜는 저울에 올리지 않은 ‘다’에 있어요.'},
+  {q:'‘다’ 무더기의 금화 ①과 ②를 저울에 올렸더니 ①쪽이 위로 올라갔어요. 가짜는 어느 것일까요?',o:['①','②','③'],a:0,h:'가벼운 쪽이 위로 올라가요.',w:'①이 가벼우니 ①이 가짜! 저울을 딱 두 번만 써서 찾았어요.'},
+  {q:'가짜 금화를 손으로 문질렀더니 금색 종이가 벗겨지고 갈색이 보여요. 가짜 금화는 무엇일까요?',o:['초콜릿 금화','돌멩이','단추'],a:0,h:'휴지통에서 찾은 포장지를 떠올려 봐요.',w:'금색 포장지에 싼 초콜릿이었어요. 진짜 금화는 어디로 갔을까요?'}],
+ cul:'콩이',accQ:'진짜 금화를 가져간 범인은 누구일까요?',
+ rs:['진짜 금화가 콩이의 모자 안에서 나왔어요.','몽이가 초콜릿을 좋아한다고 했어요.','초롱이가 이가 아프다고 했어요.'],
+ end:'콩이가 모자를 벗으며 얼굴이 빨개졌어요. “진짜 금화로 반짝반짝 왕관을 만들고 싶었어. 초콜릿 금화를 넣어 두면 모를 줄 알았지.” 친구들은 금화를 제자리에 돌려놓고, 다 함께 종이로 멋진 왕관을 만들어 콩이에게 씌워 주었어요. 👑',
+ tip:'저울로 세 무더기 중 하나를 고르는 방법을 쓰면, 9개 중 가짜를 두 번 만에 찾을 수 있어요!'},
+
+{id:'c6',t:'눈사람의 당근 코',em:'⛄',sc:'snow',
+ brief:'밤새 눈이 펑펑 내리다가 <b>새벽 6시에 그쳤어요.</b> 아침 8시, 마당에 나가 보니 어제 만든 눈사람의 <b>당근 코</b>가 사라졌어요! 마당에 들어올 수 있는 친구는 단비, 몽이, 보리예요.',
+ sus:['단비','몽이','보리'],
+ items:[{e:'⛄',x:50,y:44,n:'눈사람',c:'당근 코가 있던 자리에 구멍만 남았어요.'},
+  {e:'👣',x:30,y:78,n:'눈 위의 발자국',c:'길쭉한 <b>토끼 발자국</b>이 눈사람까지 갔다가 돌아갔어요. 발자국 위에는 <b>눈이 하나도 쌓이지 않았어요.</b> 그런데 진짜 토끼 발보다 <b>두 배는 커요!</b>'},
+  {e:'📻',x:86,y:20,n:'라디오',c:'일기 예보: “밤새 내린 눈은 <b>새벽 6시에 그쳤습니다.</b>”'},
+  {e:'🥿',x:14,y:30,n:'현관 앞 슬리퍼',c:'토끼 얼굴이 달린 <b>커다란 슬리퍼</b>예요. 바닥이 눈에 젖어 축축해요. 안쪽에 <b>‘몽이’</b>라고 적혀 있어요.'},
+  {e:'🐦',x:68,y:14,n:'참새',c:null,d:'나무 위에서 짹짹 울어요.'},
+  {e:'🧤',x:68,y:82,n:'장갑',c:null,d:'어제 잃어버린 내 장갑이네! 사건과는 상관없어요.'}],
+ talk:{단비:'나는 7시까지 쿨쿨 자고 있었어. 정말이야!',몽이:'나는 오늘 아침에 밖에 한 번도 안 나갔어.',보리:'나는 추워서 이불 속에만 있었어. 눈은 차가워서 싫어.'},
+ steps:[{q:'발자국 위에 눈이 쌓이지 않았어요. 발자국은 언제 생겼을까요?',o:['눈이 내리던 밤','눈이 그친 새벽 6시 뒤','어제 낮'],a:1,h:'눈이 내리는 동안 생긴 발자국이라면 그 위에 무엇이 쌓였을까요?',w:'눈이 오는 동안 생겼다면 발자국 위에 눈이 쌓였을 거예요. 눈이 그친 뒤에 생긴 발자국이에요!'},
+  {q:'토끼 발자국인데 진짜 토끼 발보다 두 배나 커요. 왜 그럴까요?',o:['토끼가 밤새 쑥쑥 자랐어요','누군가 커다란 토끼 슬리퍼를 신고 걸었어요','단비가 깡충깡충 뛰었어요'],a:1,h:'현관 앞에서 찾은 단서를 떠올려 봐요.',w:'커다란 토끼 슬리퍼를 신으면 커다란 토끼 발자국이 생겨요!'},
+  {q:'누구의 말이 단서와 맞지 않을까요?',o:['단비','몽이','보리'],a:1,h:'눈에 젖은 슬리퍼는 누구 것이었나요?',w:'몽이는 밖에 한 번도 안 나갔다고 했지만, 몽이 슬리퍼는 눈에 젖어 있었어요!'}],
+ cul:'몽이',accQ:'당근 코를 가져간 범인은 누구일까요?',
+ rs:['눈에 젖은 토끼 슬리퍼에 몽이 이름이 있고, 발자국은 눈이 그친 뒤에 생겼어요.','토끼 발자국이니까 토끼인 단비가 범인이에요.','보리는 눈을 싫어한다고 했어요.'],
+ end:'몽이가 꼬리를 흔들며 고백했어요. “배가 고파서 당근을 먹고 싶었어. 토끼 발자국을 남기면 들키지 않을 줄 알았지….” 몽이는 단비에게 사과하고, 새 당근을 가져와 눈사람에게 코를 다시 달아 주었어요. ⛄🥕',
+ tip:'발자국 위에 눈이 쌓였는지 보면, 발자국이 생긴 때를 알 수 있어요.'},
+
+{id:'c7',t:'반장 배지와 거짓말',em:'🏅',sc:'classroom',
+ brief:'부엉 선생님 책상 위의 <b>반짝이 반장 배지</b>가 사라졌어요. 그때 교실에 있던 친구는 콩이, 보리, 단비, 초롱이 넷이에요. 부엉 선생님이 고개를 갸웃하셨어요. “이상하게도 오늘은 넷 중 <b>딱 한 명만 참말</b>을 했단다.”',
+ sus:['콩이','보리','단비','초롱이'],
+ items:[{e:'📦',x:50,y:34,n:'빈 배지 상자',c:'배지가 들어 있던 상자예요. 안쪽이 <b>반짝이 가루</b>로 덮여 있어요.'},
+  {e:'🦉',x:86,y:22,n:'부엉 선생님 메모',c:'“오늘 관찰: 넷 중 <b>딱 한 명만</b> 참말을 했다.”'},
+  {e:'🏮',x:74,y:76,n:'초롱이의 등불 주머니',c:'주머니 끈에 <b>반짝이 가루</b>가 묻어 있어요.'},
+  {e:'✨',x:26,y:80,n:'바닥의 반짝이 가루',c:'상자에서 떨어진 반짝이 가루가 점점이 이어져 있어요.'},
+  {e:'📏',x:12,y:40,n:'긴 자',c:null,d:'30 cm까지 잴 수 있는 자예요.'},
+  {e:'🗑️',x:42,y:86,n:'휴지통',c:null,d:'텅 비어 있어요.'}],
+ talk:{콩이:'보리가 가져갔어!',보리:'단비가 가져갔어!',단비:'보리 말은 거짓말이야.',초롱이:'나는 안 가져갔어.'},
+ steps:[{q:'단비는 “보리 말은 거짓말이야.”라고 했어요. 그럼 보리와 단비 중 참말을 한 친구는 몇 명일까요?',o:['0명','딱 1명','2명'],a:1,h:'보리 말이 참이면 단비 말은? 보리 말이 거짓이면 단비 말은?',w:'보리 말이 참이면 단비 말은 거짓, 보리 말이 거짓이면 단비 말은 참! 둘 중 딱 한 명은 꼭 참말이에요.'},
+  {q:'참말을 한 친구는 딱 한 명뿐이에요. 그럼 콩이와 초롱이는?',o:['둘 다 참말','둘 다 거짓말','한 명만 참말'],a:1,h:'참말 한 자리는 이미 보리나 단비가 차지했어요.',w:'참말 자리는 하나뿐인데, 보리나 단비가 이미 차지했어요. 그래서 콩이와 초롱이는 둘 다 거짓말을 했어요.'},
+  {q:'초롱이의 말 “나는 안 가져갔어.”가 거짓말이라면?',o:['초롱이가 가져갔어요','보리가 가져갔어요','아무도 안 가져갔어요'],a:0,h:'“안 가져갔어”의 반대는 무엇일까요?',w:'“안 가져갔어”가 거짓이면 “가져갔어”가 참이에요!'}],
+ cul:'초롱이',accQ:'배지를 가져간 친구는 누구일까요?',
+ rs:['보리와 단비 중 한 명은 꼭 참말이라 초롱이 말은 거짓이고, 초롱이 주머니에 반짝이 가루가 묻어 있었어요.','초롱이가 “나는 안 가져갔어.”라고 말했어요.','콩이가 보리를 범인이라고 했어요.'],
+ end:'초롱이가 주머니에서 배지를 꺼냈어요. “내 불빛에 비추면 얼마나 반짝일지 궁금했어….” 부엉 선생님이 빙그레 웃으셨어요. “궁금한 건 물어보면 된단다.” 그날 저녁, 초롱이 불빛 아래에서 배지는 별처럼 반짝였어요. 🌟',
+ tip:'“A의 말은 거짓말이야”라는 말이 나오면, A와 그 친구 중 딱 한 명만 참말이에요.'},
+
+{id:'c8',t:'운동회 트로피',em:'🏆',sc:'field',
+ brief:'운동회 날, 이어달리기 <b>우승 트로피</b>가 진열대에서 사라졌어요! 사진사 곰 아저씨가 말했어요. “친구들이 한 줄로 서서 사진을 찍을 때, 진열대는 줄 <b>맨 뒤 바로 옆</b>에 있었단다. 맨 뒤에 선 친구만 손이 닿았을 거야.”',
+ sus:['몽이','단비','보리','콩이'],
+ items:[{e:'📷',x:20,y:26,n:'곰 아저씨 카메라',c:'사진이 흔들려 얼굴은 안 보여요. 그래도 <b>4명이 한 줄</b>로 서 있었던 건 확실해요.'},
+  {e:'📝',x:50,y:38,n:'체육 선생님 메모',c:'“사진 찍을 때 <b>몽이가 맨 앞</b>에 섰다.”'},
+  {e:'🏆',x:78,y:60,n:'빈 진열대',c:'트로피가 있던 자리에 <b>초록색 털</b> 한 가닥이 떨어져 있어요.'},
+  {e:'🎈',x:84,y:18,n:'응원 풍선',c:null,d:'“2반 이겨라!”라고 쓰여 있어요.'},
+  {e:'🥤',x:30,y:82,n:'물병',c:null,d:'시원한 보리차가 들어 있어요.'},
+  {e:'🎽',x:10,y:66,n:'번호표',c:null,d:'이어달리기 번호표예요. 사건과는 상관없어요.'}],
+ talk:{몽이:'나는 맨 앞에서 브이를 했어!',단비:'나는 몽이 바로 뒤에 섰어.',보리:'나는 콩이보다 앞에 섰어.',콩이:'나는… 어디에 섰는지 기억이 잘 안 나.'},
+ steps:[{q:'단서를 모아 줄을 세워 봐요. 앞에서부터 순서는?',o:['몽이 → 단비 → 콩이 → 보리','몽이 → 단비 → 보리 → 콩이','단비 → 몽이 → 보리 → 콩이'],a:1,h:'몽이가 맨 앞, 단비는 몽이 바로 뒤예요. 남은 두 자리에 보리와 콩이를 넣어 봐요.',w:'몽이 맨 앞 → 단비 바로 뒤 → 남은 셋째와 넷째 자리에서 보리가 콩이보다 앞! 그래서 몽이, 단비, 보리, 콩이예요.'},
+  {q:'진열대에 손이 닿는 맨 뒤 자리는 누구일까요?',o:['몽이','단비','보리','콩이'],a:3,h:'방금 세운 줄의 맨 끝을 봐요.',w:'맨 뒤는 콩이예요. 진열대의 초록색 털도 개구리 콩이와 같은 색이에요!'}],
+ cul:'콩이',accQ:'트로피를 가져간 친구는 누구일까요?',
+ rs:['줄을 세우면 콩이가 맨 뒤라서 진열대에 손이 닿았고, 진열대에 초록색 털이 있었어요.','콩이가 어디 섰는지 기억이 안 난다고 했어요.','몽이가 맨 앞에서 브이를 했어요.'],
+ end:'콩이가 트로피를 꼭 안고 나타났어요. “우리 반이 우승한 게 너무 기뻐서, 엄마한테 보여 주고 싶었어!” 친구들은 트로피를 진열대에 돌려놓고, 트로피와 함께 다시 사진을 찍었어요. 이번엔 다 같이 활짝! 📸',
+ tip:'‘맨 앞’, ‘바로 뒤’처럼 자리가 딱 정해지는 단서부터 쓰면 줄 세우기가 쉬워요.'}];
+const CRANK=[[0,'견습 탐정','🔎'],[2,'꼬마 탐정','🕵️'],[4,'날카로운 탐정','🧐'],[6,'명탐정','🎖️'],[8,'전설의 명탐정','👑']];
+const solvedN=()=>Object.keys(P.cases||{}).length;
+const crank=()=>{const n=solvedN();let r=CRANK[0];for(const x of CRANK)if(n>=x[0])r=x;const nx=CRANK.find(x=>x[0]>n);return{n,r,nx}};
+const caseOpen=i=>i===0||!!(P.cases||{})[CASEF[i-1].id];
+const CSC={kitchen:'부엌',library:'도서관',classroom:'교실',art:'미술실',pirate:'해적 놀이방',snow:'눈 쌓인 마당',field:'운동장'};
+function casesHub(){const k=crank(),m=me();return`<div class="dcard">${charSVG(P.eq,'mini')}<div><span>탐정 ${esc(m.nick)}</span><b>${k.r[2]} ${k.r[1]}</b><em>해결한 사건 ${k.n} / ${CASEF.length}${k.nx?` · ${k.nx[0]-k.n}개 더 풀면 ‘${k.nx[1]}’`:''}</em></div></div>
+<div class="cfiles">${CASEF.map((c,i)=>{const st=(P.cases||{})[c.id],op=caseOpen(i);return`<button class="cfile${op?'':' lock'}${st?' done':''}" data-act="case" data-id="${c.id}" ${op?'':'aria-disabled="true"'}><span class="cno">사건 ${i+1}</span><span class="cem">${op?c.em:'🔒'}</span><b>${op?c.t:'잠긴 사건'}</b><span class="cst">${st?'★'.repeat(st)+'☆'.repeat(3-st):op?'도전!':'앞 사건을 풀면 열려요'}</span></button>`}).join('')}</div>`}
+function startCase(id){const c=CASEF.find(x=>x.id===id);if(!c)return;const i=CASEF.indexOf(c);if(!caseOpen(i)){S.msg='';return}
+S.cs={id,ph:'brief',found:[],sel:-1,step:0,miss:0,pick:null,picked:[],earned:0};S.view='case';touch();render();window.scrollTo(0,0)}
+const curCase=()=>CASEF.find(x=>x.id===S.cs.id);
+function noteBook(c,open){const f=S.cs.found.map(i=>c.items[i]);return`<details class="nbook"${open?' open':''}><summary>📓 추리 수첩 · 단서 ${f.length}개</summary><ul>${f.map(it=>`<li><b>${it.e} ${it.n}</b><span>${it.c}</span></li>`).join('')}</ul></details>`}
+function sceneHTML(c){return`<div class="scene sc-${c.sc}" role="group" aria-label="${CSC[c.sc]} 현장">${c.items.map((it,i)=>{const f=S.cs.found.includes(i)||S.cs.seen&&S.cs.seen.includes(i);return`<button class="hot${S.cs.found.includes(i)?' got':''}${f?' seen':''}${S.cs.sel===i?' on':''}" style="left:${it.x}%;top:${it.y}%" data-act="hot" data-i="${i}" aria-label="${it.n} 살펴보기">${it.e}</button>`}).join('')}</div>`}
+function caseView(){const c=curCase(),C=S.cs,i=CASEF.indexOf(c),need=c.items.filter(x=>x.c).length;let body='';
+const head=`<div class="chead"><span>사건 ${i+1} · ${CSC[c.sc]}</span><b>${c.em} ${c.t}</b></div>`;
+if(C.ph==='brief')body=`<p class="story">${c.brief}</p><div class="suslist">${c.sus.map(n=>who(n,48)).join('')}</div><p class="note">용의자 ${c.sus.length}명. 현장에서 단서를 찾아 진짜 범인을 밝혀 봐요!</p><button class="btn y wide" data-act="cnext">🔍 현장 조사 시작</button>`;
+else if(C.ph==='scene'){const it=C.sel>=0?c.items[C.sel]:null;body=`<p class="ask">반짝이는 물건을 눌러서 살펴봐요. 단서 ${C.found.length} / ${need}</p>${sceneHTML(c)}
+${it?`<div class="clue${it.c?' real':''}"><b>${it.e} ${it.n}</b><p>${it.c||it.d}</p>${it.c?'<em>📓 추리 수첩에 적었어요!</em>':''}</div>`:`<div class="clue"><p>그림 속 물건을 하나씩 눌러 봐요. 단서가 아닌 물건도 숨어 있어요!</p></div>`}
+${C.found.length>=need?`<button class="btn y wide" data-act="cnext">🗣️ 용의자 이야기 듣기</button>`:''}`}
+else if(C.ph==='talk')body=`${c.talkNote?`<p class="ask">${c.talkNote}</p>`:'<p class="ask">용의자들의 말을 잘 들어 봐요. 거짓말이 숨어 있을지도 몰라요!</p>'}<div class="talks">${c.sus.map(n=>`<div class="talk">${who(n)}<div class="bub">“${c.talk[n]}”</div></div>`).join('')}</div>${noteBook(c)}<button class="btn y wide" data-act="cnext">🧠 추리 시작</button>`;
+else if(C.ph==='step'){const s=c.steps[C.step],done=C.pick===s.a;body=`<div class="prog"><span>추리 ${C.step+1} / ${c.steps.length}</span><div class="tr"><div style="width:${(C.step+(done?1:0))/c.steps.length*100}%"></div></div></div><div class="mq long">${s.q}</div>
+<div class="opts">${s.o.map((o,k)=>`<button class="opt mopt${done&&k===s.a?' right':C.picked.includes(k)?' wrong':''}" data-act="cans" data-k="${k}" ${done||C.picked.includes(k)?'disabled':''}>${c.sus.includes(o)?who(o,30):o}</button>`).join('')}</div>
+${done?`<div class="fb ok"><h3>맞았어요!</h3><p>${s.w}</p></div><button class="btn y next" data-act="cnext">${C.step+1<c.steps.length?'다음 추리 →':'🎯 범인 지목하기'}</button>`:C.picked.length?`<div class="fb no"><h3>음, 다시 생각해 봐요</h3><p>💡 ${s.h}</p></div>`:''}${noteBook(c)}`}
+else if(C.ph==='accuse'){body=`<div class="mq long">${c.accQ}</div><div class="suslist big">${c.sus.map((n,k)=>`<button class="sus${C.picked.includes(k)?' wrong':''}" data-act="cans" data-k="${k}" ${C.picked.includes(k)?'disabled':''}>${face(n,64)}<b>${n}</b></button>`).join('')}</div>${C.picked.length?`<div class="fb no"><h3>그 친구는 아닌 것 같아요</h3><p>💡 지금까지 푼 추리를 수첩과 함께 다시 떠올려 봐요.</p></div>`:''}${noteBook(c,1)}`}
+else if(C.ph==='reason'){const ok=C.pick===0;body=`<p class="ask">범인은 바로 ${who(c.cul,30)}! 그런데 왜 그렇게 생각했나요?</p><div class="mq long">${jo(c.cul,'가')} 범인인 가장 좋은 이유는?</div>
+<div class="opts">${C.ord.map(k=>`<button class="opt rs${ok&&k===0?' right':C.picked.includes(k)?' wrong':''}" data-act="cans" data-k="${k}" ${ok||C.picked.includes(k)?'disabled':''}>${c.rs[k]}</button>`).join('')}</div>
+${ok?`<button class="btn y next" data-act="cnext">📁 사건 해결!</button>`:C.picked.length?`<div class="fb no"><h3>그것만으로는 증거가 부족해요</h3><p>💡 단서 두 개를 함께 쓴 이유를 골라 봐요.</p></div>`:''}`}
+else if(C.ph==='end'){const st=C.stars,k=crank();body=`<div class="solved">사건 해결!</div><div class="bigstars">${[0,1,2].map(x=>`<span style="color:${x<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div><div class="talk">${who(c.cul,48)}<div class="bub">${c.end}</div></div>
+<div class="fb ok"><h3>탐정 노트</h3><p>${c.tip}</p></div><div class="gainrow">${charSVG(P.eq,'mini')}<p class="gain">별사탕 +${C.earned}</p></div>${C.rankUp?`<p class="cmsg">🎉 탐정 등급이 올랐어요! 이제 <b>${k.r[2]} ${k.r[1]}</b></p>`:''}
+<div class="row" style="justify-content:center">${CASEF[i+1]?`<button class="btn y" data-act="case" data-id="${CASEF[i+1].id}">다음 사건 →</button>`:''}<button class="btn g" data-act="tab" data-t="study">사건 목록</button></div>`}
+return`<section class="band"><div class="stage"><div class="qcard case">${head}${body}</div></div></section>`}
+function caseNext(){const c=curCase(),C=S.cs;C.picked=[];C.pick=null;
+if(C.ph==='brief')C.ph='scene';else if(C.ph==='scene')C.ph='talk';else if(C.ph==='talk'){C.ph='step';C.step=0}
+else if(C.ph==='step'){if(C.step+1<c.steps.length)C.step++;else C.ph='accuse'}
+else if(C.ph==='reason'){C.ph='end';const st=C.miss===0?3:C.miss<=2?2:1;C.stars=st;const before=crank().r;const prev=(P.cases||{})[c.id]||0;P.cases=P.cases||{};P.cases[c.id]=Math.max(prev,st);
+ const g=prev?5:(20+(st===3?10:st===2?5:0));earn(g);C.earned=g;C.rankUp=crank().r!==before;save()}
+render();window.scrollTo(0,0)}
+function caseAns(k){const c=curCase(),C=S.cs;if(C.ph==='step'){const s=c.steps[C.step];if(C.pick===s.a)return;if(k===s.a)C.pick=k;else{C.picked.push(k);C.miss++}}
+else if(C.ph==='accuse'){if(c.sus[k]===c.cul){C.ph='reason';C.picked=[];C.pick=null;C.ord=shuffle([0,1,2])}else{C.picked.push(k);C.miss++}}
+else if(C.ph==='reason'){if(C.pick===0)return;if(k===0)C.pick=0;else{C.picked.push(k);C.miss++}}
+render()}
+function caseHot(i){const c=curCase(),C=S.cs;C.sel=i;C.seen=C.seen||[];if(!C.seen.includes(i))C.seen.push(i);if(c.items[i].c&&!C.found.includes(i))C.found.push(i);render()}
+
 function mkMath(id){const isL=!!LTB[id];const mk=tid=>{const L=mlv(tid);const q=(GEN[tid]||LGEN[tid])(L);q.tid=tid;q.L=L;return q};const qs=Array.from({length:10},(_,k)=>mk(id==='lmix'?LT[(k+ri(0,5))%LT.length].id:id));S.mq={id,isL,L:mlv(id==='lmix'?'liar':id),qs,i:0,score:0,combo:0,earned:0,pick:null,best:0};S.view='math';touch();save();render()}
 const optLabel=(q,v)=>q.lab?q.lab(v):q.frac?fr(...String(v).split('/')):`${v}${q.u||''}`;
 function mathHub(){const tile=t=>{const r=(P.mt||{})[t.id]||{};const L=mlv(t.id);return`<button class="mtile" data-act="mgo" data-id="${t.id}" style="--mc:${t.c}"><b>${t.n}</b><span>${t.sub}</span><span class="ml">${LVN[L]} 단계 · 맞힌 문제 ${r.ok||0}개</span></button>`};
@@ -1222,6 +1439,7 @@ if(S.view==='start'){app.innerHTML=startView();return}
 if(S.view==='closet'){app.innerHTML=closetView();return}
 if(S.view==='rank'){app.innerHTML=rankView();return}
 if(S.view==='math'){app.innerHTML=mathView();return}
+if(S.view==='case'){app.innerHTML=caseView();return}
 if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 }
 function seeCard(){if(!S.fc||!S.fc.daily)return;const D=daily();const id=S.fc.list[S.fc.i].id;if(!D.seen.includes(id)){D.seen.push(id);touch();checkDone();save()}}
@@ -1237,11 +1455,15 @@ if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
-if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub=S.mq&&S.mq.isL?'logic':'math';go('home')}return}
+if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub=S.mq&&S.mq.isL?'logic':'math';if(t==='study'&&S.view==='case')S.sub='logic';go('home')}return}
 if(a==='qmath'){S.tab='study';S.sub='math';go('home');return}
 if(a==='sub'){S.sub=b.dataset.s;render();return}
 if(a==='mgo'){mkMath(b.dataset.id);window.scrollTo(0,0);return}
 if(a==='mans'){mathAnswer(b.dataset.v);return}
+if(a==='case'){if(b.getAttribute('aria-disabled'))return;startCase(b.dataset.id);return}
+if(a==='cnext'){caseNext();return}
+if(a==='cans'){caseAns(+b.dataset.k);return}
+if(a==='hot'){caseHot(+b.dataset.i);return}
 if(a==='mnext'){S.mq.i++;S.mq.pick=null;render();window.scrollTo(0,0);return}
 if(a==='encards'){S.fc={list:pool(),i:0,flip:false,en:true};go('cards');return}
 if(a==='home')go('home');
