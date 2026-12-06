@@ -184,7 +184,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .qpill b{font-family:Jua;font-weight:400;font-size:22px}.qpill span{font-size:15px}.qpill.ok{background:var(--okbg);color:var(--ok)}
 .start{min-height:calc(100vh - 60px)}
 /* 과목 탭 · 수학 */
-.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
+.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
 .subj button{border-radius:14px;font-family:Jua;font-size:21px;background:var(--soft);color:var(--mute);min-height:50px}
 .subj button[aria-selected=true]{background:var(--lake);color:#fff}
 .mhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
@@ -199,6 +199,34 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .mopt{font-size:28px}
 .frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.05;font-family:Jua}.frac span:first-child{border-bottom:3px solid currentColor;padding:0 6px}
 .expl{display:grid;gap:4px;justify-items:center;text-align:center}.expl .mpic{margin:4px auto}.expl p{margin:2px 0}.eq{font-family:Jua;font-size:22px}
+.mgh{margin:18px 0 8px;font-size:22px}.mgh:first-child{margin-top:4px}
+.mq.long{font-size:clamp(20px,4.6vw,24px);text-align:start;line-height:1.5;font-family:inherit;font-weight:700}
+.mpic.bk{width:190px}.mpic.gr{width:100%;max-width:430px}.mpic.ln{width:240px}.mpic.blk{max-width:100%}
+.cl{display:grid;justify-items:center;gap:2px;font-family:Jua;color:var(--mute)}.cl .mpic.clk{width:140px}
+.seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-family:Jua;font-size:clamp(24px,5.5vw,32px)}.seq i{font-style:normal;color:var(--mute)}
+.seq>span{min-width:44px;text-align:center}.seq .hole{display:inline-grid;place-items:center;min-width:52px;min-height:52px;border:3px dashed var(--coral);border-radius:12px;color:var(--coral);background:#fff}
+.seq.sh{gap:4px}.seq.sh svg{width:36px;height:36px}
+.cards{display:flex;gap:10px;justify-content:center}.cards span{display:grid;place-items:center;width:56px;height:72px;border-radius:10px;background:#fff;border:3px solid var(--ink);font-family:Jua;font-size:34px;box-shadow:0 3px 0 var(--line)}
+table.mt{border-collapse:collapse;margin:6px auto;background:#fff;font-size:18px}table.mt th,table.mt td{border:2px solid #9fb6bb;padding:6px 10px;text-align:center;min-width:42px}table.mt th{background:#eef6f7;font-family:Jua;font-weight:400}
+table.mt.tb td{font-family:Jua;font-size:22px}table.mt .hole{color:var(--coral);border:3px dashed var(--coral)}
+.dotbox{display:inline-flex;flex-wrap:wrap;width:64px;gap:4px;padding:6px;border:2px solid var(--line);border-radius:10px;background:#fff;justify-content:center}.dotbox .dt{width:12px;height:12px;border-radius:50%;background:#173038;display:block}
+.mopt svg{vertical-align:middle}
+.who{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.who b{font-family:Jua;font-weight:400}
+.talks{display:grid;gap:10px;width:100%}.talk{display:flex;align-items:center;gap:12px}.talk .who{flex-direction:column;gap:0;min-width:56px;font-size:15px}
+.bub{position:relative;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:8px 14px;font-size:clamp(17px,4.2vw,20px);font-weight:700}.bub::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--ink);border-left:0}
+.clues{text-align:start;margin:8px 0 0;padding-inline-start:26px;font-size:clamp(17px,4.2vw,20px);line-height:1.6;font-weight:700;width:100%}
+.lineup{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;font-family:Jua;color:var(--mute)}.lineup .slot{display:grid;place-items:center;width:42px;height:42px;border:3px dashed #9fb6bb;border-radius:50%;font-style:normal}
+.lineup .ln{display:grid;justify-items:center;font-size:14px;color:var(--ink);padding:2px 4px;border-radius:10px}.lineup .ln.hit{background:#fff1b8}
+.cases{list-style:none;padding:0;margin:4px 0;text-align:start;display:grid;gap:4px;font-size:16px}.cases li{background:#fff;border-radius:10px;padding:6px 8px}.cases li.ok{background:#e1f6e8;font-weight:700}.cases svg{vertical-align:middle}
+table.mt.grid th{white-space:nowrap;font-size:15px;padding:4px 6px}table.mt.grid td{min-width:34px;padding:4px}table.mt.grid td.o{color:var(--ok);font-family:Jua;font-size:22px}table.mt.grid td.x{color:#b5c4c7}table.mt.grid td.hit{background:#fff1b8}
+.bals{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}.bal{display:grid;justify-items:center;min-width:150px}.pans{display:flex;align-items:flex-end;gap:8px}.pans>b{font-family:Jua;font-size:22px;color:var(--mute)}
+.pan{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;max-width:130px;min-width:60px;min-height:40px;padding:2px 6px 6px;border-bottom:5px solid #57707a;border-radius:0 0 30px 30px;font-size:28px;line-height:1.1}
+.beam{width:92%;height:6px;background:#57707a;border-radius:3px;margin-top:2px}.stand{width:0;height:0;border:16px solid transparent;border-bottom:26px solid #57707a;border-top:0}
+.wt{font-style:normal;font-family:Jua;font-size:16px;background:#57707a;color:#fff;border-radius:8px 8px 4px 4px;padding:6px 8px}
+.syms{font-family:Jua;font-size:clamp(28px,7vw,38px);text-align:center}.syms p{margin:4px 0}.sy{font-weight:400;font-size:1.1em}
+.ckey{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;width:100%}.ckey span{display:grid;justify-items:center;background:#fff;border-radius:12px;border:2px solid var(--line);padding:4px}.ckey i{font-style:normal;font-size:26px}.ckey b{font-family:Jua;font-weight:400;font-size:22px}
+.coded{margin-top:12px;font-size:42px;letter-spacing:4px;background:#173038;border-radius:14px;padding:8px 18px}
+.mtile.mix{background:#173038;color:#fff}.mtile.mix span{color:#cfe0e3}
 .combo{font-family:Jua;color:var(--mute);white-space:nowrap}.combo.hot{color:var(--coral)}
 .encard .word{flex-wrap:wrap}
 /* 도감 */
@@ -666,7 +694,7 @@ const W=`<section class="lake band">${LAKE}<div class="wrap">
 ${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
 <p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
 ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
-</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
+</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='logic'?`<section class="band"><div class="wrap"><h2>탐정 추리 놀이</h2><p class="note" style="margin-top:0">몽이, 콩이, 보리, 단비, 초롱이와 함께 단서를 모아 수수께끼를 풀어요.</p>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
 ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
@@ -896,70 +924,287 @@ return SV(200,190,s,'shp')}
 const SHN={0:'원',3:'삼각형',4:'사각형',5:'오각형',6:'육각형'};
 // 보기 만들기: 정답 + 비슷한 오답 3개
 function numOpts(ans,cands){const set=new Set([ans]);for(const c of shuffle(cands.slice()))if(set.size<4&&c>=0&&c!==ans)set.add(c);let d=1;while(set.size<4){if(ans+d>=0)set.add(ans+d);if(set.size<4&&ans-d>=0)set.add(ans-d);d++}return shuffle([...set])}
+// ===== 수학: 교과 과정 맞춤 (2학년 2학기 · 3학년) =====
+const bat=x=>{x=String(x).replace(/<[^>]+>/g,'').trim();const U={g:1,kg:1,m:0,cm:0,mm:0,km:0,L:0,mL:0};const mu=x.match(/(kg|mL|cm|mm|km|g|m|L)$/);if(mu)return U[mu[1]];const c=x[x.length-1];if(/[가-힣]/.test(c)){const b=(c.charCodeAt(0)-0xAC00)%28;return b===0?0:b===8?2:1}if(/\d/.test(c))return '178'.includes(c)?2:'0369'.includes(c)?('9'===c?0:1):0;return 0};
+const jo=(x,p)=>{const b=bat(x);if(p==='로'||p==='으로')return x+(b===1?'으로':'로');const M={은:'는은',는:'는은',이:'가이',가:'가이',을:'를을',를:'를을',과:'와과',와:'와과'}[p];return x+M[b?1:0]};
+const FR=['몽이','콩이','보리','단비','초롱이'];
+const strOpts=(ans,cands)=>{const s=new Set([ans]);for(const c of shuffle(cands.slice()))if(s.size<4&&c!==ans&&c!=null&&c!==''&&!/-|NaN|undefined/.test(String(c)))s.add(c);let k=1;while(s.size<4)s.add(ans+' '.repeat(k++));return shuffle([...s])};
+const u2=(a,ua,b,ub)=>a&&b?`${a} ${ua} ${b} ${ub}`:a?`${a} ${ua}`:`${b} ${ub}`;
+const mcm=(m,c)=>u2(m,'m',c,'cm'),kgg=(k,g)=>u2(k,'kg',g,'g'),lml=(l,m)=>u2(l,'L',m,'mL');
+const hm=(h,m)=>h&&m?`${h}시간 ${m}분`:h?`${h}시간`:`${m}분`;
+const won=n=>n.toLocaleString('ko-KR');
+function cube1000(x){return`<g transform="translate(${x} 0)"><path d="M0 14 L14 0 H74 V60 L60 74 H0Z" fill="#ff9f6b" stroke="#b85a2e" stroke-width="1.5"/><path d="M0 14 H60 V74 M60 14 L74 0" fill="none" stroke="#b85a2e" stroke-width="1.5"/><text x="30" y="50" text-anchor="middle" font-size="16" font-family="Jua,sans-serif" fill="#7a3510">1000</text></g>`}
+function blocks4(n){const th=Math.floor(n/1000);let s='',x=2;for(let i=0;i<th;i++){s+=cube1000(x);x+=80}const b=blk(Math.floor(n/100)%10,Math.floor(n/10)%10,n%10);s+=`<g transform="translate(${x} 8)">${b.s}</g>`;return SV(x+b.w+6,78,s,'blk')}
+function twoClocks(h1,m1,h2,m2){return`<div class="pair"><div class="cl">${clock(h1,m1)}<span>시작</span></div><b class="op">→</b><div class="cl">${clock(h2,m2)}<span>끝</span></div></div>`}
+function beaker(v,max){max=max||1000;const H=160,y0=180;let s=`<path d="M40 20 V${y0} Q40 190 50 190 H150 Q160 190 160 ${y0} V20" fill="#fff" stroke="#173038" stroke-width="4"/>`;const lv=y0-(v/max)*H;s+=`<rect x="44" y="${lv}" width="112" height="${y0-lv+6}" fill="#8fd0f0" opacity=".85"/>`;
+for(let k=1;k<=20;k++){const y=y0-k*H/20;s+=`<line x1="156" y1="${y}" x2="${k%10?k%2?146:138:128}" y2="${y}" stroke="#173038" stroke-width="${k%2?1.5:2.5}"/>`;if(k%4===0)s+=`<text x="166" y="${y+5}" font-size="13" fill="#173038">${k*max/20}</text>`}
+return SV(220,200,s+`<text x="100" y="14" text-anchor="middle" font-size="12" fill="#57707a">(mL)</text>`,'bk')}
+function graphPic(cats,vals,mode){const n=cats.length,cw=64,top=16,unit=mode==='pic'?1:18,maxV=Math.max(...vals);let s='';
+if(mode==='pic'){vals.forEach((v,i)=>{const big=Math.floor(v/10),sm=v%10;let x=110;s+=`<text x="8" y="${top+i*46+28}" font-size="16" font-family="Jua,sans-serif" fill="#173038">${cats[i]}</text><line x1="0" y1="${top+i*46+44}" x2="420" y2="${top+i*46+44}" stroke="#d6e5e7"/>`;for(let k=0;k<big;k++){s+=`<circle cx="${x}" cy="${top+i*46+22}" r="15" fill="#ff8a5b"/>`;x+=34}for(let k=0;k<sm;k++){s+=`<circle cx="${x}" cy="${top+i*46+22}" r="8" fill="#ffcf3f"/>`;x+=20}});
+s+=`<g transform="translate(110 ${top+n*46+14})"><circle cx="8" cy="0" r="8" fill="#ff8a5b"/><text x="22" y="5" font-size="13" fill="#173038">10명</text><circle cx="80" cy="0" r="5" fill="#ffcf3f"/><text x="90" y="5" font-size="13" fill="#173038">1명</text></g>`;return SV(430,top+n*46+30,s,'gr')}
+const H=maxV*unit;for(let r=1;r<=maxV;r++){s+=`<line x1="34" y1="${top+H-r*unit+unit/2}" x2="${34+n*cw}" y2="${top+H-r*unit+unit/2}" stroke="#eef2f3"/><text x="26" y="${top+H-r*unit+unit/2+4}" text-anchor="end" font-size="11" fill="#57707a">${r}</text>`}
+vals.forEach((v,i)=>{for(let r=0;r<v;r++)s+=`<circle cx="${34+i*cw+cw/2}" cy="${top+H-r*unit-unit/2+unit/2}" r="7.5" fill="#3fa9dc"/>`;s+=`<text x="${34+i*cw+cw/2}" y="${top+H+22}" text-anchor="middle" font-size="14" font-family="Jua,sans-serif" fill="#173038">${cats[i]}</text>`});
+s+=`<line x1="34" y1="${top+H+4}" x2="${34+n*cw}" y2="${top+H+4}" stroke="#173038" stroke-width="2"/>`;return SV(40+n*cw,top+H+32,s,'gr')}
+const shapeIcon=(sh,c,sz)=>{sz=sz||34;const h=sz/2;const b={circle:`<circle cx="${h}" cy="${h}" r="${h-3}"/>`,square:`<rect x="4" y="4" width="${sz-8}" height="${sz-8}"/>`,tri:`<path d="M${h} 3 L${sz-3} ${sz-4} L3 ${sz-4}Z"/>`,star:`<path d="M${h} 2 l${h*.3} ${h*.6} ${h*.66} .1 -${h*.5} ${h*.44} .2 ${h*.68} -${h*.62} -${h*.36} -${h*.62} ${h*.36} .2 -${h*.68} -${h*.5} -${h*.44} ${h*.66} -.1z"/>`,heart:`<path d="M${h} ${sz-5} C3 ${h} 6 4 ${h} ${h*.7} C${sz-6} 4 ${sz-3} ${h} ${h} ${sz-5}Z"/>`}[sh];return`<svg viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}" style="vertical-align:middle"><g fill="${c}" stroke="#173038" stroke-width="2">${b}</g></svg>`};
+const SHC={circle:'동그라미',square:'네모',tri:'세모',star:'별',heart:'하트'},COL={'#ff6f59':'빨간','#3fa9dc':'파란','#ffcf3f':'노란','#25a98f':'초록'};
+function lineKind(kind){let s=`<circle cx="60" cy="40" r="6" fill="#173038"/><circle cx="160" cy="40" r="6" fill="#173038"/><text x="60" y="68" text-anchor="middle" font-size="16" font-family="Jua">ㄱ</text><text x="160" y="68" text-anchor="middle" font-size="16" font-family="Jua">ㄴ</text>`;
+const ar=(x,d)=>`<path d="M${x} 40 l${-10*d} -8 M${x} 40 l${-10*d} 8" stroke="#173038" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+if(kind==='선분')s=`<line x1="60" y1="40" x2="160" y2="40" stroke="#173038" stroke-width="4"/>`+s;else if(kind==='반직선')s=`<line x1="60" y1="40" x2="210" y2="40" stroke="#173038" stroke-width="4"/>${ar(212,1)}`+s;else s=`<line x1="8" y1="40" x2="212" y2="40" stroke="#173038" stroke-width="4"/>${ar(214,1)}${ar(6,-1)}`+s;return SV(220,80,s,'ln')}
+function polyPic(kind,mark){const P={rect:[[30,40],[190,40],[190,140],[30,140]],square:[[60,30],[170,30],[170,140],[60,140]],rtri:[[40,140],[40,30],[190,140]],tri:[[30,140],[95,25],[190,140]],trap:[[40,30],[150,30],[190,140],[40,140]],para:[[60,40],[200,40],[160,140],[20,140]]}[kind];
+let s=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#c8f2dc" stroke="#173038" stroke-width="4" stroke-linejoin="round"/>`;
+if(mark){const n=P.length;for(let i=0;i<n;i++){const a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n];const v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];if(Math.abs(v1[0]*v2[0]+v1[1]*v2[1])<1){const l1=Math.hypot(...v1),l2=Math.hypot(...v2),u1=[v1[0]/l1*14,v1[1]/l1*14],u2=[v2[0]/l2*14,v2[1]/l2*14];s+=`<path d="M${b[0]+u1[0]} ${b[1]+u1[1]} L${b[0]+u1[0]+u2[0]} ${b[1]+u1[1]+u2[1]} L${b[0]+u2[0]} ${b[1]+u2[1]}" fill="none" stroke="#d8432d" stroke-width="3"/>`}}}
+return SV(220,170,s,'shp')}
+const RIGHT={rect:4,square:4,rtri:1,tri:0,trap:2,para:0};
+function circlePic(r){return SV(200,200,`<circle cx="100" cy="100" r="80" fill="#fff4d6" stroke="#173038" stroke-width="4"/><circle cx="100" cy="100" r="5" fill="#d8432d"/><line x1="100" y1="100" x2="180" y2="100" stroke="#d8432d" stroke-width="4"/><text x="140" y="92" text-anchor="middle" font-size="16" font-family="Jua" fill="#d8432d">${r} cm</text>`,'pie')}
 const MT=[
-{id:'add',n:'덧셈',sub:'받아올림',g:'2~3학년',c:'#ff8a5b'},
-{id:'sub',n:'뺄셈',sub:'받아내림',g:'2~3학년',c:'#3fa9dc'},
-{id:'place',n:'세 자리 수',sub:'자릿값',g:'2학년',c:'#f2b400'},
-{id:'mul',n:'곱셈구구',sub:'묶어 세기',g:'2~3학년',c:'#e0679f'},
-{id:'clock',n:'시계 보기',sub:'몇 시 몇 분',g:'2학년',c:'#25a98f'},
-{id:'len',n:'길이 재기',sub:'cm와 m',g:'2학년',c:'#8a76e0'},
-{id:'shape',n:'여러 가지 도형',sub:'변과 꼭짓점',g:'2학년',c:'#4fb3a0'},
-{id:'div',n:'나눗셈',sub:'똑같이 나누기',g:'3학년',c:'#d4613a'},
-{id:'frac',n:'분수',sub:'전체와 부분',g:'3학년',c:'#ffb34d'}];
+{id:'num4',n:'네 자리 수',sub:'뛰어 세기, 자릿값, 크기 비교',g:2,c:'#f2b400'},
+{id:'gugu',n:'곱셈구구',sub:'□ 찾기, 문장제, 두 단계 계산',g:2,c:'#e0679f'},
+{id:'len',n:'길이 재기',sub:'m와 cm, 길이의 합과 차',g:2,c:'#8a76e0'},
+{id:'time',n:'시각과 시간',sub:'몇 분 전, 걸린 시간, 달력',g:2,c:'#25a98f'},
+{id:'graph',n:'표와 그래프',sub:'그래프 읽고 답하기',g:2,c:'#3fa9dc'},
+{id:'pattern',n:'규칙 찾기',sub:'수와 모양의 규칙, 덧셈표·곱셈표',g:2,c:'#4fb3a0'},
+{id:'add3',n:'덧셈과 뺄셈',sub:'세 자리 수, 어떤 수 구하기',g:3,c:'#ff8a5b'},
+{id:'shape2',n:'평면도형과 원',sub:'직각, 직사각형, 반지름과 지름',g:3,c:'#5aa64a'},
+{id:'div',n:'나눗셈',sub:'몫과 나머지, 문장제',g:3,c:'#d4613a'},
+{id:'mul',n:'곱셈',sub:'(몇십몇)×(몇), (몇십몇)×(몇십몇)',g:3,c:'#c9508a'},
+{id:'fracdec',n:'분수와 소수',sub:'분수 크기, 0.1, 분수만큼',g:3,c:'#ffb34d'},
+{id:'measure',n:'들이와 무게',sub:'L와 mL, kg과 g',g:3,c:'#2a7fa8'}];
 const MTB=Object.fromEntries(MT.map(t=>[t.id,t]));
-const mlv=id=>{const c=((P.mt||{})[id]||{}).c||0;return c<8?0:c<20?1:2};
-const LVN=['쉬움','보통','어려움'];
-// 문제 만들기: {pic, q(수식 또는 질문), ask, opts:[{v,label}], ans, ex(그림 설명 HTML)}
+const mlv=id=>{const c=((P.mt||{})[id]||{}).c||0;return c<6?0:c<15?1:2};
+const LVN=['기본','실력','도전'];
 const GEN={
-add(L){let a,b;if(L===0){a=ri(3,9);b=ri(11-a,9)}else if(L===1){if(Math.random()<.5){const ao=ri(2,9);a=ri(1,8)*10+ao;b=ri(10-ao,9)}else{const at=ri(1,7),bt=ri(1,8-at),ao=ri(1,9),bo=ri(10-ao,9);a=at*10+ao;b=bt*10+bo}}else{const ah=ri(1,4),bh=ri(1,8-ah),at=ri(0,8),bt=ri(0,8-at),ao=ri(1,9),bo=ri(10-ao,9);a=ah*100+at*10+ao;b=bh*100+bt*10+bo}
-const s=a+b;const pic=L===0?`<div class="pair">${dots(a,'#ff6f59')}<b class="op">+</b>${dots(b,'#3fa9dc')}</div>`:`<div class="pair">${blocks(a)}<b class="op">+</b>${blocks(b)}</div>`;
-let ex;if(L===0)ex=`${frames(a,b,'add')}<p>빨간 점 ${a}개에 파란 점 ${10-a}개를 더해 <b>10</b>을 먼저 만들어요. 남은 파란 점은 ${b-(10-a)}개!</p><p class="eq">${a} + ${b} = ${a} + ${10-a} + ${b-(10-a)} = 10 + ${b-(10-a)} = <b>${s}</b></p>`;
-else{const o=a%10+b%10;ex=`<p>일 모형끼리 먼저 더해요: ${a%10} + ${b%10} = ${o}</p>${o>=10?`<p>일 모형이 10개 모이면 <b>십 모형 1개</b>로 바꿔요. 이걸 ‘받아올림’이라고 해요.</p>`:''}${blocks(s)}<p class="eq">${a} + ${b} = <b>${s}</b></p>`}
-return{pic,q:`${a} + ${b} = ?`,opts:numOpts(s,[s-10,s+10,s+1,s-1,s-(L?10:0)+1]),ans:s,ex}},
-sub(L){let a,b;if(L===0){a=ri(11,18);b=ri(a-9,9)}else{const ao=ri(0,8),bo=ri(ao+1,9);if(L===1){if(Math.random()<.5){a=ri(2,9)*10+ao;b=bo}else{const at=ri(3,9),bt=ri(1,at-1);a=at*10+ao;b=bt*10+bo}}else{const ah=ri(3,9),bh=ri(1,ah-1),at=ri(1,9),bt=ri(0,at-1);a=ah*100+at*10+ao;b=bh*100+bt*10+bo}}
-const s=a-b;const pic=L===0?frames(a,0,'sub'):blocks(a);let ex;
-if(L===0)ex=`${frames(a,b,'sub')}<p>${a}개에서 ${b}개를 지워요. 먼저 10이 넘는 ${a-10}개를 지우고, 10에서 ${b-(a-10)}개를 더 지워요.</p><p class="eq">${a} − ${b} = 10 − ${b-(a-10)} = <b>${s}</b></p>`;
-else{const borrow=a%10<b%10;ex=`${borrow?`<p>일 모형 ${a%10}개에서 ${b%10}개를 뺄 수 없어요. 그래서 <b>십 모형 1개를 일 모형 10개</b>로 바꿔요. 이걸 ‘받아내림’이라고 해요.</p>`:''}${L===1?blocksTO(Math.floor(a/10)-(borrow?1:0),a%10+(borrow?10:0),Math.floor(b/10),b%10):''}<p>일의 자리: ${a%10+(borrow?10:0)} − ${b%10} = ${s%10}</p><p class="eq">${a} − ${b} = <b>${s}</b></p>`}
-return{pic,q:`${a} − ${b} = ?`,ask:L===0?'':'수 모형을 보고 계산해요',opts:numOpts(s,[s+10,s-10,s+1,s-1]),ans:s,ex}},
-place(L){const n=L===0?ri(100,399):ri(101,999);const h=Math.floor(n/100),t=Math.floor(n/10)%10,o=n%10;
-if(L===2&&Math.random()<.5){const pos=pickOne([['백',100,h],['십',10,t],['일',1,o]]);return{pic:`<div class="big num">${n}</div>`,q:`숫자 ${pos[2]}${[0,1,3,6,7,8].includes(pos[2])?'은':'는'} 얼마를 나타낼까요?`,ask:`${n}에서 ${pos[0]}의 자리 숫자`,opts:numOpts(pos[2]*pos[1],[pos[2],pos[2]*10,pos[2]*100,pos[2]*1000].filter(v=>v!==pos[2]*pos[1])),ans:pos[2]*pos[1],ex:`<p>${n}은 100이 ${h}개, 10이 ${t}개, 1이 ${o}개예요.</p><p class="eq">${pos[0]}의 자리 숫자 ${pos[2]}는 <b>${pos[2]*pos[1]}</b>을 나타내요.</p>`}}
-return{pic:blocks(n),q:'수 모형이 나타내는 수는?',opts:numOpts(n,[h*100+o*10+t,o*100+t*10+h,n+10,n-10,n+100,n-100]),ans:n,ex:`<p>백 모형 ${h}개 = ${h*100}, 십 모형 ${t}개 = ${t*10}, 일 모형 ${o}개 = ${o}</p><p class="eq">${h*100} + ${t*10} + ${o} = <b>${n}</b></p>`}},
-mul(L){if(L===2&&Math.random()<.6){const a=ri(12,32),b=ri(2,4);const s=a*b,t=Math.floor(a/10)*10,o=a%10;return{pic:`<div class="pair">${blocks(a)}<b class="op">× ${b}</b></div>`,q:`${a} × ${b} = ?`,opts:numOpts(s,[t*b+o,s+10,s-10,s+b]),ans:s,ex:`<p>${a}를 ${t}과 ${o}로 나눠서 각각 곱해요.</p><p class="eq">${t} × ${b} = ${t*b}, ${o} × ${b} = ${o*b}</p><p class="eq">${t*b} + ${o*b} = <b>${s}</b></p>`}}
-const a=L===0?pickOne([2,5,3]):L===1?pickOne([3,4,6]):pickOne([6,7,8,9]),b=ri(2,9),s=a*b;
-return{pic:groups(a,b),q:`${a} × ${b} = ?`,ask:`${a}씩 ${b}묶음은 모두 몇 개일까요?`,opts:numOpts(s,[s+a,s-a,a+b,s+1,s-1]),ans:s,ex:`<p>${a}씩 ${b}번 더하는 것과 같아요.</p><p class="eq">${Array(b).fill(a).join(' + ')} = <b>${s}</b></p><p>${a}단: ${Array.from({length:9},(_,k)=>a*(k+1)).join(', ')}</p>`}},
-div(L){const d=L===0?ri(2,4):ri(2,L===1?6:9),q=ri(2,L===0?6:9),n=d*q;const thing=pickOne(['사탕','딸기','구슬','쿠키']);
-return{pic:candies(n),q:`${n} ÷ ${d} = ?`,ask:`${thing} ${n}개를 ${d}명이 똑같이 나누면 한 명에 몇 개?`,opts:numOpts(q,[q+1,q-1,n-d,d,q+2]),ans:q,ex:`${plates(d,q)}<p>${d}명에게 하나씩 차례로 나눠 주면 한 명에 <b>${q}개</b>씩 돌아가요.</p><p class="eq">${n} ÷ ${d} = <b>${q}</b> (거꾸로 보면 ${d} × ${q} = ${n})</p>`}},
-clock(L){const h=ri(1,12),m=L===0?pickOne([0,30]):L===1?ri(0,11)*5:ri(0,59);const t=(hh,mm)=>`${hh}시${mm?` ${mm}분`:''}`;const ans=t(h,m);
-const o=new Set([ans]);const c=[t(h%12+1,m),t(h,(m+30)%60),t(h===1?12:h-1,m),t(((m/5)|0)||12,h*5%60),t(h,(m+5)%60)];for(const x of shuffle(c))if(o.size<4)o.add(x);let k=1;while(o.size<4)o.add(t(h,(m+5*k++)%60));
-return{pic:clock(h,m),q:'몇 시 몇 분일까요?',opts:shuffle([...o]),ans,ex:`${clock(h,m,1)}<p><b>짧은바늘</b>은 ‘시’를 알려 줘요. 지금 ${h}와 ${h%12+1} 사이에 있으니 <b>${h}시</b>예요.</p><p><b>긴바늘</b>(빨간색)은 ‘분’이에요. 숫자 1은 5분, 2는 10분… 5씩 뛰어 세면 <b>${m}분</b>이에요.</p>`}},
-len(L){if(L===2){const mm=ri(1,3),cm=ri(5,95),ans=mm*100+cm;return{pic:`<div class="big num">${mm} m ${cm} cm</div>`,q:'몇 cm일까요?',opts:numOpts(ans,[mm*10+cm,mm+cm,ans+100,ans-100,mm*1000+cm]),ans,u:' cm',ex:`<p><b>1 m = 100 cm</b>예요.</p><p class="eq">${mm} m = ${mm*100} cm, ${mm*100} + ${cm} = <b>${ans} cm</b></p>`}}
-const a=L===0?0:ri(1,4),len=ri(3,10),b=a+len;return{pic:ruler(a,b),q:'연필의 길이는 몇 cm일까요?',opts:numOpts(len,[a?b:len+2,len+1,len-1,a?a:len-2].filter(v=>v>0)),ans:len,u:' cm',ex:`${ruler(a,b,1)}<p>${a?`연필이 ${a}에서 시작해서 ${b}에서 끝나요. 끝 숫자만 읽으면 안 돼요!`:'0에서 시작하니까 끝의 숫자를 읽으면 돼요.'} 1 cm가 몇 번인지 세어 보면 <b>${len}번</b>이에요.</p><p class="eq">${b} − ${a} = <b>${len} cm</b></p>`}},
-shape(L){const n=pickOne([0,3,4,5,6]);if(L===0||n===0||Math.random()<.4){const opts=shuffle([n,...shuffle([0,3,4,5,6].filter(x=>x!==n)).slice(0,3)]);return{pic:shapePic(n),q:'이 도형의 이름은?',opts:opts.map(x=>SHN[x]),ans:SHN[n],ex:`${shapePic(n,n>0)}<p>${n?`곧은 선(변)이 ${n}개, 뾰족한 점(꼭짓점)이 ${n}개라서 <b>${SHN[n]}</b>이에요.`:'굽은 선으로 둘러싸여 있고 꼭짓점이 없어요. <b>원</b>이에요.'}</p>`}}
-const what=pickOne(['꼭짓점','변']);return{pic:shapePic(n),q:`${what}은 몇 개일까요?`,opts:numOpts(n,[n+1,n-1,n+2]),ans:n,u:'개',ex:`${shapePic(n,1)}<p>번호를 붙이며 세어 봐요. ${what}이 <b>${n}개</b>인 ${SHN[n]}이에요.</p>`}},
-frac(L){const d=L===0?pickOne([2,3,4]):pickOne([3,4,5,6,8]),k=L===0?1:ri(1,d-1);const kind=pickOne(['pie','bar']);const ans=`${k}/${d}`;
-const o=new Set([ans]);for(const x of shuffle([`${d-k}/${d}`,`${k}/${d+1}`,`${Math.min(k+1,d)}/${d}`,`${k}/${d+2}`,`1/${d+1}`]))if(o.size<4)o.add(x);let z=2;while(o.size<4)o.add(`${k}/${d+z++}`);
-return{pic:fracPic(k,d,kind),q:'색칠한 부분은 전체의 얼마일까요?',opts:shuffle([...o]),ans,frac:1,ex:`${fracPic(k,d,kind)}<p>전체를 똑같이 <b>${d}</b>개로 나눈 것 중에 <b>${k}</b>개를 색칠했어요.</p><p class="eq">${fr(k,d)} (${d}분의 ${k})</p>`}}
+num4(L){const ty=pickOne([['blocks','skip','place','money'],['skip','place','money','compare'],['compare','money','skip','digits']][L]);
+if(ty==='blocks'){const n=ri(1101,4999);const d=String(n).split('');return{pic:blocks4(n),q:'수 모형이 나타내는 수는?',opts:numOpts(n,[+[d[0],d[2],d[1],d[3]].join(''),n+100,n-100,n+1000,+[d[0],d[1],d[3],d[2]].join('')]),ans:n,ex:`<p>천 모형 ${d[0]}개, 백 모형 ${d[1]}개, 십 모형 ${d[2]}개, 일 모형 ${d[3]}개</p><p class="eq">${d[0]}000 + ${d[1]}00 + ${d[2]}0 + ${d[3]} = <b>${n}</b></p>`}}
+if(ty==='skip'){const s=pickOne(L===2?[1000,100,10,1]:[1000,100,10]);const st=ri(1000,9999-5*s);const seq=[0,1,2,3,4].map(k=>st+k*s);const hid=ri(1,4);const ans=seq[hid];const pl={1000:'천',100:'백',10:'십',1:'일'}[s];
+return{pic:`<div class="seq">${seq.map((v,k)=>`<span${k===hid?' class="hole"':''}>${k===hid?'?':v}</span>`).join('<i>→</i>')}</div>`,q:'? 에 알맞은 수는?',ask:'규칙에 따라 뛰어 세었어요',opts:numOpts(ans,[ans+s,ans-s,ans+s/10||ans+2,ans+s*10>9999?ans-2*s:ans+s*10]),ans,ex:`<p>${pl}의 자리 숫자가 1씩 커져요. <b>${s}씩</b> 뛰어 센 거예요.</p><p class="eq">${seq[hid-1]} + ${s} = <b>${ans}</b></p>`}}
+if(ty==='place'){let d;do{d=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4)}while(false);const n=+d.join('');const k=ri(0,3);const val=d[k]*[1000,100,10,1][k];const pn=['천','백','십','일'][k];
+return{pic:`<div class="big num">${n}</div>`,q:`숫자 ${d[k]}${[1,3,6,7,8].includes(d[k])?'은':'는'} 얼마를 나타낼까요?`,opts:numOpts(val,[d[k],d[k]*10,d[k]*100,d[k]*1000].filter(v=>v!==val)),ans:val,ex:`<p>${jo(d[k],'는')} <b>${pn}의 자리</b> 숫자예요.</p><p class="eq">${n} = ${d[0]*1000} + ${d[1]*100} + ${d[2]*10} + ${d[3]}</p>`}}
+if(ty==='money'){const a=ri(1,6),b=L===2?ri(10,15):ri(1,9),c=ri(1,9);const ans=a*1000+b*100+c*10;
+return{q:`1000원짜리 ${a}장, 100원짜리 동전 ${b}개, 10원짜리 동전 ${c}개는 모두 얼마일까요?`,ask:`${pickOne(FR)}의 저금통을 열었어요`,opts:strOpts(won(ans)+'원',[won(ans+100)+'원',won(a*1000+c*100+b*10)+'원',won(ans-1000)+'원',won(a*100+b*10+c)+'원']),ans:won(ans)+'원',ex:`<p>1000원 ${a}장 = ${won(a*1000)}원, 100원 ${b}개 = ${won(b*100)}원, 10원 ${c}개 = ${c*10}원</p>${b>=10?`<p>100원이 10개면 1000원이에요!</p>`:''}<p class="eq">모두 <b>${won(ans)}원</b></p>`}}
+if(ty==='compare'){const big=Math.random()<.5;const th=ri(3,8);const ns=new Set();while(ns.size<4)ns.add(th*1000+ri(0,9)*100+ri(0,9)*10+ri(0,9));const arr=[...ns];const ans=big?Math.max(...arr):Math.min(...arr);
+return{q:`가장 ${big?'큰':'작은'} 수는?`,opts:shuffle(arr),ans,ex:`<p>천의 자리가 모두 ${jo(th,'로')} 같아요. 그다음 <b>백의 자리</b>부터 차례로 비교해요.</p><p class="eq">${arr.slice().sort((a,b)=>b-a).join(' > ')}</p>`}}
+const d=shuffle([0,...shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3)]);const big=Math.random()<.5;const sd=d.slice().sort((a,b)=>b-a);let ans;if(big)ans=+sd.join('');else{const as=d.slice().sort((a,b)=>a-b);const nz=as.find(x=>x>0);as.splice(as.indexOf(nz),1);ans=+[nz,...as].join('')}
+return{pic:`<div class="cards">${d.map(x=>`<span>${x}</span>`).join('')}</div>`,q:`네 장을 한 번씩 써서 만들 수 있는 가장 ${big?'큰':'작은'} 네 자리 수는?`,opts:numOpts(ans,big?[+d.slice().sort((a,b)=>b-a).reverse().filter(x=>x).concat([0]).join(''),ans-9,+[sd[0],sd[2],sd[1],sd[3]].join('')]:[+d.slice().sort((a,b)=>a-b).filter(x=>x).join('')*10,ans+9,+String(ans).split('').reverse().join('')]).filter?numOpts(ans,[ans+90,ans-90,ans+9,ans+900].filter(v=>v>=1000&&v<=9999)):0,ans,ex:big?`<p>가장 큰 수는 <b>큰 숫자부터</b> 높은 자리에 놓아요.</p><p class="eq">${ans}</p>`:`<p>가장 작은 수는 작은 숫자부터 놓되, <b>0은 맨 앞에 올 수 없어요.</b></p><p class="eq">${ans}</p>`}},
+gugu(L){const ty=pickOne([['box','word','word','same'],['box','word','two','same'],['two','ineq','word','box']][L]);const a=ri(3,9),b=ri(3,9),p=a*b;
+if(ty==='box'){const left=Math.random()<.5;return{q:left?`□ × ${b} = ${p}`:`${a} × □ = ${p}`,ask:'□ 안에 알맞은 수는?',opts:numOpts(left?a:b,[(left?a:b)+1,(left?a:b)-1,p-(left?b:a),(left?b:a)]),ans:left?a:b,ex:`<p>${left?b:a}단 곱셈구구에서 곱이 ${p}인 것을 찾아요.</p><p class="eq">${a} × ${b} = ${p} 이므로 □ = <b>${left?a:b}</b></p>`}}
+if(ty==='word'){const T=pickOne([[`한 상자에 귤이 ${a}개씩 들어 있어요. ${b}상자에 들어 있는 귤은 모두 몇 개일까요?`,'개'],[`의자가 한 줄에 ${a}개씩 ${b}줄 놓여 있어요. 의자는 모두 몇 개일까요?`,'개'],[`${jo(pickOne(FR),'는')} 하루에 동화책을 ${a}쪽씩 읽어요. ${b}일 동안 읽은 쪽수는 모두 몇 쪽일까요?`,'쪽'],[`세발자전거 ${b}대의 바퀴는 모두 몇 개일까요?`,'개',3]]);const aa=T[2]||a,pp=aa*b;
+return{pic:L===0?groups(aa,b):'',q:T[0],opts:numOpts(pp,[pp+aa,pp-aa,aa+b,pp+b]),ans:pp,u:T[1],ex:`<p>${aa}씩 ${b}묶음이에요.</p><p class="eq">${aa} × ${b} = <b>${pp}</b></p>`}}
+if(ty==='same'){const pairs=[];for(let x=2;x<=9;x++)for(let y=2;y<=9;y++)if(x*y===p&&!(x===a&&y===b)&&!(x===b&&y===a))pairs.push([x,y]);if(!pairs.length)return GEN.gugu(L);const [x,y]=pickOne(pairs);const bad=new Set();while(bad.size<3){const u=ri(2,9),v=ri(2,9);if(u*v!==p)bad.add(`${u} × ${v}`)}
+return{q:`${a} × ${jo(b,'와')} 곱이 같은 것은?`,opts:shuffle([`${x} × ${y}`,...bad]),ans:`${x} × ${y}`,ex:`<p class="eq">${a} × ${b} = ${p}, ${x} × ${y} = ${p}</p><p>곱하는 순서나 수가 달라도 곱이 같을 수 있어요.</p>`}}
+if(ty==='two'){const c=ri(2,9),plus=Math.random()<.5;const ans=plus?p+c:p-c;const nm=pickOne(FR);
+const q=Math.random()<.5?`${a} × ${b} ${plus?'+':'−'} ${c} = ?`:plus?`${jo(nm,'는')} 사탕을 한 봉지에 ${a}개씩 ${b}봉지 샀고, 친구에게 ${c}개를 더 받았어요. 사탕은 모두 몇 개일까요?`:`${jo(nm,'는')} 사탕을 한 봉지에 ${a}개씩 ${b}봉지 샀는데, ${c}개를 먹었어요. 남은 사탕은 몇 개일까요?`;
+return{q,opts:numOpts(ans,[plus?p-c:p+c,p,ans+a,ans-a]),ans,ex:`<p>곱셈을 먼저 해요.</p><p class="eq">${a} × ${b} = ${p}, ${p} ${plus?'+':'−'} ${c} = <b>${ans}</b></p>`}}
+const lim=ri(a*3+1,a*9-1);let k=1;while(a*(k+1)<lim)k++;return{q:`${a} × □ < ${lim}`,ask:'□ 안에 들어갈 수 있는 가장 큰 수는?',opts:numOpts(k,[k+1,k-1,k+2]),ans:k,ex:`<p>${a}단을 차례로 외워 봐요: ${Array.from({length:Math.min(9,k+2)},(_,i)=>a*(i+1)).join(', ')}</p><p class="eq">${a} × ${k} = ${a*k} < ${lim}, ${a} × ${k+1} = ${a*(k+1)} (너무 커요) → <b>${k}</b></p>`}},
+len(L){const ty=pickOne([['conv','conv2','add','est'],['add','sub','word','conv2'],['sub','word','km','mm']][L]);
+if(ty==='conv'){const m=ri(1,9),c=pickOne([ri(1,9),ri(10,99)]);const ans=m*100+c;return{q:`${m} m ${c} cm = □ cm`,opts:numOpts(ans,[m*10+c,+(String(m)+String(c).padStart(2,'0').split('').reverse().join('')),m*1000+c,ans+100]),ans,ex:`<p><b>1 m = 100 cm</b>예요.</p><p class="eq">${m} m = ${m*100} cm → ${m*100} + ${c} = <b>${ans} cm</b></p>${c<10?'<p>0을 빠뜨리지 않게 조심!</p>':''}`}}
+if(ty==='conv2'){const n=ri(101,999);const m=Math.floor(n/100),c=n%100;const ans=mcm(m,c);return{q:`${n} cm = □ m □ cm`,opts:strOpts(ans,[mcm(Math.floor(n/10),n%10),mcm(m,c+10),mcm(m+1,c),`${n} m`]),ans,ex:`<p>100 cm가 ${m}번이면 ${m} m예요.</p><p class="eq">${n} cm = ${m*100} cm + ${c} cm = <b>${ans}</b></p>`}}
+if(ty==='add'||ty==='word'&&Math.random()<.5){const m1=ri(1,4),c1=ri(30,90),m2=ri(1,4),c2=ri(100-c1,95);const s=(m1+m2)*100+c1+c2;const ans=mcm(Math.floor(s/100),s%100);const nm=pickOne(FR);
+const q=ty==='word'?`${jo(nm,'는')} 빨간 끈 ${jo(mcm(m1,c1),'와')} 파란 끈 ${jo(mcm(m2,c2),'를')} 이었어요. 이은 끈의 길이는 모두 몇 m 몇 cm일까요? (매듭은 생각하지 않아요)`:`${mcm(m1,c1)} + ${mcm(m2,c2)} = ?`;
+return{q,opts:strOpts(ans,[mcm(m1+m2,c1+c2-100),mcm(m1+m2,(c1+c2)%100),mcm(Math.floor(s/100)+1,s%100),mcm(Math.floor(s/100),(s%100)+10)]),ans,ex:`<p>cm끼리 먼저 더해요: ${c1} + ${c2} = ${c1+c2} cm</p><p>100 cm는 1 m로 바꿔요 (받아올림).</p><p class="eq">${m1} + ${m2} + 1 = ${Math.floor(s/100)} m, ${(c1+c2)-100} cm → <b>${ans}</b></p>`}}
+if(ty==='sub'||ty==='word'){const m1=ri(3,8),c1=ri(5,60),m2=ri(1,m1-1),c2=ri(c1+5,95);const s=m1*100+c1-(m2*100+c2);const ans=mcm(Math.floor(s/100),s%100);
+const q=ty==='word'?`리본이 ${mcm(m1,c1)} 있었는데 선물을 포장하는 데 ${jo(mcm(m2,c2),'를')} 썼어요. 남은 리본은 몇 m 몇 cm일까요?`:`${mcm(m1,c1)} − ${mcm(m2,c2)} = ?`;
+return{q,opts:strOpts(ans,[mcm(m1-m2,c2-c1),mcm(m1-m2,(c1+100-c2)),mcm(Math.floor(s/100)+1,s%100),mcm(Math.floor(s/100),(s%100+10)%100),mcm(Math.floor(s/100)-1,s%100),mcm(Math.floor(s/100)+1,(s%100+10)%100),mcm(Math.floor(s/100),(s%100+20)%100)]),ans,ex:`<p>${c1} cm에서 ${c2} cm를 뺄 수 없어요. <b>1 m를 100 cm로 바꿔요.</b></p><p class="eq">${m1-1} m ${c1+100} cm − ${mcm(m2,c2)} = <b>${ans}</b></p>`}}
+if(ty==='est'){const L2=[['교실 문의 높이','2 m',['2 cm','20 cm','20 m']],['새 연필의 길이','17 cm',['17 m','17 mm','170 cm']],['버스의 길이','10 m',['10 cm','100 cm','1 m']],['2학년 친구의 키','125 cm',['125 m','12 cm','1250 cm']],['운동장 한 바퀴','200 m',['200 cm','20 cm','2 m']],['클립의 길이','3 cm',['3 m','30 cm','30 m']]];const o=pickOne(L2);
+return{q:`${jo(o[0],'는')} 약 얼마일까요?`,ask:'알맞은 길이를 어림해요',opts:shuffle([o[1],...o[2]]),ans:o[1],ex:`<p>1 cm는 손가락 너비쯤, 1 m는 두 팔을 벌린 길이쯤이에요.</p><p class="eq">${o[0]}: 약 <b>${o[1]}</b></p>`}}
+if(ty==='km'){const k=ri(1,4),m=ri(100,900)-ri(0,9)*0;const mm=Math.round(m/10)*10;const ans=k*1000+mm;const k2=ri(0,1),m2=ri(3,9)*100;const tot=ans+k2*1000+m2;
+if(Math.random()<.5)return{q:`${k} km ${mm} m = □ m`,opts:numOpts(ans,[k*100+mm,k*10000+mm,ans+100]),ans,u:' m',ex:`<p><b>1 km = 1000 m</b>예요.</p><p class="eq">${k*1000} + ${mm} = <b>${ans} m</b></p>`};
+const fmt2=v=>`${Math.floor(v/1000)} km ${v%1000} m`;return{q:`집에서 학교까지 ${fmt2(ans)}, 학교에서 도서관까지 ${k2?fmt2(k2*1000+m2):m2+' m'}예요. 집에서 학교를 지나 도서관까지는 모두 얼마일까요?`,opts:strOpts(fmt2(tot),[fmt2(tot-1000),fmt2(tot+1000),`${k+k2} km ${mm+m2} m`,fmt2(tot+100)]),ans:fmt2(tot),ex:`<p>m끼리 더하고, 1000 m가 넘으면 1 km로 바꿔요.</p><p class="eq"><b>${fmt2(tot)}</b></p>`}}
+const c=ri(2,14),m=ri(1,9);const ans=c*10+m;return{pic:'',q:`${c} cm ${m} mm = □ mm`,opts:numOpts(ans,[c+m,c*100+m,ans+10]),ans,u:' mm',ex:`<p><b>1 cm = 10 mm</b>예요.</p><p class="eq">${c*10} + ${m} = <b>${ans} mm</b></p>`}},
+time(L){const ty=pickOne([['before','elapsed','conv','ampm'],['elapsed','conv','cal','ampm'],['add','sec','elapsed','cal']][L]);
+if(ty==='before'){const h=ri(1,11),m=pickOne([45,50,55]);const ans=`${h+1}시 ${60-m}분 전`;return{pic:clock(h,m),q:'시계가 나타내는 시각을 ‘몇 시 몇 분 전’으로 말하면?',opts:strOpts(ans,[`${h}시 ${60-m}분 전`,`${h+1}시 ${m}분 전`,`${h+1}시 ${65-m}분 전`]),ans,ex:`<p>지금은 ${h}시 ${m}분이에요. ${60-m}분 더 지나면 ${h+1}시가 돼요.</p><p class="eq">${h}시 ${m}분 = <b>${ans}</b></p>`}}
+if(ty==='elapsed'){const h1=ri(1,9),m1=ri(1,10)*5,dur=L===0?ri(4,11)*5:ri(7,23)*5;const t2=h1*60+m1+dur;const h2=Math.floor(t2/60),m2=t2%60;const nm=pickOne(FR),act=pickOne(['숙제','피아노 연습','블록 놀이','그림 그리기']);const ans=hm(Math.floor(dur/60),dur%60);
+return{pic:twoClocks(h1,m1,h2,m2),q:`${jo(nm,'는')} ${jo(act,'를')} ${h1}시 ${m1}분에 시작해서 ${h2}시 ${m2?m2+'분':''}에 끝냈어요. 걸린 시간은?`,opts:strOpts(ans,[hm(Math.floor((dur+10)/60),(dur+10)%60),hm(Math.floor((dur-5)/60),(dur-5)%60),hm(h2-h1,Math.abs(m2-m1)),hm(Math.floor((dur+60)/60),dur%60)]),ans,ex:`<p>${h1}시 ${m1}분 → ${h1+1}시까지 ${60-m1}분${t2-(h1+1)*60>0?`, ${h1+1}시 → ${h2}시 ${m2}분까지 ${t2-(h1+1)*60}분`:''}</p><p class="eq">모두 <b>${ans}</b> (1시간 = 60분)</p>`}}
+if(ty==='conv'){if(Math.random()<.5){const h=ri(1,3),m=ri(5,55);const ans=h*60+m;return{q:`${h}시간 ${m}분 = □분`,opts:numOpts(ans,[h*100+m,h*10+m,ans+60,ans-10]),ans,u:'분',ex:`<p><b>1시간 = 60분</b>이에요.</p><p class="eq">${h*60} + ${m} = <b>${ans}분</b></p>`}}
+const n=ri(70,190);const ans=hm(Math.floor(n/60),n%60);return{q:`${n}분은 몇 시간 몇 분일까요?`,opts:strOpts(ans,[hm(Math.floor(n/100),n%100),hm(Math.floor(n/60)+1,n%60),hm(Math.floor(n/60),n%60+10)]),ans,ex:`<p>60분마다 1시간이에요.</p><p class="eq">${n} = 60 × ${Math.floor(n/60)} + ${n%60} → <b>${ans}</b></p>`}}
+if(ty==='ampm'){const a=ri(7,11),b=ri(1,6);const ans=12-a+b;return{q:`오전 ${a}시부터 오후 ${b}시까지는 몇 시간일까요?`,opts:numOpts(ans,[b-a+12+1,a-b,a+b,ans-1]),ans,u:'시간',ex:`<p>오전 ${a}시 → 낮 12시: ${12-a}시간, 낮 12시 → 오후 ${b}시: ${b}시간</p><p class="eq">${12-a} + ${b} = <b>${ans}시간</b></p>`}}
+if(ty==='cal'){if(Math.random()<.5){const w=ri(1,5),d=ri(1,6);const ans=w*7+d;return{q:`${w}주일 ${d}일은 모두 며칠일까요?`,opts:numOpts(ans,[w*10+d,w+d,ans+7,ans-1]),ans,u:'일',ex:`<p><b>1주일 = 7일</b>이에요.</p><p class="eq">7 × ${w} + ${d} = <b>${ans}일</b></p>`}}
+const mon=pickOne([[4,30],[6,30],[9,30],[11,30],[3,31],[5,31],[7,31],[10,31]]);const d=ri(mon[1]-5,mon[1]);const nd=d+7>mon[1]?`${mon[0]+1}월 ${d+7-mon[1]}일`:`${mon[0]}월 ${d+7}일`;
+return{q:`${mon[0]}월 ${d}일부터 일주일 뒤는 몇 월 며칠일까요?`,opts:strOpts(nd,[`${mon[0]}월 ${d+7}일`,`${mon[0]+1}월 ${d+7-mon[1]+1}일`,`${mon[0]+1}월 ${Math.max(1,d+7-mon[1]-1)}일`,`${mon[0]+1}월 ${d}일`]),ans:nd,ex:`<p>${mon[0]}월은 <b>${mon[1]}일까지</b> 있어요.</p><p class="eq">${d} + 7 = ${d+7} → ${d+7>mon[1]?`${d+7} − ${mon[1]} = ${d+7-mon[1]} → `:''}<b>${nd}</b></p>`}}
+if(ty==='add'){const h1=ri(1,3),m1=ri(20,55),h2=ri(1,2),m2=ri(60-m1,55);const t=(h1+h2)*60+m1+m2;const ans=hm(Math.floor(t/60),t%60);return{q:`${hm(h1,m1)} + ${hm(h2,m2)} = ?`,opts:strOpts(ans,[hm(h1+h2,m1+m2),hm(h1+h2,(m1+m2)%60),hm(Math.floor(t/60)+1,t%60)]),ans,ex:`<p>분끼리 더하면 ${m1+m2}분. 60분은 1시간으로 바꿔요.</p><p class="eq">${h1+h2+1}시간 ${m1+m2-60}분 = <b>${ans}</b></p>`}}
+const m=ri(1,4),s=ri(5,55);const ans=m*60+s;return{q:`${m}분 ${s}초 = □초`,opts:numOpts(ans,[m*100+s,m*10+s,ans+60]),ans,u:'초',ex:`<p><b>1분 = 60초</b>예요.</p><p class="eq">${m*60} + ${s} = <b>${ans}초</b></p>`}},
+graph(L){const set=pickOne([['사과','포도','딸기','귤'],['강아지','고양이','토끼','햄스터'],['봄','여름','가을','겨울'],['축구','줄넘기','수영','피구']]);const pic=L===2;let vals;do{vals=set.map(()=>pic?ri(12,48):ri(2,8))}while(new Set(vals).size<4);
+const mx=vals.indexOf(Math.max(...vals)),mn=vals.indexOf(Math.min(...vals));const ty=pickOne(['max','min','diff','total','more']);const tot=vals.reduce((a,b)=>a+b,0);const G=graphPic(set,vals,pic?'pic':'o');const what=set===undefined?'':'좋아하는 것';
+const tbl=`<table class="mt"><tr>${set.map(c=>`<th>${c}</th>`).join('')}<th>합계</th></tr><tr>${vals.map(v=>`<td>${v}</td>`).join('')}<td>${tot}</td></tr></table>`;
+if(ty==='max'||ty==='min'){const k=ty==='max'?mx:mn;return{pic:G,q:`가장 ${ty==='max'?'많은':'적은'} 학생이 좋아하는 것은?`,ask:'우리 반 친구들이 좋아하는 것을 조사했어요',opts:shuffle(set.slice()),ans:set[k],ex:`${tbl}<p>${pic?'큰 그림은 10명, 작은 그림은 1명이에요. ':'○의 개수를 세어 봐요. '}가장 ${ty==='max'?'많은':'적은'} 것은 <b>${set[k]}</b>(${vals[k]}명)</p>`}}
+if(ty==='diff'){let i=mx,j=mn;if(Math.random()<.5){const ix=shuffle([0,1,2,3]);i=ix[0];j=ix[1];if(vals[i]<vals[j])[i,j]=[j,i]}const ans=vals[i]-vals[j];return{pic:G,q:`${jo(set[i],'를')} 좋아하는 학생은 ${jo(set[j],'를')} 좋아하는 학생보다 몇 명 더 많을까요?`,opts:numOpts(ans,[vals[i],vals[j],ans+1,ans-1,vals[i]+vals[j]]),ans,u:'명',ex:`${tbl}<p class="eq">${vals[i]} − ${vals[j]} = <b>${ans}명</b></p>`}}
+if(ty==='total')return{pic:G,q:'조사한 학생은 모두 몇 명일까요?',opts:numOpts(tot,[tot+1,tot-1,tot+10,tot-2]),ans:tot,u:'명',ex:`${tbl}<p class="eq">${vals.join(' + ')} = <b>${tot}명</b></p>`};
+const k=ri(0,3);const ans=vals.filter(v=>v>vals[k]).length;return{pic:G,q:`${set[k]}보다 더 많은 학생이 좋아하는 것은 몇 가지일까요?`,opts:numOpts(ans,[0,1,2,3].filter(x=>x!==ans)),ans,u:'가지',ex:`${tbl}<p>${jo(set[k],'는')} ${vals[k]}명. 이보다 많은 것: ${set.filter((c,i)=>vals[i]>vals[k]).join(', ')||'없음'} → <b>${ans}가지</b></p>`}},
+pattern(L){const ty=pickOne([['shape','num','table'],['num','table','grow','shape'],['num','table','grow']][L]);
+if(ty==='shape'){const sh=shuffle(Object.keys(SHC)).slice(0,3),co=shuffle(Object.keys(COL));const len=ri(2,L?4:3);const unit=Array.from({length:len},(_,i)=>[sh[i%sh.length],co[i%co.length]]);if(len===4)unit[3]=[unit[1][0],unit[0][1]];const seq=Array.from({length:len*2+ri(1,len)},(_,i)=>unit[i%len]);const hid=ri(Math.max(len,seq.length-3),seq.length-1);const ans=seq[hid].join('|');
+const cand=new Set([ans]);for(const s of shuffle(sh))for(const c of shuffle(co.slice(0,3)))if(cand.size<4)cand.add(s+'|'+c);
+return{pic:`<div class="seq sh">${seq.map((x,k)=>k===hid?'<span class="hole">?</span>':shapeIcon(x[0],x[1])).join('')}</div>`,q:'? 에 알맞은 모양은?',opts:shuffle([...cand]),ans,lab:v=>{const[s,c]=v.split('|');return shapeIcon(s,c,40)},ex:`<p>${jo(unit.map(x=>`${COL[x[1]]} ${SHC[x[0]]}`).join(', '),'가')} <b>되풀이</b>돼요.</p><div class="seq sh">${unit.map(x=>shapeIcon(x[0],x[1])).join('')}</div>`}}
+if(ty==='num'){let seq,rule;const st=ri(2,30);if(L===0){const d=pickOne([2,3,4,5,10,11,20,25]);seq=[0,1,2,3,4,5].map(k=>st+k*d);rule=`${d}씩 커져요`}else if(L===1){if(Math.random()<.5){const a=ri(3,9),b=ri(1,a-1);seq=[st+20];for(let k=1;k<6;k++)seq.push(seq[k-1]+(k%2?a:-b));rule=`${a} 더하고, ${b} 빼기를 되풀이해요`}else{seq=[st];for(let k=1;k<6;k++)seq.push(seq[k-1]+k);rule='더하는 수가 1, 2, 3, 4, 5로 1씩 커져요'}}else{if(Math.random()<.5){const s0=ri(1,4);seq=[0,1,2,3,4,5].map(k=>s0*2**k);rule='앞의 수에 2를 곱해요'}else{seq=[1,1];for(let k=2;k<7;k++)seq.push(seq[k-1]+seq[k-2]);seq=seq.slice(1);rule='앞의 두 수를 더하면 다음 수가 돼요'}}
+const hid=ri(2,5);const ans=seq[hid];return{pic:`<div class="seq">${seq.map((v,k)=>`<span${k===hid?' class="hole"':''}>${k===hid?'?':v}</span>`).join('<i>,</i>')}</div>`,q:'규칙을 찾아 ? 에 알맞은 수를 구해요',opts:numOpts(ans,[ans+1,ans-1,ans+2,ans+(seq[1]-seq[0])]),ans,ex:`<p>규칙: <b>${rule}</b></p><p class="eq">${seq.join(', ')}</p>`}}
+if(ty==='table'){const mul=L>0&&Math.random()<.6;const r0=mul?ri(2,6):ri(1,40),c0=mul?ri(2,6):ri(1,9);const R=[r0,r0+1,r0+2],C=[c0,c0+1,c0+2];const hr=ri(0,2),hc=ri(0,2);const f=(r,c)=>mul?r*c:r+c;const ans=f(R[hr],C[hc]);
+return{pic:`<table class="mt tb"><tr><th>${mul?'×':'+'}</th>${C.map(c=>`<th>${c}</th>`).join('')}</tr>${R.map((r,i)=>`<tr><th>${r}</th>${C.map((c,j)=>`<td${i===hr&&j===hc?' class="hole"':''}>${i===hr&&j===hc?'?':f(r,c)}</td>`).join('')}</tr>`).join('')}</table>`,q:`${mul?'곱셈표':'덧셈표'}에서 ? 에 알맞은 수는?`,opts:numOpts(ans,[ans+1,ans-1,mul?ans+R[hr]:ans+2,mul?ans-C[hc]:ans+10]),ans,ex:`<p>${mul?`가로줄은 ${R[hr]}씩 커지고, 세로줄은 ${C[hc]}씩 커져요.`:'오른쪽으로 갈수록 1씩, 아래로 갈수록 1씩 커져요.'}</p><p class="eq">${R[hr]} ${mul?'×':'+'} ${C[hc]} = <b>${ans}</b></p>`}}
+const a=ri(1,3),d=ri(2,3);const cnt=k=>a+d*k;const ans=cnt(4);return{pic:`<div class="seq">${[0,1,2,3].map(k=>`<span class="dotbox">${Array(cnt(k)).fill('<i class="dt"></i>').join('')}</span>`).join('')}<span class="hole">?</span></div>`,q:'다섯째 그림에는 바둑돌이 몇 개 있을까요?',opts:numOpts(ans,[ans+1,ans-1,ans+d,ans-d]),ans,u:'개',ex:`<p>바둑돌이 ${a}개부터 시작해서 <b>${d}개씩</b> 늘어나요.</p><p class="eq">${[0,1,2,3,4].map(cnt).join(' → ')}</p>`}},
+add3(L){const ty=pickOne([['expr','word','box'],['expr','word','box','word'],['wrong','three','box','word']][L]);const dbl=()=>{const a=ri(1,6)*100+ri(5,9)*10+ri(5,9);const b=ri(1,8-Math.floor(a/100))*100+ri(5,9)*10+ri(5,9);return[a,b]};
+const subp=()=>{let a,b;do{a=ri(4,9)*100+ri(0,3)*10+ri(0,4);b=ri(1,Math.floor(a/100)-1)*100+ri(4,9)*10+ri(5,9)}while(a-b<10);return[a,b]};
+if(ty==='expr'){if(Math.random()<.5){const[a,b]=dbl(),s=a+b;return{pic:L===0?`<div class="pair">${blocks(a)}<b class="op">+</b>${blocks(b)}</div>`:'',q:`${a} + ${b} = ?`,opts:numOpts(s,[s-10,s-100,s-110,s+10]),ans:s,ex:`<p>일의 자리: ${a%10}+${b%10} = ${a%10+b%10} → 10을 십의 자리로 받아올림</p><p>십의 자리: ${Math.floor(a/10)%10}+${Math.floor(b/10)%10}+1 = ${Math.floor(a/10)%10+Math.floor(b/10)%10+1} → 받아올림</p><p class="eq">${a} + ${b} = <b>${s}</b></p>`}}
+const[a,b]=subp(),s=a-b;return{q:`${a} − ${b} = ?`,opts:numOpts(s,[s+10,s+100,s+110,s-10].filter(v=>v>0)),ans:s,ex:`<p>일의 자리에서 뺄 수 없으면 십의 자리에서 10을 받아내려요. 십의 자리도 모자라면 백의 자리에서 받아내려요.</p><p class="eq">${a} − ${b} = <b>${s}</b></p><p>확인: ${s} + ${b} = ${a}</p>`}}
+if(ty==='box'){const[a,b]=dbl();const s=a+b;if(Math.random()<.5)return{q:`□ + ${b} = ${s}`,ask:'□ 안에 알맞은 수는?',opts:numOpts(a,[a+10,a-10,s+b,a+100]),ans:a,ex:`<p>덧셈과 뺄셈의 관계를 이용해요.</p><p class="eq">□ = ${s} − ${b} = <b>${a}</b></p>`};return{q:`□ − ${b} = ${a}`,ask:'□ 안에 알맞은 수는?',opts:numOpts(s,[s-10,a-b>0?a-b:s+100,s+10,s-100]),ans:s,ex:`<p>빼기 전의 수는 더해서 구해요.</p><p class="eq">□ = ${a} + ${b} = <b>${s}</b></p>`}}
+if(ty==='word'){const n1=pickOne(FR),n2=pickOne(FR.filter(x=>x!==n1));if(Math.random()<.5){const[a,b]=dbl();const s=a+b;return{q:pickOne([`${jo(n1,'는')} 줄넘기를 어제 ${a}번, 오늘 ${b}번 했어요. 이틀 동안 모두 몇 번 했을까요?`,`도서관에 동화책이 ${a}권, 과학책이 ${b}권 있어요. 모두 몇 권일까요?`]),opts:numOpts(s,[s-10,s-100,s+100,Math.abs(a-b)]),ans:s,ex:`<p>‘모두’는 더하기예요.</p><p class="eq">${a} + ${b} = <b>${s}</b></p>`}}
+const[a,b]=subp(),s=a-b;return{q:pickOne([`${n1}네 학교 학생은 ${a}명, ${n2}네 학교 학생은 ${b}명이에요. ${n1}네 학교 학생이 몇 명 더 많을까요?`,`색종이가 ${a}장 있었는데 만들기에 ${b}장을 썼어요. 남은 색종이는 몇 장일까요?`]),opts:numOpts(s,[s+10,s+100,a+b,s-10].filter(v=>v>0)),ans:s,ex:`<p>‘더 많은 수’, ‘남은 수’는 빼기예요.</p><p class="eq">${a} − ${b} = <b>${s}</b></p>`}}
+if(ty==='three'){const a=ri(200,500),b=ri(100,300),c=ri(100,a+b-100);const s=a+b-c;return{q:`${a} + ${b} − ${c} = ?`,opts:numOpts(s,[a+b+c,s+10,s-10,a-b+c].filter(v=>v>0)),ans:s,ex:`<p>앞에서부터 차례로 계산해요.</p><p class="eq">${a} + ${b} = ${a+b}, ${a+b} − ${c} = <b>${s}</b></p>`}}
+const add=ri(150,390),wr=ri(120,400);const x=wr+add,right=x+add;return{q:`어떤 수에 ${jo(add,'를')} 더해야 할 것을 잘못하여 뺐더니 ${jo(wr,'가')} 되었어요. 바르게 계산하면 얼마일까요?`,opts:numOpts(right,[x,wr+add,wr,right+100]),ans:right,ex:`<p>먼저 어떤 수를 구해요: 어떤 수 − ${add} = ${wr} → 어떤 수 = ${wr} + ${add} = ${x}</p><p class="eq">바르게: ${x} + ${add} = <b>${right}</b></p>`}},
+shape2(L){const ty=pickOne([['line','right','right','name'],['name','right','square','circle'],['circle','square','rect','name']][L]);
+if(ty==='line'){const k=pickOne(['선분','반직선','직선']);return{pic:lineKind(k),q:'이 곧은 선의 이름은?',opts:shuffle(['선분','반직선','직선','곡선']),ans:k,ex:`<p><b>선분</b>: 두 점을 곧게 이은 선 (양쪽이 끝나요)<br><b>반직선</b>: 한 점에서 한쪽으로 끝없이 늘인 선<br><b>직선</b>: 양쪽으로 끝없이 늘인 선</p>`}}
+if(ty==='right'){const k=pickOne(Object.keys(RIGHT));return{pic:polyPic(k),q:'이 도형에서 직각은 몇 개일까요?',ask:'직각은 종이를 반듯하게 두 번 접었을 때 생기는 각이에요',opts:numOpts(RIGHT[k],[0,1,2,3,4].filter(x=>x!==RIGHT[k])),ans:RIGHT[k],u:'개',ex:`${polyPic(k,1)}<p>빨간 표시가 직각이에요. 모두 <b>${RIGHT[k]}개</b></p>`}}
+if(ty==='name'){const k=pickOne(['rect','square','rtri']);const nm={rect:'직사각형',square:'정사각형',rtri:'직각삼각형'}[k];return{pic:polyPic(k),q:'이 도형의 이름으로 가장 알맞은 것은?',opts:shuffle(['직사각형','정사각형','직각삼각형','삼각형'].filter(x=>x!==nm).slice(0,3).concat([nm])),ans:nm,ex:`${polyPic(k,1)}<p>${k==='rtri'?'직각이 하나 있는 삼각형은 <b>직각삼각형</b>':k==='square'?'네 각이 모두 직각이고 <b>네 변의 길이가 모두 같으면</b> 정사각형':'네 각이 모두 직각인 사각형은 <b>직사각형</b>'}이에요.</p>`}}
+if(ty==='circle'){const r=ri(3,15);if(Math.random()<.5)return{pic:circlePic(r),q:`반지름이 ${r} cm인 원의 지름은 몇 cm일까요?`,opts:numOpts(r*2,[r,r+2,r*3,r*2+1]),ans:r*2,u:' cm',ex:`<p>원의 지름은 <b>반지름의 2배</b>예요.</p><p class="eq">${r} × 2 = <b>${r*2} cm</b></p>`};return{q:`지름이 ${r*2} cm인 원의 반지름은 몇 cm일까요?`,pic:'',opts:numOpts(r,[r*2,r*4,r+1,r-1]),ans:r,u:' cm',ex:`<p>반지름은 지름의 절반이에요.</p><p class="eq">${r*2} ÷ 2 = <b>${r} cm</b></p>`}}
+if(ty==='square'){const s=ri(4,12);return{pic:polyPic('square'),q:`한 변이 ${s} cm인 정사각형의 네 변의 길이의 합은?`,opts:numOpts(s*4,[s*2,s+4,s*4+s,s*3]),ans:s*4,u:' cm',ex:`<p>정사각형은 네 변의 길이가 모두 같아요.</p><p class="eq">${s} × 4 = <b>${s*4} cm</b></p>`}}
+const a=ri(6,14),b=ri(3,a-1);return{pic:polyPic('rect'),q:`가로 ${a} cm, 세로 ${b} cm인 직사각형의 네 변의 길이의 합은?`,opts:numOpts((a+b)*2,[a+b,a*b,a*2+b,(a+b)*2+2]),ans:(a+b)*2,u:' cm',ex:`<p>직사각형은 마주 보는 변의 길이가 같아요.</p><p class="eq">${a} + ${b} + ${a} + ${b} = <b>${(a+b)*2} cm</b></p>`}},
+div(L){const ty=pickOne([['basic','word','rel'],['rem','word','rem','rel'],['two','up','rem','two']][L]);
+if(ty==='basic'||ty==='rel'){const d=ri(3,9),q=ri(3,9),n=d*q;if(ty==='rel')return{q:`${d} × □ = ${n} 을 이용해 ${n} ÷ ${d}의 몫을 구하면?`,opts:numOpts(q,[q+1,q-1,d,n-d]),ans:q,ex:`<p>나눗셈의 몫은 곱셈구구로 찾아요.</p><p class="eq">${d} × ${q} = ${n} → ${n} ÷ ${d} = <b>${q}</b></p>`};
+return{pic:candies(n),q:`${n} ÷ ${d} = ?`,opts:numOpts(q,[q+1,q-1,n-d,d]),ans:q,ex:`${plates(d,q)}<p class="eq">${n} ÷ ${d} = <b>${q}</b> (${d} × ${q} = ${n})</p>`}}
+if(ty==='word'){const d=ri(3,8),q=ri(3,9),n=d*q;const T=pickOne([[`연필 ${n}자루를 ${d}명이 똑같이 나누어 가지면 한 명에 몇 자루씩일까요?`,'자루'],[`쿠키 ${n}개를 한 접시에 ${d}개씩 담으면 접시는 몇 개 필요할까요?`,'개'],[`길이가 ${n} cm인 리본을 ${d} cm씩 자르면 몇 도막이 될까요?`,'도막']]);return{q:T[0],opts:numOpts(q,[q+1,q-1,n-d,d]),ans:q,u:T[1],ex:`<p class="eq">${n} ÷ ${d} = <b>${q}</b></p><p>확인: ${d} × ${q} = ${n}</p>`}}
+if(ty==='rem'){const d=ri(3,9),q=ri(3,9),r=ri(1,d-1),n=d*q+r;const ans=`${q} … ${r}`;return{q:`${n} ÷ ${d} = ?`,ask:'몫과 나머지를 구해요 (몫 … 나머지)',opts:strOpts(ans,[`${q+1} … ${r}`,`${q} … ${r+d}`,`${q-1} … ${r+d}`,`${q} … ${(r+1)%d||d-1}`]),ans,ex:`${plates(d,q)}<p>${d}개씩 ${q}번 나누면 ${d*q}개, <b>${r}개가 남아요</b>. 나머지는 나누는 수 ${d}보다 작아야 해요.</p><p class="eq">${n} ÷ ${d} = ${q} … ${r}</p>`}}
+if(ty==='two'){const d=ri(2,4),q=ri(11,Math.floor(99/d));const n=d*q;return{q:`${n} ÷ ${d} = ?`,opts:numOpts(q,[q+10,q-10,q+1,q-1]),ans:q,ex:`<p>십의 자리부터 나눠요: ${Math.floor(n/10)*10} ÷ ${jo(d,'와')} 나머지를 차례로 나눠요.</p><p class="eq">${n} ÷ ${d} = <b>${q}</b> (확인: ${d} × ${q} = ${n})</p>`}}
+const d=ri(3,6),q=ri(4,9),r=ri(1,d-1),n=d*q+r;return{q:`학생 ${n}명이 한 대에 ${d}명씩 탈 수 있는 보트를 타려고 해요. 모두 타려면 보트는 적어도 몇 대 필요할까요?`,opts:numOpts(q+1,[q,q+2,r,n-d]),ans:q+1,u:'대',ex:`<p class="eq">${n} ÷ ${d} = ${q} … ${r}</p><p>${q}대에 ${d*q}명이 타고 <b>${r}명이 남아요</b>. 남은 친구들도 타야 하니 1대 더! → <b>${q+1}대</b></p>`}},
+mul(L){const ty=pickOne([['td','td','word'],['hd','td','word','hd'],['tt','tt','word','hd']][L]);
+const show=(a,b)=>{const s=a*b;if(a<100&&b<10){const t=Math.floor(a/10)*10,o=a%10;return`<p>${jo(a,'를')} ${jo(t,'과')} ${jo(o,'로')} 나눠서 곱해요.</p><p class="eq">${t} × ${b} = ${t*b}, ${o} × ${b} = ${o*b}</p><p class="eq">${t*b} + ${o*b} = <b>${s}</b></p>`}if(b<10){const h=Math.floor(a/100)*100,t=Math.floor(a/10)%10*10,o=a%10;return`<p class="eq">${h} × ${b} = ${h*b}, ${t} × ${b} = ${t*b}, ${o} × ${b} = ${o*b}</p><p class="eq">${h*b} + ${t*b} + ${o*b} = <b>${s}</b></p>`}const bt=Math.floor(b/10)*10,bo=b%10;return`<p>${jo(b,'를')} ${jo(bt,'과')} ${jo(bo,'로')} 나눠서 곱해요.</p><p class="eq">${a} × ${bo} = ${a*bo}, ${a} × ${bt} = ${a*bt}</p><p class="eq">${a*bo} + ${a*bt} = <b>${s}</b></p>`};
+const wrongs=(a,b)=>{const s=a*b;return[s+10,s-10,s+b,(Math.floor(a/10)*10*b)+a%10*b%10,s+100].filter(v=>v>0)};
+let a,b;if(ty==='td'){a=ri(13,49);b=ri(3,9);if((a%10)*b<10)a+=5}else if(ty==='hd'){a=ri(112,349);b=ri(2,5)}else if(ty==='tt'){a=ri(12,39);b=ri(12,29)}else{a=pickOne([ri(13,48),ri(12,29)]);b=L===2?ri(11,19):ri(3,9)}
+const s=a*b;if(ty==='word'){const T=pickOne([[`한 봉지에 사탕이 ${a}개씩 들어 있어요. ${b}봉지에 든 사탕은 모두 몇 개일까요?`,'개'],[`색종이가 한 묶음에 ${a}장씩 ${b}묶음 있어요. 색종이는 모두 몇 장일까요?`,'장'],[`${jo(pickOne(FR),'는')} 매일 줄넘기를 ${a}번씩 해요. ${b}일 동안 모두 몇 번 할까요?`,'번']]);return{q:T[0],opts:numOpts(s,wrongs(a,b)),ans:s,u:T[1],ex:`<p>‘${a}씩 ${b}번’이니 곱셈이에요.</p>${show(a,b)}`}}
+return{pic:ty==='td'&&L===0?`<div class="pair">${blocks(a)}<b class="op">× ${b}</b></div>`:'',q:`${a} × ${b} = ?`,opts:numOpts(s,wrongs(a,b)),ans:s,ex:show(a,b)}},
+fracdec(L){const ty=pickOne([['pic','unit','pic','same'],['dec','dec2','same','unit'],['part','part','dec2','cmpdec']][L]);
+if(ty==='pic'){const d=pickOne([3,4,5,6,8]),k=ri(1,d-1),kind=pickOne(['pie','bar']);const ans=`${k}/${d}`;const o=new Set([ans]);for(const x of shuffle([`${d-k}/${d}`,`${k}/${d+1}`,`${Math.min(k+1,d-1)||1}/${d}`,`${k}/${d+2}`,`1/${d}`]))if(o.size<4)o.add(x);return{pic:fracPic(k,d,kind),q:'색칠한 부분을 분수로 나타내면?',opts:shuffle([...o]),ans,frac:1,ex:`<p>전체를 똑같이 <b>${d}</b>로 나눈 것 중 <b>${k}</b>이에요.</p><p class="eq">${fr(k,d)} (${d}분의 ${k})</p>`}}
+if(ty==='unit'){const[a,b]=shuffle([2,3,4,5,6,8]).slice(0,2).sort((x,y)=>x-y);return{pic:`<div class="pair">${fracPic(1,a,'bar')}${fracPic(1,b,'bar')}</div>`,q:`${'1/'+a}과 ${'1/'+b} 중 더 큰 수는?`,opts:['1/'+a,'1/'+b,`${a}/${b}`,`1/${a+b}`],ans:'1/'+a,frac:1,ex:`<p>단위분수는 <b>분모가 작을수록 커요.</b> 적은 조각으로 나눌수록 한 조각이 크거든요.</p><p class="eq">${fr(1,a)} > ${fr(1,b)}</p>`}}
+if(ty==='same'){const d=ri(5,12),[x,y]=shuffle(Array.from({length:d-1},(_,i)=>i+1)).slice(0,2);const big=Math.max(x,y);return{q:`${x}/${jo(d,'과')} ${y}/${d} 중 더 큰 수는?`,opts:shuffle([`${x}/${d}`,`${y}/${d}`,`${d}/${big}`,`${big}/${d+1}`]),ans:`${big}/${d}`,frac:1,ex:`<p>분모가 같으면 <b>분자가 큰 쪽이 더 커요.</b></p><p class="eq">${fr(big,d)} > ${fr(Math.min(x,y),d)}</p>`}}
+if(ty==='dec'){const k=ri(2,9);if(Math.random()<.5)return{q:`0.1이 ${k}개인 수는?`,opts:strOpts(`0.${k}`,[`${k}`,`0.0${k}`,`${k}.1`,`0.${k+1>9?k-1:k+1}`]),ans:`0.${k}`,ex:`<p>0.1이 ${k}개면 <b>0.${k}</b> (영 점 ${'일이삼사오육칠팔구'[k-1]})예요.</p><p>${fr(k,10)} = 0.${k}</p>`};const c=ri(1,12);return{q:`${c} cm ${k} mm는 몇 cm일까요?`,opts:strOpts(`${c}.${k} cm`,[`${c+k} cm`,`${c}${k} cm`,`${c}.0${k} cm`,`${k}.${c} cm`]),ans:`${c}.${k} cm`,ex:`<p><b>1 mm = 0.1 cm</b>예요. ${k} mm = 0.${k} cm</p><p class="eq">${c} + 0.${k} = <b>${c}.${k} cm</b></p>`}}
+if(ty==='dec2'||ty==='cmpdec'){const a=ri(10,59),b=ri(10,59);if(a===b)return GEN.fracdec(L);const A=(a/10).toFixed(1),B=(b/10).toFixed(1);const big=a>b?A:B;return{q:`${jo(A,'와')} ${B} 중 더 큰 수는?`,opts:shuffle([A,B,(Math.max(a,b)/100).toFixed(2),String(Math.max(a,b))]),ans:big,ex:`<p>먼저 <b>소수점 왼쪽</b>(자연수 부분)을 비교하고, 같으면 소수 첫째 자리를 비교해요.</p><p class="eq">${big} > ${a>b?B:A}</p>`}}
+const d=pickOne([2,3,4,5,6]),g=ri(2,8),n=d*g,k=ri(1,d-1);const ans=g*k;const thing=pickOne(['사탕','구슬','딸기']);return{pic:groups(g,d),q:`${thing} ${n}개의 ${k}/${jo(d,'은')} 몇 개일까요?`,opts:numOpts(ans,[g,n-ans,ans+g,n/k|0]),ans,u:'개',ex:`<p>${n}개를 똑같이 <b>${d}묶음</b>으로 나누면 한 묶음에 ${g}개예요.</p><p class="eq">${fr(k,d)}${jo(k,'은').slice(String(k).length)} ${k}묶음 → ${g} × ${k} = <b>${ans}개</b></p>`}},
+measure(L){const ty=pickOne([['beaker','conv','est'],['conv','conv2','add','est'],['add','sub','word','conv2']][L]);
+if(ty==='beaker'){const v=ri(2,9)*100+pickOne([0,50]);return{pic:beaker(v),q:'비커에 담긴 물은 몇 mL일까요?',opts:numOpts(v,[v+100,v-100,v+50,v-50]),ans:v,u:' mL',ex:`${beaker(v)}<p>긴 눈금 한 칸은 100 mL, 짧은 눈금 한 칸은 50 mL예요. 물 높이를 오른쪽 눈금에서 읽어요.</p><p class="eq"><b>${v} mL</b></p>`}}
+const liq=Math.random()<.5;const big=liq?'L':'kg',sm=liq?'mL':'g',F=liq?lml:kgg;
+if(ty==='conv'){const a=ri(1,5),b=pickOne([ri(1,9)*100,ri(10,99)*10,ri(1,9)*10]);const ans=a*1000+b;return{q:`${a} ${big} ${b} ${sm} = □ ${sm}`,opts:numOpts(ans,[a*100+b,a*10000+b,ans+100,+(String(a)+String(b))!==ans?+(String(a)+String(b)):ans+10]),ans,u:' '+sm,ex:`<p><b>1 ${big} = 1000 ${sm}</b>예요.</p><p class="eq">${a*1000} + ${b} = <b>${ans} ${sm}</b></p>`}}
+if(ty==='conv2'){const n=ri(1100,4950);const r=Math.round(n/10)*10;const ans=F(Math.floor(r/1000),r%1000);return{q:`${r} ${jo(sm,'는')} 몇 ${big} 몇 ${sm}일까요?`,opts:strOpts(ans,[F(Math.floor(r/100),r%100),F(Math.floor(r/1000)+1,r%1000),F(Math.floor(r/1000),r%1000+100)]),ans,ex:`<p>1000 ${sm}마다 1 ${big}이에요.</p><p class="eq">${r} ${sm} = <b>${ans}</b></p>`}}
+if(ty==='est'){const o=pickOne([['우유갑 하나의 들이','200 mL',['200 L','20 mL','2 L']],['욕조의 들이','200 L',['200 mL','2 L','20 mL']],['물병 하나의 들이','500 mL',['500 L','5 mL','50 L']],['사과 한 개의 무게','300 g',['300 kg','3 g','30 kg']],['2학년 친구의 몸무게','25 kg',['25 g','250 kg','2 kg']],['수박 한 통의 무게','5 kg',['5 g','50 kg','500 g']],['연필 한 자루의 무게','5 g',['5 kg','50 kg','500 g']]]);return{q:`${jo(o[0],'는')} 약 얼마일까요?`,opts:shuffle([o[1],...o[2]]),ans:o[1],ex:`<p>1 L는 큰 우유병 하나, 1 kg은 큰 생수병 하나쯤이에요.</p><p class="eq">약 <b>${o[1]}</b></p>`}}
+const a1=ri(1,4),b1=ri(3,8)*100,a2=ri(1,3),b2=ri(10-b1/100,9)*100;if(ty==='add'){const t=(a1+a2)*1000+b1+b2;const ans=F(Math.floor(t/1000),t%1000);return{q:`${F(a1,b1)} + ${F(a2,b2)} = ?`,opts:strOpts(ans,[F(a1+a2,b1+b2),F(Math.floor(t/1000)+1,t%1000),F(Math.floor(t/1000),t%1000+100)]),ans,ex:`<p>${sm}끼리 더하면 ${b1+b2} ${sm}. 1000 ${jo(sm,'는')} 1 ${jo(big,'로')} 바꿔요.</p><p class="eq"><b>${ans}</b></p>`}}
+const A=a1+a2+1,Bv=ri(1,4)*100,C=ri(1,A-1),Dv=ri(Bv/100+1,9)*100;const t=A*1000+Bv-(C*1000+Dv);const ans=t>=1000?F(Math.floor(t/1000),t%1000):`${t} ${sm}`;
+const q=ty==='word'?(liq?`주스가 ${F(A,Bv)} 있었는데 ${jo(F(C,Dv),'를')} 마셨어요. 남은 주스의 양은?`:`상자 무게가 ${F(A,Bv)}인데, 그중 ${F(C,Dv)}만큼 책을 꺼냈어요. 남은 무게는?`):`${F(A,Bv)} − ${F(C,Dv)} = ?`;
+return{q,opts:strOpts(ans,[F(A-C,Dv-Bv),F(A-C,Bv+1000-Dv),t+100>=1000?F(Math.floor((t+1000)/1000),t%1000):`${t+100} ${sm}`,`${t+1000} ${sm}`,F(Math.floor(t/1000),(t%1000+100)%1000),F(Math.floor(t/1000)+1,(t%1000+100)%1000),F(Math.floor(t/1000)+2,t%1000)]),ans,ex:`<p>${Bv} ${sm}에서 ${Dv} ${jo(sm,'를')} 뺄 수 없어요. <b>1 ${jo(big,'를')} 1000 ${jo(sm,'로')} 바꿔요.</b></p><p class="eq">${F(A-1,Bv+1000)} − ${F(C,Dv)} = <b>${ans}</b></p>`}}
 };
-function mkMath(id){const L=mlv(id);const qs=Array.from({length:10},()=>GEN[id](L));S.mq={id,L,qs,i:0,score:0,combo:0,earned:0,pick:null,best:0};S.view='math';touch();save();render()}
-const optLabel=(q,v)=>q.frac?fr(...String(v).split('/')):`${v}${q.u||''}`;
-function mathHub(){return`<div class="mhub">${MT.map(t=>{const r=(P.mt||{})[t.id]||{};const L=mlv(t.id);return`<button class="mtile" data-act="mgo" data-id="${t.id}" style="--mc:${t.c}"><span class="mg">${t.g}</span><b>${t.n}</b><span>${t.sub}</span><span class="ml">${LVN[L]} 단계 · 맞힌 문제 ${r.ok||0}개</span></button>`}).join('')}</div>
-<p class="note">문제를 많이 맞히면 단계가 쉬움 → 보통 → 어려움으로 올라가요. 3개 연속으로 맞히면 콤보 보너스 별사탕 3개!</p>`}
-function mathView(){const M=S.mq,t=MTB[M.id];
+// ===== 추리 놀이 (오리지널 캐릭터: 몽이·콩이·보리·단비·초롱이) =====
+const FCOL={몽이:'#ff8a5b',콩이:'#5aa64a',보리:'#f2b400',단비:'#3fa9dc',초롱이:'#c9508a'};
+function face(n,sz){sz=sz||44;const c=FCOL[n]||'#999';const ear={몽이:`<ellipse cx="7" cy="20" rx="5" ry="10" fill="#c4602f"/><ellipse cx="37" cy="20" rx="5" ry="10" fill="#c4602f"/>`,콩이:`<circle cx="9" cy="9" r="6" fill="${c}"/><circle cx="35" cy="9" r="6" fill="${c}"/>`,보리:`<path d="M6 16 L9 1 L19 9Z M38 16 L35 1 L25 9Z" fill="${c}"/>`,단비:`<ellipse cx="15" cy="6" rx="4" ry="10" fill="${c}"/><ellipse cx="29" cy="6" rx="4" ry="10" fill="${c}"/>`,초롱이:`<path d="M22 6 V0" stroke="#173038" stroke-width="2"/><circle cx="22" cy="2" r="3" fill="#ffcf3f"/>`}[n]||'';
+return`<svg viewBox="0 0 44 44" width="${sz}" height="${sz}" aria-hidden="true">${ear}<circle cx="22" cy="25" r="17" fill="${c}"/><circle cx="16" cy="23" r="2.6" fill="#173038"/><circle cx="28" cy="23" r="2.6" fill="#173038"/><circle cx="12" cy="29" r="2.4" fill="#fff" opacity=".45"/><circle cx="32" cy="29" r="2.4" fill="#fff" opacity=".45"/><path d="M18 30q4 3.5 8 0" stroke="#173038" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+const who=(n,sz)=>`<span class="who">${face(n,sz)}<b>${n}</b></span>`;
+const ORD=['첫째','둘째','셋째','넷째','다섯째'];
+function perms(a){if(a.length<2)return[a.slice()];const r=[];a.forEach((x,i)=>{for(const p of perms(a.filter((_,j)=>j!==i)))r.push([x,...p])});return r}
+const nameOpts=(ans,names)=>shuffle([ans,...shuffle(names.filter(x=>x!==ans)).slice(0,3)]);
+const clueList=cs=>`<ol class="clues">${cs.map(c=>`<li>${c}</li>`).join('')}</ol>`;
+
+// 1. 거짓말쟁이 찾기
+const CASES=[{s:'케이크를 몰래 먹은',d:'먹었어',n:'안 먹었어',t:'🍰'},{s:'꽃병을 깨뜨린',d:'깨뜨렸어',n:'안 깨뜨렸어',t:'🏺'},{s:'과자를 숨긴',d:'숨겼어',n:'안 숨겼어',t:'🍪'},{s:'창문을 열어 둔',d:'열었어',n:'안 열었어',t:'🪟'},{s:'화분에 물을 쏟은',d:'쏟았어',n:'안 쏟았어',t:'🪴'}];
+function genLiar(L){const C=pickOne(CASES),n=L===0?3:4,N=shuffle(FR.slice()).slice(0,n),one=L===2;
+for(let tries=0;tries<800;tries++){const st=N.map((sp,i)=>{const others=N.filter(x=>x!==sp);const ks=['did','not','self'];if(L>0)ks.push('not','did');if(L===2&&i>0)ks.push('liar','truth');const k=pickOne(ks);return{k,x:k==='liar'||k==='truth'?N[ri(0,i-1)]:pickOne(others)}});
+ if(st.some(s=>s.k==='liar'||s.k==='truth')&&st.filter(s=>s.k==='liar'||s.k==='truth').some(s=>{const t=st[N.indexOf(s.x)];return t.k==='liar'||t.k==='truth'}))continue;
+ const vals=c=>{const v=[];st.forEach((s,i)=>{if(s.k==='did')v[i]=s.x===c;else if(s.k==='not')v[i]=s.x!==c;else if(s.k==='self')v[i]=N[i]!==c});st.forEach((s,i)=>{if(s.k==='liar')v[i]=!v[N.indexOf(s.x)];if(s.k==='truth')v[i]=v[N.indexOf(s.x)]});return v};
+ const ok=c=>{const v=vals(c);return one?v.filter(x=>!x).length===1:N.every((p,i)=>v[i]===(p!==c))};
+ const sol=N.filter(ok);if(sol.length!==1)continue;const ans=sol[0];
+ if(st.every(s=>s.k==='self'))continue;
+ const say=(s,i)=>s.k==='did'?`${jo(s.x,'가')} ${C.d}.`:s.k==='not'?`${jo(s.x,'는')} ${C.n}.`:s.k==='self'?`나는 ${C.n}.`:s.k==='liar'?`${jo(s.x,'는')} 거짓말을 하고 있어.`:`${s.x} 말은 진짜야.`;
+ const pic=`<div class="talks">${N.map((p,i)=>`<div class="talk">${who(p)}<div class="bub">“${say(st[i],i)}”</div></div>`).join('')}</div>`;
+ const rule=one?`${n}명 중 <b>딱 한 명만</b> 거짓말을 해요. (범인이 거짓말쟁이라는 법은 없어요!)`:`<b>범인만 거짓말</b>을 하고, 나머지 친구는 모두 참말을 해요.`;
+ const ex=`<p>한 명씩 ‘범인이라면?’ 하고 따져 봐요.</p><ul class="cases">${N.map(c=>{const v=vals(c);const liars=N.filter((p,i)=>!v[i]);const good=ok(c);
+  const why=good?'딱 맞아요!':one?`거짓말하는 친구가 ${liars.length}명이 돼요.`:liars.length===0?'아무도 거짓말을 안 하게 돼요.':!liars.includes(c)?`범인 ${jo(c,'가')} 참말을 하게 돼요.`:`범인 말고 ${liars.filter(x=>x!==c).join(', ')}도 거짓말을 하게 돼요.`;
+  return`<li class="${good?'ok':''}">${face(c,26)} <b>${jo(c,'가')} 범인이라면</b> → 거짓말: ${liars.join(', ')||'없음'} · ${why} ${good?'⭕':'❌'}</li>`}).join('')}</ul><p class="eq">범인은 <b>${ans}</b></p>`;
+ return{pic,q:`${C.t} ${C.s} 친구는 누구일까요?`,ask:rule,opts:N.length>3?nameOpts(ans,N):shuffle(N.slice()),ans,lab:v=>who(v,30),ex}}
+return genLiar(L)}
+
+// 2. 줄 서기
+function genLine(L){const n=L===2?5:4;const N=shuffle(FR.slice()).slice(0,n);
+for(let tries=0;tries<300;tries++){const P0=shuffle(N.slice());const pos=(p,x)=>p.indexOf(x);const pool=[];
+ for(const a of N){if(L<2){pool.push({t:`${jo(a,'는')} 맨 앞에 서 있어요.`,f:p=>pos(p,a)===0},{t:`${jo(a,'는')} 맨 뒤에 서 있어요.`,f:p=>pos(p,a)===n-1})}
+  if(L===0)pool.push({t:`${jo(a,'는')} 앞에서 ${ORD[pos(P0,a)]}에 서 있어요.`,f:(k=>p=>pos(p,a)===k)(pos(P0,a))});
+  if(L>0)pool.push({t:`${jo(a,'는')} 맨 앞도, 맨 뒤도 아니에요.`,f:p=>pos(p,a)>0&&pos(p,a)<n-1});
+  for(const b of N)if(a!==b){pool.push({t:`${jo(a,'는')} ${b} 바로 뒤에 서 있어요.`,f:p=>pos(p,a)===pos(p,b)+1});if(L>0){pool.push({t:`${jo(a,'는')} ${b}보다 앞에 서 있어요.`,f:p=>pos(p,a)<pos(p,b)});if(a<b)pool.push({t:`${jo(a,'와')} ${b} 사이에는 딱 한 명이 서 있어요.`,f:p=>Math.abs(pos(p,a)-pos(p,b))===2})}}}
+ const tr=shuffle(pool.filter(c=>c.f(P0)));const all=perms(N);let cs=[];
+ for(const c of tr){cs.push(c);if(all.filter(p=>cs.every(k=>k.f(p))).length===1)break}
+ if(all.filter(p=>cs.every(k=>k.f(p))).length!==1)continue;
+ for(const c of cs.slice()){const r=cs.filter(k=>k!==c);if(all.filter(p=>r.every(k=>k.f(p))).length===1)cs=r}
+ if(cs.length<2||cs.length>(L===2?5:4))continue;
+ const k=ri(0,n-1),ans=P0[k];
+ const pic=`<div class="lineup"><span>앞</span>${N.map(()=>'<i class="slot">?</i>').join('')}<span>뒤</span></div>${clueList(cs.map(c=>c.t))}`;
+ const ex=`<p>‘맨 앞’, ‘바로 뒤’처럼 자리가 딱 정해지는 단서부터 채우고, 남은 단서로 빈자리를 맞춰 봐요.</p><div class="lineup done"><span>앞</span>${P0.map((x,i)=>`<span class="ln${i===k?' hit':''}">${face(x,34)}<b>${x}</b></span>`).join('')}<span>뒤</span></div><p>이렇게 서면 단서 ${cs.length}개가 모두 맞아요 ✔</p><p class="eq">앞에서 ${ORD[k]}: <b>${ans}</b></p>`;
+ return{pic,q:`앞에서 ${ORD[k]}에 서 있는 친구는 누구일까요?`,ask:`친구 ${n}명이 한 줄로 섰어요. 단서를 잘 읽어 봐요!`,opts:nameOpts(ans,N),ans,lab:v=>who(v,30),ex}}
+return genLine(L)}
+
+// 3. 누가 누구? (표로 짝 찾기)
+const MATCH=[{items:['강아지','고양이','햄스터','금붕어'],intro:'친구들은 서로 다른 동물을 한 마리씩 키워요.',V:'키워요',NV:'키우지 않아요',Q:'키우는 동물'},
+{items:['떡볶이','김밥','만두','붕어빵'],intro:'친구들은 가장 좋아하는 간식이 모두 달라요.',V:'가장 좋아해요',NV:'가장 좋아하지는 않아요',Q:'가장 좋아하는 간식'},
+{items:['빨간 우산','파란 우산','노란 우산','초록 우산'],intro:'비 오는 날, 친구들은 서로 다른 색 우산을 가져왔어요.',V:'가져왔어요',NV:'가져오지 않았어요',Q:'가져온 우산'}];
+function genMatch(L){const T=pickOne(MATCH),n=L===2?4:3,N=shuffle(FR.slice()).slice(0,n),I=shuffle(T.items.slice()).slice(0,n);
+for(let tries=0;tries<300;tries++){const sol=shuffle(I.slice());const has=(p,x,it)=>p[N.indexOf(x)]===it;const pool=[];
+ for(const x of N)for(const it of I){pool.push({t:`${jo(x,'는')} ${jo(it,'를')} ${T.NV}.`,f:p=>!has(p,x,it),k:'n'});if(L===0)pool.push({t:`${jo(x,'는')} ${jo(it,'를')} ${T.V}.`,f:p=>has(p,x,it),k:'h',x})}
+ if(L>0)for(const x of N)for(const a of I)for(const b of I)if(a<b)pool.push({t:`${jo(x,'는')} ${a}도 ${b}도 아니에요.`,f:p=>!has(p,x,a)&&!has(p,x,b),k:'b'});
+ if(L>0)for(const a of N)for(const b of N)if(a<b)for(const it of I)pool.push({t:`${jo(a,'와')} ${b} 중 한 명이 ${jo(it,'를')} ${T.V}.`,f:p=>has(p,a,it)||has(p,b,it),k:'o'});
+ const tr=shuffle(pool.filter(c=>c.f(sol)));const all=perms(I);let cs=[];
+ for(const c of tr){cs.push(c);if(all.filter(p=>cs.every(k=>k.f(p))).length===1)break}
+ if(all.filter(p=>cs.every(k=>k.f(p))).length!==1)continue;
+ for(const c of cs.slice()){const r=cs.filter(k=>k!==c);if(all.filter(p=>r.every(k=>k.f(p))).length===1)cs=r}
+ if(cs.length>(L===2?5:4))continue;const free=N.filter(x=>!cs.some(c=>c.k==='h'&&c.x===x));if(!free.length)continue;
+ const x=pickOne(free),ans=sol[N.indexOf(x)];
+ const grid=`<table class="mt grid"><tr><th></th>${I.map(i=>`<th>${i}</th>`).join('')}</tr>${N.map((p,r)=>`<tr><th>${p}</th>${I.map(i=>`<td class="${sol[r]===i?'o':'x'}${p===x&&sol[r]===i?' hit':''}">${sol[r]===i?'O':'X'}</td>`).join('')}</tr>`).join('')}</table>`;
+ const ex=`<p>표를 그려서 아닌 칸에 X, 맞는 칸에 O를 해요. 가로줄에도 세로줄에도 O는 딱 하나뿐이에요.</p>${grid}<p class="eq">${jo(x,'가')} ${T.Q}: <b>${ans}</b></p>`;
+ return{pic:clueList(cs.map(c=>c.t)),q:`${jo(x,'가')} ${jo(T.Q,'은')} 무엇일까요?`,ask:`${T.intro} (${N.join(', ')})`,opts:shuffle(I.slice()),ans,ex}}
+return genMatch(L)}
+
+// 4. 저울 추리
+const FRUITS=[['🍎','사과'],['🍊','귤'],['🍓','딸기'],['🍐','배'],['🍉','수박'],['🍋','레몬'],['🍑','복숭아']];
+function balPic(Lt,Rt){const it=a=>a.map(x=>`<span>${x}</span>`).join('');return`<div class="bal"><div class="pans"><div class="pan">${it(Lt)}</div><b>=</b><div class="pan">${it(Rt)}</div></div><div class="beam"></div><div class="stand"></div></div>`}
+function genScale(L){const F=shuffle(FRUITS.slice()).slice(0,3);const[A,B,C]=F;const e=f=>f[0],nm=f=>f[1],rep=(f,k)=>Array(k).fill(e(f));
+if(L===0){const k1=ri(2,3),k2=ri(2,4),ans=k1*k2;return{pic:`<div class="bals">${balPic([e(A)],rep(B,k1))}${balPic([e(B)],rep(C,k2))}</div>`,q:`${nm(A)} 1개는 ${nm(C)} 몇 개와 무게가 같을까요?`,ask:'저울이 똑같이 맞았어요. 같은 과일끼리는 무게가 같아요.',opts:numOpts(ans,[k1+k2,k1,k2,ans+k2]),ans,u:'개',ex:`<p>${nm(A)} 1개 = ${nm(B)} ${k1}개</p><p>${nm(B)} 1개는 ${nm(C)} ${k2}개이니까, ${nm(B)} ${k1}개는 ${nm(C)} ${k2}개씩 ${k1}번!</p><p class="eq">${k2} × ${k1} = <b>${ans}개</b></p>`}}
+if(L===1){const m=ri(1,3),k=m+ri(1,3);const ans=k-m;return{pic:`<div class="bals">${balPic([e(A),e(B)],rep(C,k))}${balPic([e(A)],rep(C,m))}</div>`,q:`${nm(B)} 1개는 ${nm(C)} 몇 개와 무게가 같을까요?`,ask:'저울이 똑같이 맞았어요. 같은 과일끼리는 무게가 같아요.',opts:numOpts(ans,[k,m,k+m,ans+1]),ans,u:'개',ex:`<p>첫째 저울의 ${nm(A)} 대신 ${nm(C)} ${m}개를 올려도 똑같아요.</p><p>${nm(C)} ${m}개 + ${nm(B)} = ${nm(C)} ${k}개</p><p class="eq">${k} − ${m} = <b>${ans}개</b></p>`}}
+const k=ri(2,3),w=pickOne([50,100,200]);const a=k*w,c=a+w;return{pic:`<div class="bals">${balPic([e(A)],rep(B,k))}${balPic([e(C)],[e(A),e(B)])}${balPic([e(B)],[`<i class="wt">${w} g</i>`])}</div>`,q:`${nm(C)} 1개의 무게는 몇 g일까요?`,ask:'저울 세 개가 모두 똑같이 맞았어요.',opts:numOpts(c,[a,c+w,c-w*2>0?c-w*2:c+2*w,w*(k+2)===c?c+3*w:w*(k+2)]),ans:c,u:' g',ex:`<p>${nm(B)} 1개 = ${w} g</p><p>${nm(A)} 1개 = ${nm(B)} ${k}개 = ${w} × ${k} = ${a} g</p><p>${nm(C)} 1개 = ${nm(A)} + ${nm(B)} = ${a} + ${w}</p><p class="eq"><b>${c} g</b></p>`}}
+
+// 5. 기호 퍼즐
+const SYM=[['★','#f2b400'],['●','#ff6f59'],['▲','#3fa9dc'],['■','#5aa64a'],['♥','#e0679f']];
+function genSym(L){const S3=shuffle(SYM.slice()).slice(0,3);const s=i=>`<b class="sy" style="color:${S3[i][1]}">${S3[i][0]}</b>`;const eqs=a=>`<div class="syms">${a.map(x=>`<p>${x}</p>`).join('')}</div>`;
+if(L===0){const a=ri(2,9),b=ri(1,9);return{pic:eqs([`${s(0)} + ${s(0)} = ${2*a}`,`${s(0)} + ${s(1)} = ${a+b}`]),q:`${s(1)} 는 얼마일까요?`,ask:'같은 모양은 같은 수예요.',opts:numOpts(b,[a,a+b,2*a-b>0?2*a-b:b+2,b+1]),ans:b,ex:`<p>${s(0)} 두 개가 ${2*a}이니까 ${s(0)} = ${2*a} ÷ 2 = ${a}</p><p class="eq">${s(1)} = ${a+b} − ${a} = <b>${b}</b></p>`}}
+if(L===1){const a=ri(2,8),b=ri(3,9),c=ri(1,b-1);return{pic:eqs([`${s(0)} + ${s(0)} + ${s(0)} = ${3*a}`,`${s(0)} + ${s(1)} = ${a+b}`,`${s(1)} − ${s(2)} = ${b-c}`]),q:`${s(2)} 는 얼마일까요?`,ask:'같은 모양은 같은 수예요. 위에서부터 차례로 풀어요.',opts:numOpts(c,[b,a,b-c,c+1,c+2]),ans:c,ex:`<p>${s(0)} = ${3*a} ÷ 3 = ${a}</p><p>${s(1)} = ${a+b} − ${a} = ${b}</p><p class="eq">${s(2)} = ${b} − ${b-c} = <b>${c}</b></p>`}}
+const a=ri(2,6),b=ri(2,9),c=ri(1,9);return{pic:eqs([`${s(0)} × ${s(0)} = ${a*a}`,`${s(1)} × ${s(0)} = ${a*b}`,`${s(2)} + ${s(1)} + ${s(0)} = ${a+b+c}`]),q:`${s(2)} 는 얼마일까요?`,ask:'같은 모양은 같은 수예요. 곱셈구구를 떠올려 봐요!',opts:numOpts(c,[a,b,a+b,c+a,c+1]),ans:c,ex:`<p>같은 수를 두 번 곱해 ${jo(a*a,'가')} 되는 수: ${s(0)} = ${a}</p><p>${s(1)} × ${a} = ${a*b} → ${s(1)} = ${b}</p><p class="eq">${s(2)} = ${a+b+c} − ${b} − ${a} = <b>${c}</b></p>`}}
+
+// 6. 비밀 암호
+const CODEW=['윤슬','노을','바람','구름','이슬','무지개','도토리','고구마','반딧불','소나기','달팽이','다람쥐','솜사탕','해바라기','시시콜콜','봄나들이','눈사람'];
+const CSYM=['🌙','⭐','☀️','🍀','💧','🔥','🌸','❄️','🎈','🔔'];
+function genCode(L){const pool=CODEW.filter(w=>L===0?w.length<=3:L===1?w.length>=3:w.length>=2);const word=pickOne(pool);const syl=[...new Set(word.split(''))];
+const others=shuffle(CODEW.join('').split('').filter(c=>!syl.includes(c)));const dec=[...new Set(others)].slice(0,Math.max(2,6-syl.length));const keys=shuffle([...syl,...dec]);const sy=shuffle(CSYM.slice()).slice(0,keys.length);const map=Object.fromEntries(keys.map((k,i)=>[k,sy[i]]));
+const rev=L===2;const coded=(rev?word.split('').reverse():word.split('')).map(c=>map[c]).join(' ');
+const cand=new Set([word]);const ws=word.split('');const add=x=>{if(x&&x!==word)cand.add(x)};add(ws.slice().reverse().join(''));for(let t=0;t<20&&cand.size<4;t++){const w2=ws.slice();const i=ri(0,w2.length-1);w2[i]=pickOne(dec);add(w2.join(''))}for(let t=0;t<20&&cand.size<4;t++)add(shuffle(ws.slice()).join(''));
+const key=`<div class="ckey">${keys.map(k=>`<span><i>${map[k]}</i><b>${k}</b></span>`).join('')}</div>`;
+return{pic:`${key}<div class="coded">${coded}</div>`,q:'암호를 풀면 어떤 낱말일까요?',ask:rev?'거울 나라 암호예요. <b>오른쪽부터 거꾸로</b> 읽어야 해요!':'암호표를 보고 그림을 글자로 바꿔 봐요.',opts:shuffle([...cand].slice(0,4)),ans:word,ex:`<p>${(rev?word.split('').reverse():word.split('')).map(c=>`${map[c]} → ${c}`).join(', ')}</p>${rev?`<p>거꾸로 읽으니까 오른쪽 끝부터 읽어요.</p>`:''}<p class="eq">정답: <b>${word}</b></p>`}}
+
+const LT=[{id:'liar',n:'거짓말쟁이 찾기',sub:'누가 범인일까?',c:'#d4613a'},{id:'line',n:'줄 서기',sub:'단서로 순서 맞히기',c:'#3fa9dc'},{id:'match',n:'누가 누구?',sub:'표를 그려 짝 찾기',c:'#5aa64a'},{id:'scale',n:'저울 추리',sub:'무게를 바꿔 생각하기',c:'#f2b400'},{id:'sym',n:'기호 퍼즐',sub:'★, ●는 얼마일까?',c:'#c9508a'},{id:'code',n:'비밀 암호',sub:'암호표로 낱말 찾기',c:'#8a76e0'}];
+const LGEN={liar:genLiar,line:genLine,match:genMatch,scale:genScale,sym:genSym,code:genCode};
+const LTB=Object.fromEntries(LT.map(t=>[t.id,t]));LTB.lmix={id:'lmix',n:'추리 모두 섞기',c:'#173038'};
+const topicOf=id=>MTB[id]||LTB[id];
+function logicHub(){return`<div class="mhub">${LT.map(t=>{const r=(P.mt||{})[t.id]||{};return`<button class="mtile" data-act="mgo" data-id="${t.id}" style="--mc:${t.c}"><b>${t.n}</b><span>${t.sub}</span><span class="ml">${LVN[mlv(t.id)]} 단계 · 맞힌 문제 ${r.ok||0}개</span></button>`}).join('')}
+<button class="mtile mix" data-act="mgo" data-id="lmix" style="--mc:#173038"><b>모두 섞기</b><span>여섯 가지 추리가 골고루 나와요</span><span class="ml">10문제</span></button></div>
+<p class="note">추리는 한 문제 맞힐 때마다 별사탕 3개! 단서를 하나씩 따져 보면 꼭 풀 수 있어요.</p>`}
+
+function mkMath(id){const isL=!!LTB[id];const mk=tid=>{const L=mlv(tid);const q=(GEN[tid]||LGEN[tid])(L);q.tid=tid;q.L=L;return q};const qs=Array.from({length:10},(_,k)=>mk(id==='lmix'?LT[(k+ri(0,5))%LT.length].id:id));S.mq={id,isL,L:mlv(id==='lmix'?'liar':id),qs,i:0,score:0,combo:0,earned:0,pick:null,best:0};S.view='math';touch();save();render()}
+const optLabel=(q,v)=>q.lab?q.lab(v):q.frac?fr(...String(v).split('/')):`${v}${q.u||''}`;
+function mathHub(){const tile=t=>{const r=(P.mt||{})[t.id]||{};const L=mlv(t.id);return`<button class="mtile" data-act="mgo" data-id="${t.id}" style="--mc:${t.c}"><b>${t.n}</b><span>${t.sub}</span><span class="ml">${LVN[L]} 단계 · 맞힌 문제 ${r.ok||0}개</span></button>`};
+return[[2,'2학년 2학기'],[3,'3학년']].map(([g,n])=>`<h3 class="mgh">${n}</h3><div class="mhub">${MT.filter(t=>t.g===g).map(tile).join('')}</div>`).join('')+`
+<p class="note">교과서 단원 순서대로 모았어요. 맞힐수록 기본 → 실력 → 도전 단계로 올라가요. 3개 연속으로 맞히면 콤보 보너스 별사탕 3개!</p>`}
+function mathView(){const M=S.mq,t=topicOf(M.id);
 if(M.i>=M.qs.length){const n=M.qs.length,s=M.score,st=s===n?3:s>=7?2:s>=4?1:0;
 return`<section class="band"><div class="stage"><div class="qcard result"><h2>${t.n} 끝!</h2><div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
 <div class="gainrow">${charSVG(P.eq,"mini")}<p class="gain">별사탕 +${M.earned}</p></div><p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p><p>가장 긴 콤보: ${M.best}개 연속</p>
 <div class="row" style="justify-content:center"><button class="btn y" data-act="mgo" data-id="${M.id}">한 번 더!</button><button class="btn g" data-act="tab" data-t="study">다른 놀이</button></div></div></div></section>`}
 const q=M.qs[M.i],done=M.pick!=null,right=done&&String(M.pick)===String(q.ans);
 return`<section class="band"><div class="stage">
-<div class="prog"><span>${t.n} · ${LVN[M.L]}</span><div class="tr"><div style="width:${(M.i+(done?1:0))/M.qs.length*100}%"></div></div><span class="combo${M.combo>=2?' hot':''}">콤보 ${M.combo}</span></div>
-<div class="qcard"><div class="ask">${q.ask||'그림을 보고 답을 골라요'}</div><div class="picbox">${q.pic}</div><div class="mq">${q.q}</div>
+<div class="prog"><span>${M.id==='lmix'?topicOf(q.tid).n:t.n} · ${LVN[q.L!=null?q.L:M.L]}</span><div class="tr"><div style="width:${(M.i+(done?1:0))/M.qs.length*100}%"></div></div><span class="combo${M.combo>=2?' hot':''}">콤보 ${M.combo}</span></div>
+<div class="qcard"><div class="ask">${q.ask||(q.pic?'그림을 보고 답을 골라요':'문제를 잘 읽고 답을 골라요')}</div>${q.pic?`<div class="picbox">${q.pic}</div>`:''}<div class="mq${String(q.q).length>22?' long':''}">${q.q}</div>
 <div class="opts">${q.opts.map(v=>{let c='opt mopt';if(done){if(String(v)===String(q.ans))c+=' right';else if(String(v)===String(M.pick))c+=' wrong'}return`<button class="${c}" data-act="mans" data-v="${esc(v)}" ${done?'disabled':''}>${optLabel(q,v)}</button>`}).join('')}</div>
-${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?(M.combo>=3&&M.combo%3===0?`콤보 ${M.combo}! 보너스 별사탕 +3`:'딩동댕! 맞았어요'):`아쉬워요! 정답은 ${optLabel(q,q.ans)}`}</h3><p class="jua" style="margin:4px 0 8px;color:var(--mute)">그림으로 이해하기</p><div class="expl">${q.ex}</div></div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?(M.combo>=3&&M.combo%3===0?`콤보 ${M.combo}! 보너스 별사탕 +3`:'딩동댕! 맞았어요'):`아쉬워요! 정답은 ${optLabel(q,q.ans)}`}</h3><p class="jua" style="margin:4px 0 8px;color:var(--mute)">${M.isL?'이렇게 풀어요':'그림으로 이해하기'}</p><div class="expl">${q.ex}</div></div>
 <button class="btn y next" data-act="mnext">${M.i+1<M.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}
 </div></div></section>`}
-function mathAnswer(v){const M=S.mq,q=M.qs[M.i];if(M.pick!=null)return;M.pick=v;const ok=String(v)===String(q.ans);P.mt=P.mt||{};const r=P.mt[M.id]||(P.mt[M.id]={c:0,ok:0});
-if(ok){M.score++;M.combo++;M.best=Math.max(M.best,M.combo);r.c++;r.ok++;P.stars++;const before=P.earned;earn(2);M.earned+=2;if(M.combo%3===0){earn(3);M.earned+=3}}else{M.combo=0;r.c=Math.max(0,r.c-1)}
-if(M.i===M.qs.length-1){const D=daily();D.math=(D.math||0)+1;checkDone()}touch();save();render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function mathAnswer(v){const M=S.mq,q=M.qs[M.i];if(M.pick!=null)return;M.pick=v;const ok=String(v)===String(q.ans);P.mt=P.mt||{};const tid=q.tid||M.id;const r=P.mt[tid]||(P.mt[tid]={c:0,ok:0});
+if(ok){M.score++;M.combo++;M.best=Math.max(M.best,M.combo);r.c++;r.ok++;P.stars++;const before=P.earned;const g=M.isL?3:2;earn(g);M.earned+=g;if(M.combo%3===0){earn(3);M.earned+=3}}else{M.combo=0;r.c=Math.max(0,r.c-1)}
+if(M.i===M.qs.length-1&&!M.isL){const D=daily();D.math=(D.math||0)+1;checkDone()}touch();save();render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
 // 영어 놀이
 function englishHTML(){const t=todayWord();return`<section class="band"><div class="wrap">
@@ -992,7 +1237,7 @@ if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
-if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub='math';go('home')}return}
+if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub=S.mq&&S.mq.isL?'logic':'math';go('home')}return}
 if(a==='qmath'){S.tab='study';S.sub='math';go('home');return}
 if(a==='sub'){S.sub=b.dataset.s;render();return}
 if(a==='mgo'){mkMath(b.dataset.id);window.scrollTo(0,0);return}
