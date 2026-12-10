@@ -199,6 +199,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .mopt{font-size:28px}
 .frac{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.05;font-family:Jua}.frac span:first-child{border-bottom:3px solid currentColor;padding:0 6px}
 .expl{display:grid;gap:4px;justify-items:center;text-align:center}.expl .mpic{margin:4px auto}.expl p{margin:2px 0}.eq{font-family:Jua;font-size:22px}
+table.mt.fstep td{border:0;font-family:Jua;font-size:24px;padding:2px 8px}table.mt.fstep .hole{border:3px dashed var(--coral)}table.mt.fstep{background:transparent}
 .mgh{margin:18px 0 8px;font-size:22px}.mgh:first-child{margin-top:4px}
 .mq.long{font-size:clamp(20px,4.6vw,24px);text-align:start;line-height:1.5;font-family:inherit;font-weight:700}
 .mpic.bk{width:190px}.mpic.gr{width:100%;max-width:430px}.mpic.ln{width:240px}.mpic.blk{max-width:100%}
@@ -820,24 +821,55 @@ const ITEMS=[
 {id:'acc-wand',s:'acc',n:'별 지팡이',p:90,d:()=>`<line x1="168" y1="150" x2="186" y2="96" stroke="${LN}" stroke-width="5" stroke-linecap="round"/><path d="M186 76 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#ffd23f" stroke="${LN}" stroke-width="3" stroke-linejoin="round"/>`},
 {id:'acc-balloon',s:'acc',n:'하트 풍선',p:70,d:()=>`<path d="M166 150 Q176 120 172 92" stroke="${LN}" stroke-width="2" fill="none"/><path d="M172 92 C150 76 152 54 166 54 C170 54 172 58 172 60 C172 58 174 54 178 54 C192 54 194 76 172 92Z" fill="#ff5b8a" stroke="${LN}" stroke-width="3"/>`}
 ];
-const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-const SLOTS=[['hat','모자'],['top','윗옷'],['bottom','아래옷'],['shoes','신발'],['acc','꾸미기'],['bg','배경']];
+let IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const SLOTS=[['body','몸 색'],['ear','귀'],['face','표정'],['hat','모자'],['top','윗옷'],['bottom','아래옷'],['shoes','신발'],['acc','꾸미기'],['bg','배경']];
+// 말랑이 기본 모습: 몸 색, 귀, 표정 (옷장에서 고르기)
+const BODYC={'b-milk':'#fffaf2','b-straw':'#ffe3ec','b-banana':'#fff1bf','b-soda':'#dcf0ff','b-matcha':'#e4f4d4','b-lav':'#eee5ff','b-choco':'#f1dcc8'};
+const BASE_S=['body','ear','face'];
+ITEMS.unshift(
+{id:'b-milk',s:'body',n:'우유',p:0},{id:'b-straw',s:'body',n:'딸기우유',p:20},{id:'b-banana',s:'body',n:'바나나우유',p:20},{id:'b-soda',s:'body',n:'소다',p:30},{id:'b-matcha',s:'body',n:'말차',p:30},{id:'b-lav',s:'body',n:'라벤더',p:40},{id:'b-choco',s:'body',n:'초코',p:40},
+{id:'e-sprout',s:'ear',n:'새싹',p:0},{id:'e-bear',s:'ear',n:'동글 귀',p:20},{id:'e-cat',s:'ear',n:'뾰족 귀',p:20},{id:'e-bunny',s:'ear',n:'긴 토끼 귀',p:30},{id:'e-pup',s:'ear',n:'처진 강아지 귀',p:30},{id:'e-horn',s:'ear',n:'몽실 뿔',p:40},
+{id:'f-smile',s:'face',n:'방긋',p:0},{id:'f-sparkle',s:'face',n:'반짝반짝',p:20},{id:'f-wink',s:'face',n:'찡긋',p:20},{id:'f-yum',s:'face',n:'냠냠',p:20},{id:'f-teary',s:'face',n:'감동 눈물',p:30},{id:'f-sleepy',s:'face',n:'꾸벅꾸벅',p:30});
+IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const LN2='#6b4a3e',sw='stroke="'+LN2+'" stroke-width="2.6"';
+const earSVG=(e,c)=>({
+ 'e-sprout':`<path d="M100 54 C100 44 98 38 96 32" stroke="#4f9a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M96 34 C84 22 72 28 74 36 C80 42 92 40 96 34Z" fill="#8fd16f" ${sw}/><path d="M97 34 C104 20 118 22 118 30 C114 38 102 38 97 34Z" fill="#a8e08a" ${sw}/>`,
+ 'e-bear':`<circle cx="60" cy="64" r="15" fill="${c}" ${sw}/><circle cx="140" cy="64" r="15" fill="${c}" ${sw}/><circle cx="60" cy="65" r="7" fill="#ffc9d4"/><circle cx="140" cy="65" r="7" fill="#ffc9d4"/>`,
+ 'e-cat':`<path d="M52 78 L56 40 L84 58Z" fill="${c}" ${sw} stroke-linejoin="round"/><path d="M148 78 L144 40 L116 58Z" fill="${c}" ${sw} stroke-linejoin="round"/><path d="M58 66 L60 50 L72 59Z M142 66 L140 50 L128 59Z" fill="#ffc9d4"/>`,
+ 'e-bunny':`<ellipse cx="78" cy="30" rx="12" ry="32" fill="${c}" ${sw} transform="rotate(-10 78 30)"/><ellipse cx="122" cy="30" rx="12" ry="32" fill="${c}" ${sw} transform="rotate(10 122 30)"/><ellipse cx="78" cy="32" rx="5" ry="22" fill="#ffc9d4" transform="rotate(-10 78 32)"/><ellipse cx="122" cy="32" rx="5" ry="22" fill="#ffc9d4" transform="rotate(10 122 32)"/>`,
+ 'e-pup':'',
+ 'e-horn':`<path d="M76 58 C70 40 80 34 86 52Z" fill="#ffe08a" ${sw}/><path d="M124 58 C130 40 120 34 114 52Z" fill="#ffe08a" ${sw}/>`}[e]||'');
+const pupEars=c=>`<path d="M48 82 C30 86 30 124 46 128 C56 130 60 110 58 90Z" fill="${c==='#fffaf2'?'#f3dcc3':c}" ${sw} filter="brightness(.95)"/><path d="M152 82 C170 86 170 124 154 128 C144 130 140 110 142 90Z" fill="${c==='#fffaf2'?'#f3dcc3':c}" ${sw}/>`;
+function faceSVG(f){const eye=(x)=>`<ellipse cx="${x}" cy="106" rx="6.4" ry="7.4" fill="#3b2a24"/><circle cx="${x+1.8}" cy="103.6" r="2.1" fill="#fff"/>`;
+const blush=`<g opacity=".8"><ellipse cx="62" cy="122" rx="11" ry="6" fill="#ffb7c5"/><ellipse cx="138" cy="122" rx="11" ry="6" fill="#ffb7c5"/></g><g stroke="#f08aa0" stroke-width="1.6" stroke-linecap="round"><path d="M56 124 l4 -5 M61 125 l4 -5 M66 125 l4 -5 M132 124 l4 -5 M137 125 l4 -5 M142 125 l4 -5"/></g>`;
+const smile=`<path d="M93 118 Q96.5 122 100 118 Q103.5 122 107 118" stroke="${LN2}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+switch(f){
+case'f-sparkle':return`${[78,122].map(x=>`<ellipse cx="${x}" cy="106" rx="7.5" ry="8.5" fill="#3b2a24"/><circle cx="${x+2.5}" cy="102.5" r="3" fill="#fff"/><circle cx="${x-2.5}" cy="109.5" r="1.4" fill="#fff"/>`).join('')}${blush}<path d="M93 117 Q100 127 107 117Z" fill="#ff8fa3" stroke="${LN2}" stroke-width="2.2" stroke-linejoin="round"/><path d="M150 84 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z" fill="#ffd84d"/>`;
+case'f-wink':return`${eye(78)}<path d="M116 106 Q122 100 128 106" stroke="#3b2a24" stroke-width="3" fill="none" stroke-linecap="round"/>${blush}${smile}`;
+case'f-yum':return`${[78,122].map(x=>`<path d="M${x-6} 107 Q${x} 100 ${x+6} 107" stroke="#3b2a24" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}${blush}<path d="M94 117 Q100 124 106 117" stroke="${LN2}" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="103" cy="122" rx="3" ry="3.6" fill="#ff8fa3"/>`;
+case'f-teary':return`${[78,122].map(x=>`<ellipse cx="${x}" cy="106" rx="7" ry="8" fill="#3b2a24"/><circle cx="${x+2.4}" cy="102.8" r="2.8" fill="#fff"/><path d="M${x-4} 113 q-2 8 1 12 q4 -4 1 -12z" fill="#9fd8ff" stroke="#5aa9d6" stroke-width="1.2"/>`).join('')}${blush}<path d="M95 120 Q100 116 105 120" stroke="${LN2}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+case'f-sleepy':return`${[78,122].map(x=>`<path d="M${x-6} 106 Q${x} 111 ${x+6} 106" stroke="#3b2a24" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}${blush}<ellipse cx="100" cy="120" rx="3" ry="2.4" fill="${LN2}"/><text x="140" y="80" font-size="16" font-family="Jua,sans-serif" fill="#7a8fb0">Z</text><text x="152" y="68" font-size="11" font-family="Jua,sans-serif" fill="#7a8fb0">z</text>`;
+default:return`${eye(78)}${eye(122)}${blush}${smile}`}}
+const NECK='translate(100 156) scale(.7) translate(-100 -126)';
+const ACCT={'acc-glasses':'translate(0 -2)','acc-bowtie':NECK,'acc-scarf':NECK,'acc-cape':NECK,'acc-wand':'translate(-24 38)','acc-balloon':'translate(-22 34)'};
+const TB='translate(100 160) scale(.62 .8) translate(-100 -124)';
 function charSVG(eq,cls,noBg){eq=eq||{};const k=++uid;const g=s=>IT[eq[s]];
 const top=g('top'),bot=g('bottom'),acc=g('acc'),bg=noBg?null:(g('bg')||IT['bg-sky']);
-const arm=top&&top.arm||SKIN;
-return`<svg viewBox="0 0 200 240" class="${cls||''}" role="img" aria-label="말랑이"><defs><clipPath id="bc${k}"><ellipse cx="100" cy="138" rx="62" ry="70"/></clipPath></defs>
-${bg?bg.d():''}${acc&&acc.back?acc.back():''}
-${ellA(42,146,13,22,arm,25)}${ellA(158,146,13,22,arm,-25)}<circle cx="34" cy="164" r="8" fill="${SKIN}" stroke="${LN}" stroke-width="3"/><circle cx="166" cy="164" r="8" fill="${SKIN}" stroke="${LN}" stroke-width="3"/>
-${ellA(78,206,15,10,SKIN)}${ellA(122,206,15,10,SKIN)}
-<ellipse cx="100" cy="138" rx="62" ry="70" fill="${SKIN}"/>
-<g clip-path="url(#bc${k})"><rect x="30" y="164" width="140" height="50" fill="#fff"/><rect x="30" y="164" width="140" height="6" fill="#7cc4ff"/>${[[70,184],[92,196],[114,182],[134,198],[80,204],[124,206]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#7cc4ff"/>`).join('')}
-${bot&&bot.clip?bot.d():''}${top?top.d():''}</g>
-<ellipse cx="100" cy="138" rx="62" ry="70" fill="none" stroke="${LN}" stroke-width="3"/>
-${bot&&!bot.clip?bot.d():''}
-<circle cx="80" cy="108" r="6.5" fill="${LN}"/><circle cx="120" cy="108" r="6.5" fill="${LN}"/><circle cx="82" cy="105.5" r="2.2" fill="#fff"/><circle cx="122" cy="105.5" r="2.2" fill="#fff"/>
-<ellipse cx="66" cy="122" rx="9" ry="5.5" fill="#ffb1b1" opacity=".8"/><ellipse cx="134" cy="122" rx="9" ry="5.5" fill="#ffb1b1" opacity=".8"/>
-<path d="M92 120 Q100 128 108 120" stroke="${LN}" stroke-width="3" fill="none" stroke-linecap="round"/>
-${g('shoes')?g('shoes').d():''}${acc?acc.d():''}${g('hat')?g('hat').d():''}</svg>`}
+const C=BODYC[eq.body]||BODYC['b-milk'],ear=eq.ear&&IT[eq.ear]?eq.ear:'e-sprout',arm=top&&top.arm||C;const at=acc?ACCT[acc.id]||'':'';
+return`<svg viewBox="0 0 200 240" class="${cls||''}" role="img" aria-label="말랑이"><defs><clipPath id="bc${k}"><ellipse cx="100" cy="186" rx="42" ry="31"/></clipPath><radialGradient id="sh${k}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+${bg?bg.d():''}<ellipse cx="100" cy="226" rx="50" ry="6" fill="#000" opacity=".08"/>${acc&&acc.back?`<g transform="${at}">${acc.back()}</g>`:''}
+<ellipse cx="84" cy="215" rx="12" ry="7" fill="${C}" ${sw}/><ellipse cx="116" cy="215" rx="12" ry="7" fill="${C}" ${sw}/>
+<ellipse cx="100" cy="186" rx="42" ry="31" fill="${C}"/>
+<g clip-path="url(#bc${k})"><rect x="50" y="196" width="100" height="24" fill="#fff"/><rect x="50" y="196" width="100" height="4" fill="#8cc8ff"/>${[[80,208],[96,212],[112,206],[124,212]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#8cc8ff"/>`).join('')}
+<g transform="${TB}">${bot&&bot.clip?bot.d():''}${top?top.d():''}</g></g>
+<ellipse cx="100" cy="186" rx="42" ry="31" fill="none" ${sw}/>
+${bot&&!bot.clip?`<g transform="${TB}">${bot.d()}</g>`:''}
+${g('shoes')?`<g transform="translate(100 217) scale(.66) translate(-100 -208)">${g('shoes').d()}</g>`:''}
+${ear==='e-pup'?pupEars(C):earSVG(ear,C)}
+<ellipse cx="100" cy="104" rx="63" ry="54" fill="${C}" ${sw}/><ellipse cx="100" cy="104" rx="63" ry="54" fill="url(#sh${k})"/>
+<ellipse cx="58" cy="178" rx="10" ry="13" fill="${arm}" ${sw} transform="rotate(35 58 178)"/><ellipse cx="142" cy="178" rx="10" ry="13" fill="${arm}" ${sw} transform="rotate(-35 142 178)"/>
+${faceSVG(eq.face)}
+${acc?`<g transform="${at}">${acc.d()}</g>`:''}${g('hat')?`<g transform="translate(0 -18)">${g('hat').d()}</g>`:''}</svg>`}
 // 별사탕과 점수
 function earn(n,why){if(!n)return;P.coins=(P.coins||0)+n;P.earned=(P.earned||0)+n;if(S.q&&S.view==='quiz')S.q.earned=(S.q.earned||0)+n;save();updCoins();queueRank()}
 function updCoins(){const c=document.getElementById('coins');if(c)c.textContent=P.coins||0}
@@ -889,8 +921,8 @@ function closetView(){const sl=S.slot||'hat';const own=P.own||{};const eq=P.eq||
 return`<section class="band"><div class="wrap closet">
 <div class="cpic">${charSVG(eq,'big')}<p class="coinline">별사탕 <b>${P.coins||0}</b>개</p>${S.msg?`<p class="cmsg">${S.msg}</p>`:''}</div>
 <div><h2>말랑이 옷장</h2><div class="cats" role="tablist">${SLOTS.map(([s,n])=>`<button aria-pressed="${s===sl}" data-act="slot" data-s="${s}">${n}</button>`).join('')}</div>
-<div class="shop">${sl!=='bg'?`<button class="item${!eq[sl]?' on':''}" data-act="unequip" data-s="${sl}"><div class="ipic none">없음</div><b>벗기</b><span>${sl==='top'||sl==='bottom'?'빤쮸만 입어요':'아무것도 안 해요'}</span></button>`:''}
-${items.map(it=>{const has=it.p===0||own[it.id];const on=eq[sl]===it.id||(sl==='bg'&&!eq.bg&&it.id==='bg-sky');const prev=Object.assign({},eq,{[sl]:it.id});
+<div class="shop">${sl!=='bg'&&!BASE_S.includes(sl)?`<button class="item${!eq[sl]?' on':''}" data-act="unequip" data-s="${sl}"><div class="ipic none">없음</div><b>벗기</b><span>${sl==='top'||sl==='bottom'?'빤쮸만 입어요':'아무것도 안 해요'}</span></button>`:''}
+${items.map(it=>{const has=it.p===0||own[it.id];const DEF={bg:'bg-sky',body:'b-milk',ear:'e-sprout',face:'f-smile'};const on=eq[sl]===it.id||(!eq[sl]&&DEF[sl]===it.id);const prev=Object.assign({},eq,{[sl]:it.id});
 return`<button class="item${on?' on':''}${!has&&(P.coins||0)<it.p?' poor':''}" data-act="item" data-id="${it.id}"><div class="ipic">${charSVG(prev,'',sl!=='bg')}</div><b>${it.n}</b><span>${on?'입고 있어요':has?'입기':`별사탕 ${it.p}개`}</span></button>`}).join('')}</div></div>
 </div></section>`}
 function rankView(){const m=me();const list=rankList;
@@ -998,7 +1030,8 @@ const MT=[
 {id:'shape2',n:'평면도형과 원',sub:'직각, 직사각형, 반지름과 지름',g:3,c:'#5aa64a'},
 {id:'div',n:'나눗셈',sub:'몫과 나머지, 문장제',g:3,c:'#d4613a'},
 {id:'mul',n:'곱셈',sub:'(몇십몇)×(몇), (몇십몇)×(몇십몇)',g:3,c:'#c9508a'},
-{id:'fracdec',n:'분수와 소수',sub:'분수 크기, 0.1, 분수만큼',g:3,c:'#ffb34d'},
+{id:'fracdec',n:'분수와 소수',sub:'분수 크기, 0.1, 소수',g:3,c:'#ffb34d'},
+{id:'fracof',n:'분수만큼은 얼마?',sub:'묶어 세기, 색칠하기, 누가 더 많이?',g:3,c:'#a87ce8'},
 {id:'measure',n:'들이와 무게',sub:'L와 mL, kg과 g',g:3,c:'#2a7fa8'}];
 const MTB=Object.fromEntries(MT.map(t=>[t.id,t]));
 const mlv=id=>{const c=((P.mt||{})[id]||{}).c||0;return c<6?0:c<15?1:2};
@@ -1098,6 +1131,31 @@ const wrongs=(a,b)=>{const s=a*b;return[s+10,s-10,s+b,(Math.floor(a/10)*10*b)+a%
 let a,b;if(ty==='td'){a=ri(13,49);b=ri(3,9);if((a%10)*b<10)a+=5}else if(ty==='hd'){a=ri(112,349);b=ri(2,5)}else if(ty==='tt'){a=ri(12,39);b=ri(12,29)}else{a=pickOne([ri(13,48),ri(12,29)]);b=L===2?ri(11,19):ri(3,9)}
 const s=a*b;if(ty==='word'){const T=pickOne([[`한 봉지에 사탕이 ${a}개씩 들어 있어요. ${b}봉지에 든 사탕은 모두 몇 개일까요?`,'개'],[`색종이가 한 묶음에 ${a}장씩 ${b}묶음 있어요. 색종이는 모두 몇 장일까요?`,'장'],[`${jo(pickOne(FR),'는')} 매일 줄넘기를 ${a}번씩 해요. ${b}일 동안 모두 몇 번 할까요?`,'번']]);return{q:T[0],opts:numOpts(s,wrongs(a,b)),ans:s,u:T[1],ex:`<p>‘${a}씩 ${b}번’이니 곱셈이에요.</p>${show(a,b)}`}}
 return{pic:ty==='td'&&L===0?`<div class="pair">${blocks(a)}<b class="op">× ${b}</b></div>`:'',q:`${a} × ${b} = ?`,opts:numOpts(s,wrongs(a,b)),ans:s,ex:show(a,b)}},
+fracof(L){const frj=(a,b,p)=>fr(a,b)+jo(String(a),p).slice(String(a).length);
+const T=pickOne(L===0?['pic1','pica','pica','color']:L===1?['color','step','step2','pica','word']:['compare','compare','reverse','word','step2']);
+const gpic=(g,b,a,kind)=>{const per=Math.min(b,4);let s='';const W=Math.min(g,3)*18+12,H=Math.ceil(g/3)*18+12;const ic=kind==='heart'?(x,y,c)=>`<path d="M${x} ${y+5} C${x-9} ${y-2} ${x-6} ${y-9} ${x} ${y-4} C${x+6} ${y-9} ${x+9} ${y-2} ${x} ${y+5}Z" fill="${c}" stroke="#173038" stroke-width="1.2"/>`:(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#173038" stroke-width="1.2"/><circle cx="${x-2}" cy="${y-1}" r="1.2" fill="#173038"/><circle cx="${x+2}" cy="${y+1}" r="1.2" fill="#173038"/>`;
+for(let k=0;k<b;k++){const gx=(k%per)*(W+8)+4,gy=Math.floor(k/per)*(H+8)+4,on=k<a;s+=`<rect x="${gx}" y="${gy}" width="${W}" height="${H}" rx="12" fill="${on?'#fff1b8':'#fff'}" stroke="${on?'#e0a400':'#9fb6bb'}" stroke-width="2.5" stroke-dasharray="${on?'':'5 4'}"/>`;
+ for(let i=0;i<g;i++){const cx=gx+15+(i%3)*18,cy=gy+15+Math.floor(i/3)*18;s+=ic(cx,cy,kind==='heart'?(a<0?'#fff':on?'#a87ce8':'#7cc96f'):on?'#8a76e0':'#cfc6f5')}}
+return SV(per*(W+8)+4,Math.ceil(b/per)*(H+8)+4,s,'grp')};
+const d=L===0?pickOne([2,3,4]):pickOne([3,4,5,6,7,8]),g=L===0?ri(2,5):ri(2,L===1?6:9),n=d*g,a=ri(L===0?1:2,d-1)||1;
+if(T==='pic1')return{pic:gpic(g,d,1,'btn'),q:`${n}의 ${frj(1,d,'은')} 얼마일까요?`,ask:`단추 ${n}개를 똑같이 ${d}묶음으로 나누었어요`,opts:numOpts(g,[d,n-g,g+1,g*2]),ans:g,ex:`<p>${n}개를 똑같이 <b>${d}묶음</b>으로 나누면 한 묶음에 ${g}개예요.</p><p class="eq">${n}의 ${fr(1,d)} → ${d}묶음 중 1묶음 → <b>${g}</b></p>`};
+if(T==='pica'){const ans=g*a;return{pic:gpic(g,d,a,'btn'),q:`${n}의 ${frj(a,d,'은')} 얼마일까요?`,ask:'노랗게 칠한 묶음을 세어 봐요',opts:numOpts(ans,[g,n-ans,a*d,ans+g]),ans,ex:`<p>${jo(String(n),'을')} ${d}묶음으로 나누면 1묶음은 ${g}개.</p><p class="eq">${fr(a,d)}은 ${a}묶음 → ${g} × ${a} = <b>${ans}</b></p>`}}
+if(T==='color'){const pu=g*a,gr=n-pu,askG=Math.random()<.5;const ans=askG?gr:pu;return{pic:gpic(g,d,a,'heart'),q:`${n}개의 하트 중 ${n}의 ${frj(a,d,'은')} 보라색, ${n}의 ${frj(d-a,d,'은')} 초록색이에요. ${askG?'초록색':'보라색'} 하트는 몇 개일까요?`,opts:numOpts(ans,[askG?pu:gr,a,d-a,ans+g]),ans,u:'개',ex:`${gpic(g,d,a,'heart')}<p>${n}개를 ${d}묶음으로 나누면 1묶음에 ${g}개.</p><p class="eq">보라색: ${g} × ${a} = ${pu}개, 초록색: ${g} × ${d-a} = ${gr}개</p><p>둘을 더하면 ${pu} + ${gr} = ${n}, 처음 하트 수와 같아요!</p>`}}
+if(T==='step'||T==='step2'){const D=pickOne([3,4,5,6,7,8,9]),G=ri(2,8),N=D*G,A=ri(2,D-1),ans=G*A;
+ const pic=`<table class="mt fstep"><tr><td>${N}의 ${fr(1,D)}</td><td>=</td><td>${T==='step'?G:'□'}</td></tr><tr><td>↓ ${A}배</td><td></td><td>↓ ${A}배</td></tr><tr><td>${N}의 ${fr(A,D)}</td><td>=</td><td class="hole">?</td></tr></table>`;
+ return{pic,q:T==='step'?`${N}의 ${frj(1,D,'은')} ${G}${bat(String(G))?'이에요':'예요'}. ${N}의 ${frj(A,D,'은')} 얼마일까요?`:`${N}의 ${frj(A,D,'은')} 얼마일까요?`,ask:'먼저 1묶음을 구하고, 몇 배인지 생각해요',opts:numOpts(ans,[G,N-ans,ans+G,A*D]),ans,ex:`<p>${N}의 ${fr(1,D)} = ${N} ÷ ${D} = ${G}</p><p>${fr(A,D)}은 ${fr(1,D)}이 ${A}개 → ${A}배!</p><p class="eq">${G} × ${A} = <b>${ans}</b></p>`}}
+if(T==='reverse'){const D=pickOne([2,3,4,5,6]),G=ri(3,9),N=D*G;return{q:`어떤 수의 ${frj(1,D,'이')} ${G}일 때, 어떤 수는 얼마일까요?`,opts:numOpts(N,[G+D,N+D,N-G,G]),ans:N,ex:`<p>어떤 수를 똑같이 <b>${D}묶음</b>으로 나눈 것 중 1묶음이 ${G}${bat(String(G))?'이에요':'예요'}.</p><p class="eq">${D}묶음 모두: ${G} × ${D} = <b>${N}</b></p>`}}
+if(T==='word'){const D=pickOne([3,4,5,6,8]),G=ri(2,6),N=D*G,A=ri(1,D-1),give=G*A,left=N-give;const it=pickOne([['사탕','개'],['색종이','장'],['구슬','개'],['딸기','개']]);const nm=pickOne(FR);
+ return{q:`${jo(nm,'는')} ${it[0]} ${N}${it[1]}의 ${frj(A,D,'을')} 동생에게 주었어요. 남은 ${jo(it[0],'은')} 몇 ${it[1]}일까요?`,opts:numOpts(left,[give,N-G,left+G,A*D]),ans:left,u:it[1],ex:`<p>${N}의 ${fr(1,D)} = ${N} ÷ ${D} = ${G}, ${fr(A,D)}은 ${G} × ${A} = ${jo(give+it[1],'을')} 주었어요.</p><p class="eq">남은 것: ${N} − ${give} = <b>${left}${it[1]}</b></p>`}}
+// compare: 누가 더 많이 맞혔을까
+for(let t=0;t<50;t++){const n1=pickOne(FR),n2=pickOne(FR.filter(x=>x!==n1));const D1=pickOne([2,3,4,5,6]),D2=pickOne([2,3,4,5,6]);const N1=D1*ri(2,6),N2=D2*ri(2,6);const A1=ri(1,D1-1),A2=ri(1,D2-1);const r1=N1/D1*A1,r2=N2/D2*A2;if(r1===r2)continue;
+ const big=r1>r2?n1:n2,how=Math.random()<.5;
+ const pic=`<div class="talks"><div class="talk">${who(n1)}<div class="bub">“난 ${N1}문제의 ${fr(A1,D1)}만큼 맞혔어.”</div></div><div class="talk">${who(n2)}<div class="bub">“난 ${N2}문제의 ${fr(A2,D2)}만큼 맞혔어.”</div></div></div>`;
+ const ex=`<p class="eq">${n1}: ${N1} ÷ ${D1} × ${A1} = ${r1}문제</p><p class="eq">${n2}: ${N2} ÷ ${D2} × ${A2} = ${r2}문제</p><p>${jo(big,'가')} ${Math.abs(r1-r2)}문제 더 많이 맞혔어요.</p>`;
+ if(how){const df=Math.abs(r1-r2);return{pic,q:`누가 몇 문제 더 많이 맞혔을까요?`,opts:strOpts(`${big}, ${df}문제`,[`${big===n1?n2:n1}, ${df}문제`,`${big}, ${df+1}문제`,`${big===n1?n2:n1}, ${df+1}문제`,`${big}, ${Math.abs(N1-N2)||df+2}문제`]),ans:`${big}, ${df}문제`,ex}}
+ return{pic,q:'누가 문제를 더 많이 맞혔을까요?',opts:[n1,n2],ans:big,lab:v=>who(v,30),ex}}
+return GEN.fracof(L)},
+
 fracdec(L){const ty=pickOne([['pic','unit','pic','same'],['dec','dec2','same','unit'],['part','part','dec2','cmpdec']][L]);
 if(ty==='pic'){const d=pickOne([3,4,5,6,8]),k=ri(1,d-1),kind=pickOne(['pie','bar']);const ans=`${k}/${d}`;const o=new Set([ans]);for(const x of shuffle([`${d-k}/${d}`,`${k}/${d+1}`,`${Math.min(k+1,d-1)||1}/${d}`,`${k}/${d+2}`,`1/${d}`]))if(o.size<4)o.add(x);return{pic:fracPic(k,d,kind),q:'색칠한 부분을 분수로 나타내면?',opts:shuffle([...o]),ans,frac:1,ex:`<p>전체를 똑같이 <b>${d}</b>로 나눈 것 중 <b>${k}</b>이에요.</p><p class="eq">${fr(k,d)} (${d}분의 ${k})</p>`}}
 if(ty==='unit'){const[a,b]=shuffle([2,3,4,5,6,8]).slice(0,2).sort((x,y)=>x-y);return{pic:`<div class="pair">${fracPic(1,a,'bar')}${fracPic(1,b,'bar')}</div>`,q:`${'1/'+a}과 ${'1/'+b} 중 더 큰 수는?`,opts:['1/'+a,'1/'+b,`${a}/${b}`,`1/${a+b}`],ans:'1/'+a,frac:1,ex:`<p>단위분수는 <b>분모가 작을수록 커요.</b> 적은 조각으로 나눌수록 한 조각이 크거든요.</p><p class="eq">${fr(1,a)} > ${fr(1,b)}</p>`}}
@@ -1455,7 +1513,7 @@ if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
-if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub=S.mq&&S.mq.isL?'logic':'math';if(t==='study'&&S.view==='case')S.sub='logic';go('home')}return}
+if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'body';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub=S.mq&&S.mq.isL?'logic':'math';if(t==='study'&&S.view==='case')S.sub='logic';go('home')}return}
 if(a==='qmath'){S.tab='study';S.sub='math';go('home');return}
 if(a==='sub'){S.sub=b.dataset.s;render();return}
 if(a==='mgo'){mkMath(b.dataset.id);window.scrollTo(0,0);return}
@@ -1467,7 +1525,7 @@ if(a==='hot'){caseHot(+b.dataset.i);return}
 if(a==='mnext'){S.mq.i++;S.mq.pick=null;render();window.scrollTo(0,0);return}
 if(a==='encards'){S.fc={list:pool(),i:0,flip:false,en:true};go('cards');return}
 if(a==='home')go('home');
-else if(a==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'top';go('closet')}
+else if(a==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'body';go('closet')}
 else if(a==='slot'){S.slot=b.dataset.s;S.msg='';render()}
 else if(a==='unequip'){P.eq=P.eq||{};delete P.eq[b.dataset.s];S.msg='';save();queueRank();render()}
 else if(a==='item'){const it=IT[b.dataset.id];P.eq=P.eq||{};P.own=P.own||{};
