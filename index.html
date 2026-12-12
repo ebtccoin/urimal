@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head>
+<meta name="color-scheme" content="light only"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>우리말 낱말 탐험</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -9,12 +10,12 @@
    PICTURE: 해와 물결, 반짝이는 윤슬 위에 떠 있는 오늘의 낱말 카드
    COLOUR/TYPE: 깊은 호수빛 청록 + 햇살 노랑 + 산호색 / Jua 제목, Gowun Dodum 본문
    LAYOUT: 위 호수 띠(오늘의 낱말) → 놀이 고르기 → 나의 기록; 놀이 화면은 가운데 한 장 카드 */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1d23);--ink:light-dark(#173038,#eaf4f3);--mute:light-dark(#57707a,#a2bcc1);
---card:light-dark(#ffffff,#14303a);--line:light-dark(#d6e5e7,#2a4a55);--soft:light-dark(#eef7f7,#10262e);
---lake:light-dark(#0b5d73,#08394a);--lake2:light-dark(#0f7893,#0c5266);--sun:#ffcf3f;--coral:#ff6f59;
---ok:light-dark(#0b8f78,#38d1b2);--bad:light-dark(#d8432d,#ff8a74);--okbg:light-dark(#e3f7f2,#123d36);--badbg:light-dark(#fdebe7,#45231e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#173038;--mute:#4a6069;
+--card:#ffffff;--line:#d6e5e7;--soft:#eef7f7;
+--lake:#0b5d73;--lake2:#0f7893;--sun:#ffcf3f;--coral:#ff6f59;
+--ok:#0b8f78;--bad:#d8432d;--okbg:#e3f7f2;--badbg:#fdebe7}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
@@ -26,6 +27,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .top .brand{font-family:Jua;font-size:22px;padding:0 4px}
 .top .coin{margin-inline-start:auto;font-family:Jua;font-size:17px;background:rgba(0,0,0,.18);border-radius:999px;padding:6px 14px;white-space:nowrap}.top .coin b{font-weight:400;color:var(--sun)}.top .home{background:rgba(255,255,255,.16);border-radius:999px;padding:0 16px;font-size:16px}
 .top .home[hidden]{display:none}
+.top .whob{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:0 12px;min-height:40px;font:15px Jua,sans-serif;max-width:10em;cursor:pointer}.top .whob svg{width:18px;height:18px;flex:none}.top .whob span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:440px){.top{gap:6px;padding:8px 10px}.top .whob span{display:none}.top .whob{padding:0 10px}.top .coin{padding:6px 10px;font-size:15px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.whoband{min-height:70vh;padding:36px 0 50px}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;max-width:640px;margin:0 auto}
+.prof{display:flex;flex-direction:column;align-items:center;gap:6px}
+.pcard{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 16px;border:3px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-3px);border-color:var(--lake2)}
+.pcard.cur{border-color:var(--sun);box-shadow:0 0 0 4px rgba(255,207,63,.35)}
+.pcard svg{width:110px;height:110px}.pcard b{font:22px Jua,sans-serif}.pcard span{font-size:14px;color:var(--mute)}
+.pcard.add{border-style:dashed;justify-content:center;min-height:190px}.pcard .plus{font:48px Jua,sans-serif;color:var(--lake2)}
+.pdel.yes{font-size:14px;min-height:40px;padding:4px 10px}
+
 /* 호수 띠 */
 .lake{position:relative;background:linear-gradient(var(--lake) 0 30%,var(--lake2));color:#fff;overflow:hidden;padding-bottom:clamp(40px,6vw,72px)}
 .lake>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -50,7 +64,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .top .tog{background:rgba(255,255,255,.16);border-radius:999px;padding:0 14px;font-size:15px}.top .tog[aria-pressed=true]{background:var(--sun);color:#3a2a00}
 .hl{color:var(--lake2);background:linear-gradient(transparent 60%,rgba(255,207,63,.55) 0);font-weight:700}
 :root[data-theme=dark] .hl{color:#7fe0f5}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hl{color:#7fe0f5}}
+@media(prefers-color-scheme:never){:root:not([data-theme=light]) .hl{color:#7fe0f5}}
 .engl{font-size:16px;margin:4px 0 8px}.engl b{font-size:19px}
 .tip{font-size:15px;color:var(--mute);margin-top:6px}
 .spk{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--lake2);display:inline-grid;place-items:center;flex:none;vertical-align:middle}
@@ -61,6 +75,7 @@ body:not(.tts) .spk,body:not(.tts) .tts-only{display:none}
 .btn{border-radius:14px;padding:0 20px;font-family:Jua;font-size:19px;background:var(--lake);color:#fff}
 .btn.y{background:var(--sun);color:#3a2a00}.btn.g{background:var(--soft);color:var(--ink)}.btn.c{background:var(--coral);color:#fff}
 h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+.exbox{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:10px;text-align:start}.exbox p{margin:0}.echip{font-size:14px;color:var(--mute)}
 .cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .cats button{border-radius:999px;padding:0 16px;border:2px solid var(--line);background:var(--card);font-size:16px;display:inline-flex;align-items:center;gap:6px}
 .cats button[aria-pressed=true]{border-color:var(--lake2);background:var(--lake2);color:#fff}
@@ -141,7 +156,7 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
 /* 말랑이 */
 .pet{background:linear-gradient(160deg,#fff4d6,#ffe1e8)}
 :root[data-theme=dark] .pet{background:linear-gradient(160deg,#2a2440,#3a2533)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pet{background:linear-gradient(160deg,#2a2440,#3a2533)}}
+@media(prefers-color-scheme:never){:root:not([data-theme=light]) .pet{background:linear-gradient(160deg,#2a2440,#3a2533)}}
 .petg,.startg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,4vw,40px);align-items:center}
 .petpic svg.big,.cpic svg.big{width:100%;max-width:320px;display:block;margin:0 auto;border-radius:28px;box-shadow:0 14px 30px rgba(80,40,20,.18)}
 .nick{margin:0 0 6px;font-size:16px}.nick b{font-family:Jua;font-weight:400;font-size:20px}
@@ -165,7 +180,7 @@ svg.mini{width:44px;height:53px;flex:none;border-radius:10px}
 .mine{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:10px 14px;margin-bottom:14px}.mine>div{flex:1;display:grid}.mine b{font-family:Jua;font-weight:400;font-size:22px}.mine span{color:var(--mute);font-size:15px}
 .ranks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ranks li{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 12px}
-.ranks li.me{border-color:var(--sun);background:light-dark(#fff8dc,#3a3313)}
+.ranks li.me{border-color:var(--sun);background:#fff8dc}
 .ranks .no{font-family:Jua;font-size:24px;width:1.6em;text-align:center;color:var(--mute)}.ranks li:nth-child(-n+3) .no{color:var(--coral)}
 .ranks b{flex:1;font-family:Jua;font-weight:400;font-size:20px}.ranks em{font-style:normal;font-family:Jua;font-size:20px;white-space:nowrap}
 .gainrow{display:flex;justify-content:center;align-items:center;gap:10px}.gain{font-family:Jua;font-size:26px;color:var(--coral);margin:0}
@@ -201,6 +216,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .expl{display:grid;gap:4px;justify-items:center;text-align:center}.expl .mpic{margin:4px auto}.expl p{margin:2px 0}.eq{font-family:Jua;font-size:22px}
 table.mt.fstep td{border:0;font-family:Jua;font-size:24px;padding:2px 8px}table.mt.fstep .hole{border:3px dashed var(--coral)}table.mt.fstep{background:transparent}
 .mgh{margin:18px 0 8px;font-size:22px}.mgh:first-child{margin-top:4px}
+.qask{display:block;margin-top:10px;color:var(--lake)}.eqhint{display:block;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-family:Jua;font-size:22px;text-align:center}.eqhint::before{content:'세운 식: ';color:var(--mute);font-size:16px}
+.sol{display:block;width:100%;box-sizing:border-box;text-align:start;background:#fffdf3;border:2px dashed #f2d27a;border-radius:14px;padding:10px 14px}.sol p{margin:4px 0}.solh{font-family:Jua;color:#b07d00}.sola{font-family:Jua;font-size:20px;color:var(--ok)}
 .mq.long{font-size:clamp(20px,4.6vw,24px);text-align:start;line-height:1.5;font-family:inherit;font-weight:700}
 .mpic.bk{width:190px}.mpic.gr{width:100%;max-width:430px}.mpic.ln{width:240px}.mpic.blk{max-width:100%}
 .cl{display:grid;justify-items:center;gap:2px;font-family:Jua;color:var(--mute)}.cl .mpic.clk{width:140px}
@@ -273,7 +290,7 @@ table.mt.grid th{white-space:nowrap;font-size:15px;padding:4px 6px}table.mt.grid
 @media(max-width:720px){.lake .wrap{grid-template-columns:minmax(0,1fr)}.hello p{display:none}}
 @media(max-width:520px){.top .brand{display:none}.top .coin{margin-inline-start:0}.top .tog,.top .home{padding:0 10px;font-size:14px}.stats{gap:8px}.stat{padding:10px}.cbar{grid-template-columns:6.5em minmax(0,1fr) 3.4em}.opts{grid-template-columns:minmax(0,1fr)}.card3d{min-height:430px}.fcnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header class="top"><button class="brand" data-act="home">우리말 낱말 탐험</button><span class="coin" aria-label="별사탕">별사탕 <b id="coins">0</b></span><button class="tog" data-act="eng" aria-pressed="true" aria-label="영어 함께 보기">영어 보기</button><button class="home" data-act="home" hidden>← 돌아가기</button></header>
+<header class="top"><button class="brand" data-act="home">우리말 낱말 탐험</button><span class="coin" aria-label="별사탕">별사탕 <b id="coins">0</b></span><button class="tog" data-act="eng" aria-pressed="true" aria-label="영어 함께 보기">영어 보기</button><button class="whob" data-act="who" aria-label="공부할 친구 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg><span id="whoN"></span></button><button class="home" data-act="home" hidden>← 돌아가기</button></header>
 <nav class="tabs" id="tabs" aria-label="메뉴">
 <button data-act="tab" data-t="pet"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="8" ry="8.5"/><circle cx="9.3" cy="11.5" r="1.1" class="f"/><circle cx="14.7" cy="11.5" r="1.1" class="f"/><path d="M10 15q2 1.6 4 0"/></svg>말랑이</button>
 <button data-act="tab" data-t="quest"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg>퀘스트</button>
@@ -284,7 +301,7 @@ table.mt.grid th{white-space:nowrap;font-size:15px;padding:4px 6px}table.mt.grid
 <main id="app"><div class="band">낱말 보물을 준비하고 있어요…</div></main>
 <script>
 {
-const CATS={snd:{n:'소리 흉내말',c:'#ff8a5b'},look:{n:'모양 흉내말',c:'#f2b400'},move:{n:'움직임 흉내말',c:'#3fa9dc'},mind:{n:'마음·기분',c:'#e0679f'},nat:{n:'자연·날씨',c:'#25a98f'},etc:{n:'알쏭달쏭 낱말',c:'#8a76e0'},idiom:{n:'관용어',c:'#d4613a'}};
+const CATS={snd:{n:'소리 흉내말',c:'#ff8a5b'},look:{n:'모양 흉내말',c:'#f2b400'},move:{n:'움직임 흉내말',c:'#3fa9dc'},mind:{n:'마음·기분',c:'#e0679f'},nat:{n:'자연·날씨',c:'#25a98f'},etc:{n:'알쏭달쏭 낱말',c:'#8a76e0'},idiom:{n:'관용어',c:'#d4613a'},study:{n:'교과서 낱말',c:'#4f7fd9'},spell:{n:'헷갈리는 말',c:'#c9508a'},prov:{n:'속담',c:'#6f9a2b'}};
 // [낱말, 주제, 뜻, 예문({ }=빈칸), 영어(짧게|풀이), 영어 예문, 알아 두기]
 const RAW=[
 ['바스락','snd','마른 잎이나 종이를 밟거나 만질 때 나는 가벼운 소리','가을 숲길을 걸으니 낙엽이 {바스락} 소리를 냈어요.','rustle|the light, crunchy sound of dry leaves or paper','Dry leaves rustled under my feet.'],
@@ -638,7 +655,88 @@ const IDIOMS=[
 ['하늘을 찌르다','idiom','기세가 아주 높다','운동회 날 우리 반 응원 소리가 {하늘을 찌르}는 듯했어요.','sky-high|very strong and powerful','On sports day, our class’s cheering was sky-high.','','이긴 팀은 기쁨이 {하늘을 찌르}고 있었어요.','The winning team’s joy was sky-high.']
 ];
 
-const ALL=RAW.map(a=>{const e=EX2[a[0]]||['',''];return[...a.slice(0,6),a[6]||'',e[0],e[1]]}).concat(MORE,IDIOMS);
+const STUDY=[
+['짐작하다','study','형편이나 사정을 어림잡아 헤아리다','발자국 크기를 보고 큰 개가 지나갔다고 {짐작}했어요.','guess|thinking something is probably true from clues','From the size of the footprints, I guessed a big dog had walked by.','‘추측하다’와 비슷한 말이에요.','친구 표정을 보니 시험을 잘 봤다고 {짐작}할 수 있었어요.','From my friend’s face, I could guess the test went well.'],
+['헤아리다','study','남의 마음이나 사정을 살펴 짐작하다','친구가 왜 속상한지 마음을 {헤아리}려고 애썼어요.','understand someone’s feelings|thinking carefully about how someone feels','I tried hard to understand why my friend was upset.','수를 하나하나 세는 것도 ‘헤아리다’라고 해요.','엄마는 내 마음을 잘 {헤아리}세요.','Mom always understands how I feel.'],
+['머뭇거리다','study','말이나 행동을 선뜻 하지 못하고 자꾸 망설이다','발표할 차례가 되자 입을 열지 못하고 {머뭇거리}기만 했어요.','hesitate|stopping because you are not sure','When it was my turn to speak, I hesitated and couldn’t start.','','그네를 타려던 동생이 줄이 길어서 {머뭇거리}다가 돌아왔어요.','My little brother hesitated at the long line for the swing and came back.'],
+['비로소','study','어떤 일이 있고 나서야 처음으로','열 번이나 연습하고 나서야 {비로소} 줄넘기 이단 뛰기를 했어요.','only then, finally|at last, after something happened','Only after practicing ten times could I finally do a double jump.','‘마침내’와 비슷하지만, ‘그때서야 처음으로’라는 느낌이 있어요.','안경을 쓰고 나서야 칠판 글씨가 {비로소} 잘 보였어요.','Only after putting on glasses could I see the board clearly.'],
+['가까스로','study','애를 써서 겨우','버스 문이 닫히기 전에 {가까스로} 탔어요.','barely, just in time|with a lot of effort, only just','I barely got on before the bus doors closed.','','넘어질 뻔했지만 {가까스로} 균형을 잡았어요.','I almost fell, but I just managed to keep my balance.'],
+['하마터면','study','조금만 잘못했더라면 (위험한 일이 일어날 뻔했을 때)','{하마터면} 계단에서 넘어질 뻔했어요.','almost (something bad)|nearly, if not careful','I almost fell down the stairs.','뒤에 ‘~할 뻔했다’가 함께 와요.','{하마터면} 준비물을 놓고 갈 뻔했어요.','I almost left my school supplies behind.'],
+['도리어','study','기대하거나 생각한 것과 반대로','도와주려다가 {도리어} 일을 더 망쳤어요.','instead, on the contrary|the opposite of what you expected','I tried to help, but instead I made things worse.','‘오히려’와 같은 뜻이에요.','잘못한 동생이 {도리어} 큰소리를 쳤어요.','My brother did wrong, but instead he shouted at me.'],
+['섣불리','study','솜씨가 서투르고 어설프게, 잘 생각하지 않고','모르는 버섯은 {섣불리} 먹으면 안 돼요.','carelessly, hastily|doing something without thinking enough','You must not eat unknown mushrooms carelessly.','','잘 모르면서 {섣불리} 대답했다가 틀렸어요.','I answered hastily without knowing and got it wrong.'],
+['고스란히','study','조금도 축나거나 변하지 않고 그대로','동생이 내 사탕을 {고스란히} 남겨 두었어요.','all, untouched|exactly as it was, nothing missing','My sister left all my candy untouched.','','여행 사진 속에 즐거운 추억이 {고스란히} 담겨 있어요.','All our happy memories are kept in the trip photos.'],
+['쩔쩔매다','study','어떻게 해야 할지 몰라 몹시 당황하며 헤매다','길을 잃은 아이가 어쩔 줄 몰라 {쩔쩔매}고 있었어요.','be at a loss|not knowing what to do','A lost child was at a loss, not knowing what to do.','','어려운 문제 앞에서 모두 {쩔쩔매}고 말았어요.','Everyone was stuck in front of the hard problem.'],
+['너그럽다','study','마음이 넓고 생각이 깊다','할아버지는 마음이 {너그럽}게 실수를 용서해 주셨어요.','generous, forgiving|kind and not easily angry','Grandpa kindly forgave my mistake.','','{너그럽}게 이해해 주는 친구가 좋아요.','I like friends who are understanding and kind.'],
+['대견하다','study','흐뭇하고 자랑스럽다 (어른이 아이를 칭찬할 때 많이 써요)','할머니는 혼자 신발 끈을 묶은 내가 {대견}하다고 하셨어요.','proud of (someone younger)|feeling proud of someone’s growth','Grandma said she was proud that I tied my shoes by myself.','','받아쓰기 100점을 받아 오니 아빠가 {대견}해하셨어요.','Dad was proud when I got 100 on my spelling test.'],
+['억울하다','study','잘못한 것이 없는데 꾸중을 듣거나 손해를 봐서 속상하다','동생이 깬 컵인데 내가 혼나서 {억울}했어요.','feel it’s unfair|upset because you are blamed wrongly','My brother broke the cup, but I got scolded. It felt so unfair.','','{억울}한 일이 있으면 차분하게 말해 보세요.','If something unfair happens, try to explain calmly.'],
+['당황하다','study','놀라거나 급해서 어찌할 줄을 모르다','갑자기 이름이 불려서 {당황}했어요.','flustered, panicked|surprised and not sure what to do','I was flustered when my name was suddenly called.','','공책을 안 가져온 걸 알고 {당황}했어요.','I panicked when I realized I didn’t bring my notebook.'],
+['감탄하다','study','마음 깊이 느끼어 크게 칭찬하다','불꽃놀이를 보며 모두 "와!" 하고 {감탄}했어요.','be amazed|admiring something with a big “wow”','Everyone said “Wow!” and was amazed by the fireworks.','','친구의 그림 솜씨에 {감탄}했어요.','I was amazed by my friend’s drawing skills.'],
+['다짐하다','study','마음이나 뜻을 굳게 정하다','내일부터 일찍 일어나겠다고 {다짐}했어요.','promise oneself|deciding firmly to do something','I promised myself to wake up early from tomorrow.','','새해에는 책을 많이 읽겠다고 {다짐}했어요.','I made a resolution to read lots of books this year.'],
+['실천하다','study','생각한 것을 실제로 행동으로 옮기다','분리배출을 집에서도 {실천}하기로 했어요.','put into practice|actually doing what you planned','We decided to practice recycling at home too.','','계획만 세우지 말고 {실천}해 보아요.','Don’t just make plans. Put them into action!'],
+['관찰하다','study','사물이나 현상을 주의하여 자세히 살펴보다','돋보기로 개미를 {관찰}했어요.','observe|looking closely and carefully','I observed ants with a magnifying glass.','과학 시간에 자주 쓰는 말이에요.','강낭콩이 자라는 모습을 날마다 {관찰}했어요.','I observed the bean plant growing every day.'],
+['비교하다','study','둘 이상의 것을 견주어 같은 점과 다른 점을 살피다','두 연필의 길이를 {비교}해 보았어요.','compare|looking at how things are alike or different','I compared the lengths of the two pencils.','','개구리와 두꺼비를 {비교}하는 글을 썼어요.','I wrote about how frogs and toads are different.'],
+['배려하다','study','도와주거나 보살펴 주려고 마음을 쓰다','친구를 {배려}해서 우산을 같이 썼어요.','be considerate|caring about others’ feelings and needs','I shared my umbrella to be considerate of my friend.','','버스에서 할머니께 자리를 양보하는 것도 {배려}하는 마음이에요.','Giving your seat to a grandma on the bus is being considerate.'],
+['협동하다','study','서로 마음과 힘을 하나로 합하다','모둠 친구들과 {협동}해서 커다란 그림을 완성했어요.','cooperate, team up|working together as a team','My group cooperated and finished a huge picture.','','줄다리기는 모두가 {협동}해야 이길 수 있어요.','In tug-of-war, everyone must work together to win.'],
+['까닭','study','어떤 일이 생기게 된 이유','늦은 {까닭}을 솔직하게 말씀드렸어요.','reason|why something happened','I honestly told the reason I was late.','국어 시간에 ‘까닭을 들어 말하기’를 배워요.','꽃이 시든 {까닭}은 물을 안 줘서예요.','The reason the flower wilted is that it wasn’t watered.'],
+['어림하다','study','대강 짐작으로 헤아리다','교실 길이가 약 8 m쯤 될 거라고 {어림}했어요.','estimate|guessing an amount roughly','I estimated the classroom is about 8 meters long.','수학 시간에도 나와요. ‘어림’한 다음 직접 재 보면 재미있어요.','사탕이 몇 개인지 눈으로 {어림}해 보았어요.','I estimated how many candies there were by looking.'],
+['정성','study','온갖 힘을 다하려는 참되고 성실한 마음','할머니 생신 카드를 {정성}을 다해 만들었어요.','heart and care|great care and effort','I made Grandma’s birthday card with all my heart.','','{정성}이 담긴 선물이 가장 좋아요.','A gift made with care is the best.'],
+['끈기','study','쉽게 그만두지 않고 끝까지 버티는 힘','{끈기} 있게 연습해서 두발자전거를 탈 수 있게 되었어요.','perseverance, grit|not giving up','With grit and practice, I learned to ride a two-wheeler.','','퍼즐을 {끈기} 있게 맞춰서 결국 완성했어요.','I kept going and finally finished the puzzle.'],
+['아담하다','study','적당히 자그마하고 보기 좋다','시골 할머니 댁은 작고 {아담}해요.','small and cozy|nicely small and pretty','Grandma’s house in the countryside is small and cozy.','','마당에 {아담}한 꽃밭이 있어요.','There is a small, pretty flower garden in the yard.'],
+['북적이다','study','많은 사람이 한곳에 모여 수선스럽게 움직이다','놀이공원은 사람들로 {북적이}고 있었어요.','be crowded|full of busy people','The amusement park was crowded with people.','‘북적거리다, 북적북적하다’와 같은 뜻이에요.','명절 전날 시장은 사람들로 {북적이}고 있어요.','The market is crowded with people getting ready for the holiday.'],
+['수줍다','study','부끄러워 어려워하는 태도가 있다','전학 온 친구는 {수줍}게 웃으며 인사했어요.','shy|feeling a little embarrassed with others','The new student smiled shyly and said hello.','','동생은 {수줍}어서 엄마 뒤에 숨었어요.','My little brother was shy and hid behind Mom.'],
+['뜻밖','study','생각지도 못한 것','{뜻밖}의 선물을 받아서 깜짝 놀랐어요.','unexpected|something you never thought would happen','I was surprised to get an unexpected present.','','운동장에서 {뜻밖}에 옛 친구를 만났어요.','I unexpectedly met an old friend on the playground.'],
+['알뜰하다','study','돈이나 물건을 아껴 쓰고 살림을 잘하다','용돈을 {알뜰}하게 모아서 책을 샀어요.','thrifty|careful with money and things','I saved my allowance carefully and bought a book.','','엄마는 {알뜰}하게 장을 보세요.','Mom shops thriftily.'],
+['꼼꼼하다','study','빈틈이 없이 차분하고 자세하다','시험지를 다 풀고 {꼼꼼}하게 다시 확인했어요.','careful, thorough|checking every little detail','After the test, I checked my answers carefully.','','{꼼꼼}한 짝꿍은 준비물을 빠뜨리는 법이 없어요.','My careful desk partner never forgets supplies.'],
+['덤벙대다','study','침착하지 못하고 함부로 서두르다','{덤벙대}다가 물컵을 엎질렀어요.','be careless and rushed|hurrying and making mistakes','I rushed around carelessly and spilled my water.','‘꼼꼼하다’와 반대되는 느낌이에요.','{덤벙대}지 말고 천천히 읽어 보자.','Don’t rush. Read it slowly.'],
+['느긋하다','study','마음에 흡족하여 여유가 있다, 서두르지 않다','주말 아침에는 {느긋}하게 아침을 먹어요.','relaxed, unhurried|calm with no need to hurry','On weekend mornings, we eat breakfast slowly and relaxed.','','시간이 넉넉해서 {느긋}하게 걸었어요.','We had plenty of time, so we walked leisurely.'],
+['애쓰다','study','마음과 힘을 다하여 무엇을 이루려고 힘쓰다','동생은 혼자 단추를 채우려고 {애쓰}고 있었어요.','try hard|putting in lots of effort','My little sister tried hard to button her shirt by herself.','','모두 {애쓰}신 덕분에 행사가 잘 끝났어요.','Thanks to everyone’s hard work, the event went well.'],
+['뉘우치다','study','스스로 잘못을 깨닫고 마음속으로 반성하다','친구를 놀린 일을 {뉘우치}고 사과했어요.','feel sorry, regret|realizing you were wrong','I felt sorry for teasing my friend and apologized.','','진심으로 {뉘우치}면 다시는 그러지 않게 돼요.','If you truly regret it, you won’t do it again.']
+];
+const SPELL=[
+['맞히다','spell','문제에 대한 답을 틀리지 않게 하다, 목표에 맞게 하다','퀴즈 정답을 다 {맞히}면 선물을 받아요.','get right, hit|answer correctly or hit a target','If you get all the quiz answers right, you get a prize.','‘맞추다’는 둘을 서로 대어 보는 것(퍼즐 맞추기, 답을 맞추어 보기)이에요.','과녁을 한 번에 {맞히}다니 정말 대단해!.','You hit the target on the first try? Amazing!'],
+['맞추다','spell','둘 이상을 서로 꼭 맞게 대어 붙이거나 비교하다','조각을 하나하나 {맞추}어 퍼즐을 완성했어요.','fit together, match|put pieces together or compare','I fit the pieces together and finished the puzzle.','정답은 ‘맞히는’ 것이고, 친구와 답을 ‘맞추어’ 보는 거예요.','짝꿍과 답을 {맞추}어 보았어요.','My partner and I compared our answers.'],
+['가르치다','spell','지식이나 기술을 알게 하다','언니가 나에게 줄넘기를 {가르치}기로 했어요.','teach|helping someone learn','My sister decided to teach me how to jump rope.','손가락으로 방향을 짚는 건 ‘가리키다’예요.','선생님은 우리에게 구구단을 {가르치}세요.','Our teacher teaches us times tables.'],
+['가리키다','spell','손가락 등으로 어떤 방향이나 대상을 집어서 보이다','동생이 손가락으로 무지개를 {가리키}며 소리쳤어요.','point at|showing direction with a finger','My little brother pointed at the rainbow.','지식을 알려 주는 건 ‘가르치다’예요.','시계바늘이 3시를 {가리키}고 있어요.','The clock hands point to three o’clock.'],
+['잃어버리다','spell','가졌던 물건을 흘리거나 놓쳐서 없어지다','놀이터에서 장갑 한 짝을 {잃어버리}고 말았어요.','lose (a thing)|something you had is gone','I lost one of my gloves at the playground.','머릿속에서 기억이 사라지는 건 ‘잊어버리다’예요.','지갑을 {잃어버리}면 경찰서에 가서 물어보세요.','If you lose your wallet, ask at the police station.'],
+['잊어버리다','spell','알았던 것을 기억하지 못하게 되다','숙제가 있다는 것을 깜빡 {잊어버리}고 말았어요.','forget|not remembering something','I totally forgot that I had homework.','물건이 없어지는 건 ‘잃어버리다’예요.','친구 전화번호를 {잊어버리}지 않게 적어 두었어요.','I wrote down my friend’s number so I wouldn’t forget it.'],
+['다르다','spell','비교가 되는 두 대상이 서로 같지 아니하다','쌍둥이지만 좋아하는 색깔이 서로 {다르}답니다.','different|not the same','We are twins, but our favorite colors are different.','셈이나 답이 맞지 않는 건 ‘틀리다’예요. ‘나와 생각이 틀려’가 아니라 ‘달라’가 맞아요.','사람마다 생각이 {다르}니까 잘 들어 봐요.','Everyone thinks differently, so listen well.'],
+['틀리다','spell','셈이나 사실 등이 그르게 되거나 어긋나다','받아쓰기에서 두 문제를 {틀리}고 말았어요.','be wrong|not correct','I got two wrong on my spelling test.','같지 않은 건 ‘다르다’예요.','계산이 {틀리}지 않았는지 다시 봐요.','Check again to see if your calculation is wrong.'],
+['낫다','spell','병이나 상처가 없어지다, 보다 더 좋다','감기가 다 {낫}고 나서 학교에 갔어요.','get better, be better|heal or be better than','I went to school after my cold got better.','아기나 알을 몸 밖으로 내놓는 건 ‘낳다’, 높이가 작은 건 ‘낮다’예요.','이 방법이 저 방법보다 {낫}겠어요.','This way seems better than that way.'],
+['낳다','spell','배 속의 아이나 알을 몸 밖으로 내놓다','암탉이 달걀을 {낳}았어요.','lay, give birth|bring a baby or egg into the world','The hen laid an egg.','병이 사라지는 건 ‘낫다’예요.','우리 집 강아지가 새끼를 세 마리 {낳}았어요.','Our dog had three puppies.'],
+['작다','spell','길이, 넓이, 크기 등이 보통보다 덜하다','작년에 입던 옷이 몸에 {작}아졌어요.','small|little in size','The clothes I wore last year became small for me.','수나 양이 모자란 건 ‘적다’예요. ‘사탕이 작다’는 크기, ‘사탕이 적다’는 개수예요.','개미는 몸집이 아주 {작}아요.','Ants are very small.'],
+['적다','spell','수효나 분량이 일정한 기준에 미치지 못하다','오늘은 숙제가 {적}어서 금방 끝냈어요.','few, little|not many or not much','I had little homework today, so I finished quickly.','크기가 덜한 건 ‘작다’예요.','우리 반은 여자보다 남자가 {적}어요.','In our class, there are fewer boys than girls.'],
+['붙이다','spell','맞닿아 떨어지지 않게 하다','공책에 칭찬 붙임딱지를 {붙이}고 뿌듯했어요.','stick, attach|make something stay on','I stuck a praise sticker in my notebook and felt proud.','편지나 물건을 보내는 건 ‘부치다’예요.','게시판에 그림을 {붙이}는 걸 도와드렸어요.','I helped put the drawing up on the board.'],
+['부치다','spell','편지나 물건을 일정한 수단을 써서 상대에게로 보내다','할머니께 편지를 {부치}러 우체국에 갔어요.','send (by mail)|post a letter or package','I went to the post office to send a letter to Grandma.','딱 달라붙게 하는 건 ‘붙이다’예요. 전을 ‘부치다’도 같은 글자예요.','택배로 선물을 {부치}기로 했어요.','We decided to send the present by delivery.'],
+['너머','spell','높이나 경계로 가로막은 것의 저쪽','산 {너머}에 할머니 댁이 있어요.','over there, beyond|the other side of something','Grandma’s house is beyond the mountain.','동작을 나타낼 때는 ‘넘어’를 써요. (담을 넘어 가다)','창문 {너머}로 눈이 내리는 게 보여요.','I can see snow falling through the window.'],
+['반드시','spell','틀림없이 꼭','밥 먹기 전에는 {반드시} 손을 씻어요.','surely, must|always, without fail','You must wash your hands before eating.','비뚤어지지 않고 바른 건 ‘반듯이’예요.','약속은 {반드시} 지켜야 해요.','You must always keep your promises.'],
+['반듯이','spell','비뚤어지거나 기울거나 굽지 않고 바르게','자세를 {반듯이} 하고 앉아요.','straight|not crooked or bent','Sit up straight.','‘꼭’이라는 뜻은 ‘반드시’예요.','이불을 {반듯이} 개어 놓았어요.','I folded the blanket neatly.'],
+['바치다','spell','윗사람에게 정중하게 드리다, 몸과 마음을 내놓다','나라를 위해 목숨을 {바치}신 분들을 기억해요.','give, dedicate|offer something precious','We remember those who gave their lives for our country.','아래에서 위로 괴는 건 ‘받치다’, 우산을 펴 드는 것도 ‘받치다’예요.','어머니께 꽃을 {바치}며 감사 인사를 드렸어요.','I gave flowers to my mother and thanked her.'],
+['받치다','spell','물건의 밑이나 옆을 다른 물건으로 괴다, 우산을 펴 들다','쟁반으로 컵을 {받치}고 조심조심 걸어요.','hold up, support|putting something under to hold it','I carry the cup carefully, holding it on a tray.','‘바치다’는 정성껏 드리는 거예요.','비가 와서 우산을 {받치}고 걸었어요.','It rained, so I walked holding up an umbrella.'],
+['세다','spell','사물의 수를 헤아리다, 힘이 많다','사탕이 몇 개인지 하나씩 {세}어 보았어요.','count, strong|find how many, or have lots of power','I counted the candies one by one.','머리카락이 하얗게 되는 것도 ‘세다’예요. ‘새다’는 물이나 빛이 틈으로 빠져나가는 거예요.','우리 형은 팔씨름 힘이 {세}요.','My brother is strong at arm wrestling.'],
+['새다','spell','틈이나 구멍으로 물, 공기, 빛이 조금씩 빠져나가다','물통에 구멍이 나서 물이 {새}요.','leak|liquid or air slowly coming out','There is a hole in the water bottle, so water is leaking.','수를 헤아리는 건 ‘세다’예요.','타이어에서 바람이 {새}고 있어요.','Air is leaking from the tire.'],
+['며칠','spell','몇 날, 그달의 몇째 되는 날','오늘이 {며칠}인지 달력을 봤어요.','what date, a few days|which day of the month','I checked the calendar to see what date it is.','‘몇 일’이라고 쓰지 않아요. 언제나 ‘며칠’이 맞아요!','감기가 {며칠} 동안 낫지 않았어요.','My cold didn’t go away for a few days.'],
+['왠지','spell','왜인지 모르게','오늘은 {왠지} 좋은 일이 생길 것 같아요.','somehow|for some reason you don’t know','Somehow I feel something good will happen today.','‘왠지’ = ‘왜인지’. ‘웬’은 ‘어찌 된, 어떤’이라는 뜻이에요(웬일, 웬 떡).','{왠지} 마음이 두근두근해요.','Somehow my heart is pounding.'],
+['웬일','spell','어찌 된 일, 의외의 일','늦잠꾸러기 동생이 일찍 일어나다니 {웬일}이야?','what’s going on|how surprising, why is this happening','My sleepyhead brother woke up early? What’s going on?','‘왠일’이라고 쓰지 않아요.','{웬일}로 오늘은 숙제를 먼저 했네?','Wow, how come you did your homework first today?']
+];
+const PROV=[
+['티끌 모아 태산','prov','아주 작은 것이라도 모이고 모이면 나중에 큰 덩어리가 됨','하루에 백 원씩 모았더니 만 원이 되었어요. {티끌 모아 태산}이에요.','Every little bit helps.|little things add up to big things','I saved 100 won a day and it became 10,000 won. Every little bit helps!','‘티끌’은 아주 작은 먼지, ‘태산’은 아주 큰 산이에요.','책을 하루 한 쪽씩 읽어도 {티끌 모아 태산}이야.','Even reading one page a day adds up. Every little bit helps.'],
+['소 잃고 외양간 고친다','prov','일이 이미 잘못된 뒤에야 손을 써도 소용이 없음','비가 다 온 뒤에야 우산을 사다니, {소 잃고 외양간 고친}다더니!','lock the barn after the horse is gone|fixing things too late','Buying an umbrella after the rain stopped? That’s fixing things too late!','‘외양간’은 소를 기르는 곳이에요. 미리미리 준비하자는 뜻이에요.','시험이 끝나고 공부하는 건 {소 잃고 외양간 고친}다는 말과 같아요.','Studying after the test is like fixing things too late.'],
+['가는 말이 고와야 오는 말이 곱다','prov','내가 남에게 좋게 해야 남도 나에게 좋게 함','친구에게 다정하게 말하면 친구도 다정해져요. {가는 말이 고와야 오는 말이 곱}지요.','Kind words get kind words back.|be nice, and others will be nice to you','If you speak kindly to friends, they’ll be kind too. Kind words get kind words back.','','동생에게 짜증 내지 말자. {가는 말이 고와야 오는 말이 곱}대.','Let’s not be grumpy with our little brother. Kind words get kind words back.'],
+['낮말은 새가 듣고 밤말은 쥐가 듣는다','prov','아무도 안 듣는 데서라도 말을 조심해야 함','비밀이라고 했는데 다 알게 됐어요. {낮말은 새가 듣고 밤말은 쥐가 듣는}다더니!','Walls have ears.|someone may always be listening','It was a secret, but everyone found out. Walls have ears!','','친구 흉을 보면 안 돼. {낮말은 새가 듣고 밤말은 쥐가 듣는}대.','Don’t talk badly about friends. Walls have ears.'],
+['원숭이도 나무에서 떨어진다','prov','아무리 잘하는 사람도 가끔 실수할 때가 있음','수학 박사인 형도 문제를 틀렸어요. {원숭이도 나무에서 떨어진}다니까요.','Even monkeys fall from trees.|even experts make mistakes','My brother, a math whiz, got a problem wrong. Even monkeys fall from trees.','실수한 친구를 위로할 때 쓰면 좋아요.','괜찮아, {원숭이도 나무에서 떨어진}대.','It’s okay. Even experts make mistakes.'],
+['백지장도 맞들면 낫다','prov','쉬운 일이라도 서로 힘을 합하면 훨씬 쉬움','둘이 같이 책상을 옮기니 금방 끝났어요. {백지장도 맞들면 낫}다더니!','Many hands make light work.|helping each other makes things easier','We moved the desk together and finished quickly. Many hands make light work!','‘백지장’은 하얀 종이 한 장이에요.','청소도 같이 하자. {백지장도 맞들면 낫}잖아.','Let’s clean together. Many hands make light work.'],
+ ['세 살 버릇 여든까지 간다','prov','어릴 때 든 버릇은 늙어서도 고치기 어려움','{세 살 버릇 여든까지 간}다니까 지금부터 바른 자세로 앉아요.','Old habits die hard.|habits from childhood stay for life','Old habits die hard, so let’s sit up straight from now on.','','손톱을 깨무는 버릇은 빨리 고쳐야 해. {세 살 버릇 여든까지 간}대.','You should stop biting your nails soon. Old habits die hard.'],
+['우물 안 개구리','prov','넓은 세상을 알지 못하고 자기만 잘난 줄 아는 사람','여러 나라 이야기를 읽으며 {우물 안 개구리}가 되지 않기로 했어요.','a frog in a well|someone who doesn’t know the wide world','I read stories from many countries so I won’t be a frog in a well.','','우리 동네만 알면 {우물 안 개구리}야. 여행을 떠나 보자!','If you only know our town, you’re a frog in a well. Let’s travel!'],
+['누워서 떡 먹기','prov','하기가 매우 쉬운 것','두 자리 수 덧셈은 이제 {누워서 떡 먹기}예요.','a piece of cake|very, very easy','Adding two-digit numbers is a piece of cake now.','','종이비행기 접기는 {누워서 떡 먹기}지!','Folding a paper airplane is a piece of cake!'],
+['빈 수레가 요란하다','prov','실력이 없는 사람이 오히려 더 떠들어 댐','큰소리만 치더니 꼴찌를 했어요. {빈 수레가 요란}하다더니!','Empty cans make the most noise.|people who brag often know little','He bragged a lot and came in last. Empty cans make the most noise!','','자랑만 하지 말고 실력을 보여 줘. {빈 수레가 요란}하대.','Don’t just brag. Show your skills. Empty cans make the most noise.'],
+['등잔 밑이 어둡다','prov','가까이 있는 것을 오히려 잘 모름','안경을 한참 찾았는데 머리 위에 있었어요. {등잔 밑이 어둡}다더니!','can’t see what’s under your nose|missing what is very close','I looked for my glasses forever, and they were on my head!','‘등잔’은 옛날에 불을 켜던 그릇이에요. 바로 밑은 그림자 때문에 어두워요.','지우개가 바로 필통 옆에 있었네. {등잔 밑이 어둡}구나.','The eraser was right next to my pencil case. It was under my nose.'],
+['발 없는 말이 천 리 간다','prov','말은 순식간에 멀리 퍼지므로 말을 조심해야 함','내 비밀이 하루 만에 온 학교에 퍼졌어요. {발 없는 말이 천 리 간}다더니!','Word travels fast.|what you say spreads quickly','My secret spread to the whole school in one day. Word travels fast!','','소문은 조심해야 해. {발 없는 말이 천 리 간}대.','Be careful with rumors. Word travels fast.'],
+['고래 싸움에 새우 등 터진다','prov','강한 사람들끼리 싸우는데 약한 사람이 피해를 입음','형들끼리 다투는 바람에 내 장난감이 부서졌어요. {고래 싸움에 새우 등 터진}다더니!','caught in the middle|the little one gets hurt when big ones fight','My toy broke because my big brothers were fighting. I got caught in the middle!','','언니들이 싸워서 나까지 혼났어. {고래 싸움에 새우 등 터진}다니까.','My sisters fought and I got scolded too. Caught in the middle!'],
+['천 리 길도 한 걸음부터','prov','무슨 일이든 시작이 중요하고, 작은 것부터 차근차근 해야 함','구구단을 다 외우려면 2단부터 해요. {천 리 길도 한 걸음부터}니까요.','Every journey starts with one step.|start small and keep going','To learn all the times tables, start with the 2s. Every journey starts with one step.','','영어 단어도 하루에 세 개씩! {천 리 길도 한 걸음부터}야.','Three English words a day! Every journey starts with one step.'],
+['쇠뿔도 단김에 빼라','prov','어떤 일을 하려고 마음먹었으면 망설이지 말고 바로 해야 함','{쇠뿔도 단김에 빼라}고, 생각났을 때 바로 일기를 썼어요.','Strike while the iron is hot.|do it right away while you can','Strike while the iron is hot, so I wrote my diary as soon as I thought of it.','','방 청소하기로 했으면 지금 하자. {쇠뿔도 단김에 빼라}잖아.','If you decided to clean your room, do it now. Strike while the iron is hot.']
+];
+
+const ALL=RAW.map(a=>{const e=EX2[a[0]]||['',''];return[...a.slice(0,6),a[6]||'',e[0],e[1]]}).concat(MORE,IDIOMS,STUDY,SPELL,PROV);
 const CORDER=Object.keys(CATS);
 const WORDS=ALL.sort((a,b)=>CORDER.indexOf(a[1])-CORDER.indexOf(b[1])).map((a,i)=>{const[s,x]=a[4].split('|');return{i,id:a[0],w:a[0],cat:a[1],m:a[2],ex:a[3],en:s,enx:x||'',ee:a[5],tip:a[6]||'',ex2:a[7]||'',ee2:a[8]||''}});
 const WMAP=Object.fromEntries(WORDS.map(w=>[w.id,w]));
@@ -652,8 +750,24 @@ const KEY='urimal-tamheom-v1';
 const blankP=()=>({w:{},stars:0,last:'',streak:0,t:0});
 let P=blankP();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.w)P=Object.assign(blankP(),v)}catch(e){}
-let dbDoc=null,saveT=null,tts=null,synced=false;
-function save(){P.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)Promise.resolve().then(()=>dbDoc.set(P)).catch(()=>{})},1500)}
+let dbH=null,dbDoc=null,saveT=null,tts=null,synced=false;
+// ===== 프로필 (한 기기에서 여러 아이가 쓰기) =====
+const PKEY='urimal-profiles';
+let PROF=(()=>{try{const v=JSON.parse(localStorage.getItem(PKEY));if(v&&Array.isArray(v.list)&&v.list.length)return v}catch(e){}return{list:[{id:'p1'}],cur:'p1'}})();
+const pKey=id=>id==='p1'?KEY:KEY+':'+id;
+const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
+const loadP=id=>{try{const v=JSON.parse(localStorage.getItem(pKey(id)));if(v&&v.w)return Object.assign(blankP(),v)}catch(e){}return blankP()};
+function profInfo(id){const p=id===PROF.cur?P:loadP(id);return{id,nick:p.me&&p.me.nick||'',eq:p.eq||{},earned:p.earned||0}}
+function switchProf(id){P.t=Date.now();try{localStorage.setItem(pKey(PROF.cur),JSON.stringify(P))}catch(e){}clearTimeout(saveT);if(dbDoc){const d=dbDoc,p=P;Promise.resolve().then(()=>d.set(p)).catch(()=>{})}dbDoc=null;PROF.cur=id;saveProf();try{sessionStorage.setItem(PKEY+'-ok','1')}catch(e){}P=loadP(id);S.q=null;S.mq=null;S.cs=null;S.fc=null;S.tab='pet';S.sub='ko';S.slot=null;S.view=P.me?'home':'start';S.nickDraft=null;S.nickMsg='';rankList=null;updCoins();if(typeof connectDb==='function')connectDb();render();window.scrollTo(0,0)}
+function addProf(){if(PROF.list.length>=4)return;let n=2;while(PROF.list.some(p=>p.id==='p'+n))n++;PROF.list.push({id:'p'+n});saveProf();switchProf('p'+n)}
+function delProf(id){if(PROF.list.length<2)return;const was=PROF.cur===id;PROF.list=PROF.list.filter(p=>p.id!==id);try{localStorage.removeItem(pKey(id))}catch(e){}S.delAsk=null;if(was){clearTimeout(saveT);dbDoc=null;PROF.cur=PROF.list[0].id;P=loadP(PROF.cur);updCoins();if(typeof connectDb==='function')connectDb()}saveProf();if(PROF.list.length<2)S.pedit=false;render()}
+function whoView(){const L=PROF.list.map(p=>profInfo(p.id));return`<section class="band whoband"><div class="wrap" style="max-width:720px;text-align:center"><h1 class="jua" style="font-size:clamp(30px,7vw,44px);margin:6px 0 4px">누가 공부할까요?</h1><p class="note" style="margin:0 0 18px">내 말랑이를 눌러 주세요</p>
+<div class="profs">${L.map(x=>`<div class="prof"><button class="pcard${x.id===PROF.cur?' cur':''}" data-act="prof" data-id="${x.id}">${charSVG(x.eq,'')}<b>${x.nick?esc(x.nick):'새 친구'}</b><span>${x.nick?`누적 ${x.earned}점`:'별명을 지어 줘요'}</span></button>${S.pedit&&L.length>1?(S.delAsk===x.id?`<button class="btn g pdel yes" data-act="pdelyes" data-id="${x.id}">정말 지울까요? 기록이 모두 사라져요</button>`:`<button class="linkb pdel" data-act="pdel" data-id="${x.id}">지우기</button>`):''}</div>`).join('')}
+${L.length<4?`<div class="prof"><button class="pcard add" data-act="padd"><span class="plus">＋</span><b>친구 추가</b><span>최대 4명</span></button></div>`:''}</div>
+${L.length>1?`<button class="linkb" data-act="pedit" style="margin-top:16px">${S.pedit?'다 했어요':'프로필 관리'}</button>`:''}</div></section>`}
+
+P=loadP(PROF.cur);
+function save(){P.t=Date.now();try{localStorage.setItem(pKey(PROF.cur),JSON.stringify(P))}catch(e){}clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)Promise.resolve().then(()=>dbDoc.set(P)).catch(()=>{})},1500)}
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function touch(){const t=fmt(new Date());if(P.last===t)return;const y=new Date();y.setDate(y.getDate()-1);P.streak=P.last===fmt(y)?P.streak+1:1;P.last=t}
 const lvl=id=>Math.min(3,(P.w[id]||{}).c||0);
@@ -738,7 +852,8 @@ ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 
 <div class="fcnav"><button class="btn g" data-act="fcPrev">← 앞으로</button><button class="btn c" data-act="fcMark" data-ok="0">아직 몰라요</button><button class="btn y" data-act="fcMark" data-ok="1">알아요!</button><button class="btn g" data-act="fcNext">다음 →</button></div>
 ${f.daily&&questState().q1?(questState().D.done?`<div class="fb ok" style="text-align:center"><div class="stamp">오늘의 퀘스트 완료!<small>도장 ${P.stamps||0}개째</small></div><button class="btn y next" data-act="home">처음으로</button></div>`:`<div class="fb ok"><h3>오늘의 새 낱말을 다 봤어요!</h3><p>${questState().q3?"":"이제 오늘의 퀴즈를 풀어 볼까요?"}</p><button class="btn y next" data-act="dquiz">오늘의 퀴즈 풀기</button></div>`):""}<p class="note">‘알아요!’를 누르면 별이 하나 쌓이고, ‘아직 몰라요’는 하나 줄어요. 키보드의 ← → 와 스페이스바도 쓸 수 있어요.</p>
 </div></section>`}
-function mkQ(w,m,k){const isI=w.cat==='idiom';const cands=shuffle(WORDS.filter(o=>o!==w&&(o.cat==='idiom')===isI&&!conf.has(w.id+'|'+o.id)&&stem(o.w)!==stem(w.w)));const same=cands.filter(o=>o.cat===w.cat),other=cands.filter(o=>o.cat!==w.cat);
+const PHR=c=>c==='idiom'||c==='prov';
+function mkQ(w,m,k){const isI=PHR(w.cat);const cands=shuffle(WORDS.filter(o=>o!==w&&PHR(o.cat)===isI&&!conf.has(w.id+'|'+o.id)&&stem(o.w)!==stem(w.w)));const same=cands.filter(o=>o.cat===w.cat),other=cands.filter(o=>o.cat!==w.cat);
 const ds=(isI?same:[...same,...other]).slice(0,3);return{w,m,dir:m==='en'?k%2:0,s:(w.ex2&&Math.random()<.5)?w.ex2:w.ex,opts:shuffle([w,...ds]),pick:-1}}
 function mkQuiz(m){const p=pool();const n=Math.min(10,p.length);
 const pick=shuffle(shuffle(p.slice()).sort((a,b)=>lvl(a.id)-lvl(b.id)).slice(0,n));
@@ -897,7 +1012,7 @@ function startView(){const edit=!!P.me;return`<section class="band start"><div c
 <label class="lbl" for="nick">별명 (진짜 이름 말고 재미있는 별명으로!)</label>
 <div class="row" style="margin-top:6px"><input id="nick" class="search" style="margin:0;flex:1;font-size:22px" maxlength="8" autocomplete="off" value="${esc(S.nickDraft!=null?S.nickDraft:(P.me?P.me.nick:''))}" placeholder="예: 몽글수달"><button class="btn g" data-act="nickIdea">추천 받기</button></div>
 <p class="cmsg" id="nickmsg" style="min-height:1.6em">${S.nickMsg||''}</p>
-<button class="btn y" data-act="nickOk" style="width:100%;min-height:56px;font-size:22px">${edit?'바꾸기':'시작하기!'}</button>
+<button class="btn y" data-act="nickOk" style="width:100%;min-height:56px;font-size:22px">${edit?'바꾸기':'시작하기!'}</button>${!edit&&PROF.list.length>1?`<p style="text-align:center;margin-top:12px"><button class="linkb" data-act="who">← 다른 친구 고르기</button></p>`:''}
 ${edit?'<button class="btn g" data-act="home" style="width:100%;margin-top:8px">그대로 두기</button>':''}
 </div></div></section>`}
 
@@ -912,7 +1027,7 @@ function safeLook(l){const o={};if(l&&typeof l==='object')for(const[s]of SLOTS){
 // 화면: 말랑이 소개(홈), 옷장, 순위
 function petHTML(){const m=me(),L=lvInfo();return`<section class="band pet"><div class="wrap petg">
 <div class="petpic">${charSVG(P.eq,'big')}</div>
-<div><p class="nick"><b>${esc(m.nick)}</b>의 말랑이 · <button class="linkb" data-act="renick">별명 바꾸기</button></p><h2>Lv.${L.lv} ${L.name}</h2><div class="lvbar" aria-label="다음 레벨까지 ${L.left}점"><div style="width:${L.pct}%"></div></div><p class="note" style="margin:4px 0 12px">${L.left?`다음 레벨까지 ${L.left}점 남았어요`:"가장 높은 레벨이에요!"}</p>
+<div><p class="nick"><b>${esc(m.nick)}</b>의 말랑이 · <button class="linkb" data-act="renick">별명 바꾸기</button> · <button class="linkb" data-act="who">친구 바꾸기·추가</button></p><h2>Lv.${L.lv} ${L.name}</h2><div class="lvbar" aria-label="다음 레벨까지 ${L.left}점"><div style="width:${L.pct}%"></div></div><p class="note" style="margin:4px 0 12px">${L.left?`다음 레벨까지 ${L.left}점 남았어요`:"가장 높은 레벨이에요!"}</p>
 <div class="stats2"><div><b>${P.coins||0}</b><span>가진 별사탕</span></div><div><b>${P.earned||0}</b><span>누적 점수</span></div></div>
 <p class="note" style="margin:10px 0 0">퀴즈를 맞히면 별사탕 2개, 오늘의 퀘스트를 깨면 30개, 깜짝 퀴즈는 한 문제에 5개! 별사탕으로 말랑이 옷을 사 입혀요.</p>
 ${(()=>{const q=questState();const n=[q.q1,q.q2,q.q3,q.q4].filter(Boolean).length;return`<button class="qpill${q.D.done?" ok":""}" data-act="tab" data-t="quest"><b>${q.D.done?"오늘의 퀘스트 완료!":"오늘의 퀘스트 "+n+" / 4"}</b><span>${q.D.done?"내일 또 만나요":"눌러서 이어 하기 →"}</span></button>`})()}
@@ -991,7 +1106,8 @@ function numOpts(ans,cands){const set=new Set([ans]);for(const c of shuffle(cand
 // ===== 수학: 교과 과정 맞춤 (2학년 2학기 · 3학년) =====
 const bat=x=>{x=String(x).replace(/<[^>]+>/g,'').trim();const U={g:1,kg:1,m:0,cm:0,mm:0,km:0,L:0,mL:0};const mu=x.match(/(kg|mL|cm|mm|km|g|m|L)$/);if(mu)return U[mu[1]];const c=x[x.length-1];if(/[가-힣]/.test(c)){const b=(c.charCodeAt(0)-0xAC00)%28;return b===0?0:b===8?2:1}if(/\d/.test(c))return '178'.includes(c)?2:'0369'.includes(c)?('9'===c?0:1):0;return 0};
 const jo=(x,p)=>{const b=bat(x);if(p==='로'||p==='으로')return x+(b===1?'으로':'로');const M={은:'는은',는:'는은',이:'가이',가:'가이',을:'를을',를:'를을',과:'와과',와:'와과'}[p];return x+M[b?1:0]};
-const FR=['몽이','콩이','보리','단비','초롱이'];
+const FR=['김종민','문세윤','딘딘','이준','이용진','이기택','원이','리브','미나미','메이','제나'];
+const frj=(a,b,p)=>fr(a,b)+jo(String(a),p).slice(String(a).length);
 const strOpts=(ans,cands)=>{const s=new Set([ans]);for(const c of shuffle(cands.slice()))if(s.size<4&&c!==ans&&c!=null&&c!==''&&!/-|NaN|undefined/.test(String(c)))s.add(c);let k=1;while(s.size<4)s.add(ans+' '.repeat(k++));return shuffle([...s])};
 const u2=(a,ua,b,ub)=>a&&b?`${a} ${ua} ${b} ${ub}`:a?`${a} ${ua}`:`${b} ${ub}`;
 const mcm=(m,c)=>u2(m,'m',c,'cm'),kgg=(k,g)=>u2(k,'kg',g,'g'),lml=(l,m)=>u2(l,'L',m,'mL');
@@ -1031,9 +1147,11 @@ const MT=[
 {id:'shape2',n:'평면도형과 원',sub:'직각, 직사각형, 반지름과 지름',g:3,c:'#5aa64a'},
 {id:'div',n:'나눗셈',sub:'몫과 나머지, 문장제',g:3,c:'#d4613a'},
 {id:'mul',n:'곱셈',sub:'(몇십몇)×(몇), (몇십몇)×(몇십몇)',g:3,c:'#c9508a'},
-{id:'fracdec',n:'분수와 소수',sub:'분수 크기, 0.1, 소수',g:3,c:'#ffb34d'},
+{id:'fracdec',n:'분수',sub:'크기 비교, 가분수와 대분수, □ 찾기',g:3,c:'#ffb34d'},
 {id:'fracof',n:'분수만큼은 얼마?',sub:'묶어 세기, 색칠하기, 누가 더 많이?',g:3,c:'#a87ce8'},
-{id:'measure',n:'들이와 무게',sub:'L와 mL, kg과 g',g:3,c:'#2a7fa8'}];
+{id:'measure',n:'들이와 무게',sub:'L와 mL, kg과 g',g:3,c:'#2a7fa8'},
+{id:'essay2',n:'서술형 문제',sub:'식 세우기 → 답 구하기, 2학년',g:2,c:'#e35d8f'},
+{id:'essay3',n:'서술형 문제',sub:'식 세우기 → 답 구하기, 3학년',g:3,c:'#e35d8f'}];
 const MTB=Object.fromEntries(MT.map(t=>[t.id,t]));
 const mlv=id=>{const c=((P.mt||{})[id]||{}).c||0;return c<4?0:c<10?1:2};
 const LVN=['기본','실력','도전'];
@@ -1162,13 +1280,20 @@ for(let t=0;t<50;t++){const n1=pickOne(FR),n2=pickOne(FR.filter(x=>x!==n1));cons
  return{pic,q:'누가 문제를 더 많이 맞혔을까요?',opts:[n1,n2],ans:big,lab:v=>who(v,30),ex}}
 return GEN.fracof(L)},
 
-fracdec(L){const ty=pickOne([['pic','unit','pic','same'],['dec','dec2','same','unit'],['part','part','dec2','cmpdec']][L]);
-if(ty==='pic'){const d=pickOne([3,4,5,6,8]),k=ri(1,d-1),kind=pickOne(['pie','bar']);const ans=`${k}/${d}`;const o=new Set([ans]);for(const x of shuffle([`${d-k}/${d}`,`${k}/${d+1}`,`${Math.min(k+1,d-1)||1}/${d}`,`${k}/${d+2}`,`1/${d}`]))if(o.size<4)o.add(x);return{pic:fracPic(k,d,kind),q:'색칠한 부분을 분수로 나타내면?',opts:shuffle([...o]),ans,frac:1,ex:`<p>전체를 똑같이 <b>${d}</b>로 나눈 것 중 <b>${k}</b>이에요.</p><p class="eq">${fr(k,d)} (${d}분의 ${k})</p>`}}
-if(ty==='unit'){const[a,b]=shuffle([2,3,4,5,6,8]).slice(0,2).sort((x,y)=>x-y);return{pic:`<div class="pair">${fracPic(1,a,'bar')}${fracPic(1,b,'bar')}</div>`,q:`${'1/'+a}과 ${'1/'+b} 중 더 큰 수는?`,opts:['1/'+a,'1/'+b,`${a}/${b}`,`1/${a+b}`],ans:'1/'+a,frac:1,ex:`<p>단위분수는 <b>분모가 작을수록 커요.</b> 적은 조각으로 나눌수록 한 조각이 크거든요.</p><p class="eq">${fr(1,a)} > ${fr(1,b)}</p>`}}
-if(ty==='same'){const d=ri(5,12),[x,y]=shuffle(Array.from({length:d-1},(_,i)=>i+1)).slice(0,2);const big=Math.max(x,y);return{q:`${x}/${jo(d,'과')} ${y}/${d} 중 더 큰 수는?`,opts:shuffle([`${x}/${d}`,`${y}/${d}`,`${d}/${big}`,`${big}/${d+1}`]),ans:`${big}/${d}`,frac:1,ex:`<p>분모가 같으면 <b>분자가 큰 쪽이 더 커요.</b></p><p class="eq">${fr(big,d)} > ${fr(Math.min(x,y),d)}</p>`}}
-if(ty==='dec'){const k=ri(2,9);if(Math.random()<.5)return{q:`0.1이 ${k}개인 수는?`,opts:strOpts(`0.${k}`,[`${k}`,`0.0${k}`,`${k}.1`,`0.${k+1>9?k-1:k+1}`]),ans:`0.${k}`,ex:`<p>0.1이 ${k}개면 <b>0.${k}</b> (영 점 ${'일이삼사오육칠팔구'[k-1]})예요.</p><p>${fr(k,10)} = 0.${k}</p>`};const c=ri(1,12);return{q:`${c} cm ${k} mm는 몇 cm일까요?`,opts:strOpts(`${c}.${k} cm`,[`${c+k} cm`,`${c}${k} cm`,`${c}.0${k} cm`,`${k}.${c} cm`]),ans:`${c}.${k} cm`,ex:`<p><b>1 mm = 0.1 cm</b>예요. ${k} mm = 0.${k} cm</p><p class="eq">${c} + 0.${k} = <b>${c}.${k} cm</b></p>`}}
-if(ty==='dec2'||ty==='cmpdec'){const a=ri(10,59),b=ri(10,59);if(a===b)return GEN.fracdec(L);const A=(a/10).toFixed(1),B=(b/10).toFixed(1);const big=a>b?A:B;return{q:`${jo(A,'와')} ${B} 중 더 큰 수는?`,opts:shuffle([A,B,(Math.max(a,b)/100).toFixed(2),String(Math.max(a,b))]),ans:big,ex:`<p>먼저 <b>소수점 왼쪽</b>(자연수 부분)을 비교하고, 같으면 소수 첫째 자리를 비교해요.</p><p class="eq">${big} > ${a>b?B:A}</p>`}}
-const d=pickOne([2,3,4,5,6]),g=ri(2,8),n=d*g,k=ri(1,d-1);const ans=g*k;const thing=pickOne(['사탕','구슬','딸기']);return{pic:groups(g,d),q:`${thing} ${n}개의 ${k}/${jo(d,'은')} 몇 개일까요?`,opts:numOpts(ans,[g,n-ans,ans+g,n/k|0]),ans,u:'개',ex:`<p>${n}개를 똑같이 <b>${d}묶음</b>으로 나누면 한 묶음에 ${g}개예요.</p><p class="eq">${fr(k,d)}${jo(k,'은').slice(String(k).length)} ${k}묶음 → ${g} × ${k} = <b>${ans}개</b></p>`}},
+fracdec(L){const mixLab=v=>{const m=String(v).split(' ');if(m.length>1)return`${m[0]}${fr(...m[1].split('/'))}`;return String(v).includes('/')?fr(...String(v).split('/')):String(v)};
+const ty=pickOne([['pic','same','unit','cnt','rest'],['unitbox','order','rest','imp','pic2','cnt'],['imp','imp2','mixcmp','unitbox2','order','word']][L]);
+if(ty==='pic'||ty==='pic2'){const d=pickOne(ty==='pic'?[3,4,5,6,8]:[6,8,9,10,12]),k=ri(1,d-1),kind=pickOne(['pie','bar']);const ask=ty==='pic2'&&Math.random()<.5;const kk=ask?d-k:k;const ans=`${kk}/${d}`;const o=new Set([ans]);for(const x of shuffle([`${d-kk}/${d}`,`${kk}/${d+1}`,`${Math.min(kk+1,d-1)||1}/${d}`,`${kk}/${d+2}`,`${d}/${kk}`]))if(o.size<4&&x!==ans&&!/\/0|^0/.test(x))o.add(x);return{pic:fracPic(k,d,kind),q:ask?'색칠하지 <b>않은</b> 부분을 분수로 나타내면?':'색칠한 부분을 분수로 나타내면?',opts:shuffle([...o]),ans,frac:1,ex:`<p>전체를 똑같이 <b>${d}</b>로 나눈 것 중 ${ask?`색칠하지 않은 것은 ${d} − ${k} = <b>${kk}</b>`:`<b>${k}</b>`}이에요.</p><p class="eq">${fr(kk,d)} (${d}분의 ${kk})</p>`}}
+if(ty==='cnt'){const d=ri(4,12),k=ri(2,d-1);const ans=`${k}/${d}`;return{q:`${frj(1,d,'이')} ${k}개이면 얼마일까요?`,opts:shuffle([ans,`1/${k}`,`${d}/${k}`,`${k}/${d+1}`]),ans,frac:1,ex:`<p>${frj(1,d,'이')} ${k}개 모이면 분자가 ${jo(k,'가')} 돼요.</p><p class="eq"><b>${fr(k,d)}</b></p>`}}
+if(ty==='unit'){const[a,b]=shuffle([2,3,4,5,6,7,8,9]).slice(0,2).sort((x,y)=>x-y);return{pic:`<div class="pair">${fracPic(1,a,'bar')}${fracPic(1,b,'bar')}</div>`,q:`${frj(1,a,'과')} ${fr(1,b)} 중 더 큰 수는?`,opts:['1/'+a,'1/'+b],ans:'1/'+a,frac:1,ex:`<p>단위분수는 <b>분모가 작을수록 커요.</b> 적은 조각으로 나눌수록 한 조각이 크거든요.</p><p class="eq">${fr(1,a)} > ${fr(1,b)}</p>`}}
+if(ty==='same'){const d=ri(5,12),[x,y]=shuffle(Array.from({length:d-1},(_,i)=>i+1)).slice(0,2);const big=Math.max(x,y);return{q:`${frj(x,d,'와')} ${fr(y,d)} 중 더 큰 수는?`,opts:shuffle([`${x}/${d}`,`${y}/${d}`]),ans:`${big}/${d}`,frac:1,ex:`<p>분모가 같으면 <b>분자가 큰 쪽이 더 커요.</b></p><p class="eq">${fr(big,d)} > ${fr(Math.min(x,y),d)}</p>`}}
+if(ty==='rest'){const d=pickOne([6,8,10,12]);let k=ri(2,d-2);if(k*2===d)k++;const nm=pickOne(FR);const ans=`${d-k}/${d}`;return{q:`피자 한 판을 똑같이 ${d}조각으로 나누었어요. ${jo(nm,'가')} ${k}조각을 먹었다면, 남은 피자는 전체의 얼마일까요?`,opts:shuffle([ans,`${k}/${d}`,`${d-k}/${k}`,`${d-k}/${d+k}`]),ans,frac:1,ex:`<p>남은 조각: ${d} − ${k} = ${d-k}조각</p><p class="eq">${d}조각 중 ${d-k}조각 → <b>${fr(d-k,d)}</b></p>`}}
+if(ty==='unitbox'){const n=ri(4,9);const ans=n-2;return{q:`${fr(1,'□')} > ${fr(1,n)} 에서 □ 안에 들어갈 수 있는 수는 모두 몇 개일까요? (□는 1보다 큰 자연수)`,opts:numOpts(ans,[n-1,n,ans+2,9-n>0?9-n:ans+3]),ans,u:'개',ex:`<p>단위분수는 분모가 작을수록 커요. 그래서 □는 ${n}보다 작아야 해요.</p><p class="eq">□ = ${Array.from({length:n-2},(_,i)=>i+2).join(', ')} → <b>${ans}개</b></p>`}}
+if(ty==='unitbox2'){const a=ri(2,4),b=a+ri(3,6);const ans=b-a-1;return{q:`${fr(1,b)} < ${fr(1,'□')} < ${fr(1,a)} 에서 □ 안에 들어갈 수 있는 수는 모두 몇 개일까요?`,opts:numOpts(ans,[b-a,b-a+1,ans-1>0?ans-1:ans+2,b]),ans,u:'개',ex:`<p>분모가 클수록 단위분수는 작아져요. 그래서 □는 ${a}보다 크고 ${b}보다 작아요.</p><p class="eq">□ = ${Array.from({length:ans},(_,i)=>a+1+i).join(', ')} → <b>${ans}개</b></p>`}}
+if(ty==='order'){const unit=Math.random()<.5;let F3,ex;if(unit){const ds=shuffle([2,3,4,5,6,7,8,9,10]).slice(0,3);F3=ds.map(d=>[1,d]);ex='단위분수는 분모가 작을수록 커요.'}else{const d=ri(7,12);F3=shuffle(Array.from({length:d-1},(_,i)=>i+1)).slice(0,3).map(k=>[k,d]);ex='분모가 같으면 분자가 클수록 커요.'}const big=Math.random()<.5;const v=f=>f[0]/f[1];const pick=F3.slice().sort((x,y)=>big?v(y)-v(x):v(x)-v(y))[0];return{q:`${F3.map(f=>fr(f[0],f[1])).join(', ')} 중에서 가장 ${big?'큰':'작은'} 수는?`,opts:shuffle(F3.map(f=>f.join('/'))),ans:pick.join('/'),frac:1,ex:`<p>${ex}</p><p class="eq">${F3.slice().sort((x,y)=>v(y)-v(x)).map(f=>fr(f[0],f[1])).join(' > ')}</p>`}}
+if(ty==='imp'){const d=ri(2,6),w=ri(1,3),k=ri(1,d-1),n=w*d+k;const ans=`${w} ${k}/${d}`;return{q:`가분수 ${frj(n,d,'을')} 대분수로 나타내면?`,opts:shuffle([ans,`${w+1} ${k}/${d}`,`${w} ${d-k===k?k+1>d-1?1:k+1:d-k}/${d}`,`${k} ${w}/${d}`].filter((x,i,a)=>a.indexOf(x)===i)),ans,lab:mixLab,ex:`<p>${fr(d,d)} = 1이에요. ${n} 안에 ${jo(d,'가')} 몇 번 들어가는지 봐요: ${n} ÷ ${d} = ${w} … ${k}</p><p class="eq">${fr(n,d)} = <b>${w}${fr(k,d)}</b></p>`}}
+if(ty==='imp2'){const d=ri(3,8),w=ri(1,4),k=ri(1,d-1),n=w*d+k;const ans=`${n}/${d}`;return{q:`대분수 ${w}${frj(k,d,'를')} 가분수로 나타내면?`,opts:shuffle([ans,`${w+k}/${d}`,`${w*k+d}/${d}`,`${n+d}/${d}`].filter((x,i,a)=>a.indexOf(x)===i)),ans,frac:1,ex:`<p>자연수 ${jo(w,'는')} ${fr(w*d,d)}${bat(w*d)?'이에':'예'}요.</p><p class="eq">${fr(w*d,d)} + ${fr(k,d)} = <b>${fr(n,d)}</b></p>`}}
+if(ty==='mixcmp'){const d=ri(3,7),w=ri(1,3),k=ri(1,d-1),n1=w*d+k;let n2=n1+pickOne([-2,-1,1,2]);if(n2<=d)n2=n1+1;const A=`${w} ${k}/${d}`,B=`${n2}/${d}`;const ans=n1>n2?A:B;return{q:`${w}${frj(k,d,'와')} ${fr(n2,d)} 중 더 큰 수는?`,opts:[A,B],ans,lab:mixLab,ex:`<p>대분수를 가분수로 바꿔서 비교해요: ${w}${fr(k,d)} = ${fr(n1,d)}</p><p class="eq">${fr(Math.max(n1,n2),d)} > ${fr(Math.min(n1,n2),d)} → <b>${mixLab(ans)}</b></p>`}}
+const d=pickOne([6,8,10,12]),a=ri(1,d-3),b=ri(1,d-a-1),n1=pickOne(FR),n2=pickOne(FR.filter(x=>x!==n1));const left=d-a-b,ans=`${left}/${d}`;return{q:`리본을 똑같이 ${d}도막으로 잘랐어요. ${jo(n1,'가')} ${fr(a,d)}, ${jo(n2,'가')} ${fr(b,d)}만큼 가졌어요. 남은 리본은 전체의 얼마일까요?`,opts:shuffle([ans,`${a+b}/${d}`,`${left}/${a+b}`,`${left+1}/${d}`].filter((x,i,arr)=>arr.indexOf(x)===i)),ans,frac:1,ex:`<p>${n1} ${a}도막 + ${n2} ${b}도막 = ${a+b}도막</p><p class="eq">남은 것: ${d} − ${a+b} = ${left}도막 → <b>${fr(left,d)}</b></p>`}},
 measure(L){const ty=pickOne([['beaker','conv','est'],['conv','conv2','add','est'],['add','sub','word','conv2']][L]);
 if(ty==='beaker'){const v=ri(2,9)*100+pickOne([0,50]);return{pic:beaker(v),q:'비커에 담긴 물은 몇 mL일까요?',opts:numOpts(v,[v+100,v-100,v+50,v-50]),ans:v,u:' mL',ex:`${beaker(v)}<p>긴 눈금 한 칸은 100 mL, 짧은 눈금 한 칸은 50 mL예요. 물 높이를 오른쪽 눈금에서 읽어요.</p><p class="eq"><b>${v} mL</b></p>`}}
 const liq=Math.random()<.5;const big=liq?'L':'kg',sm=liq?'mL':'g',F=liq?lml:kgg;
@@ -1180,8 +1305,63 @@ const A=a1+a2+1,Bv=ri(1,4)*100,C=ri(1,A-1),Dv=ri(Bv/100+1,9)*100;const t=A*1000+
 const q=ty==='word'?(liq?`주스가 ${F(A,Bv)} 있었는데 ${jo(F(C,Dv),'를')} 마셨어요. 남은 주스의 양은?`:`상자 무게가 ${F(A,Bv)}인데, 그중 ${F(C,Dv)}만큼 책을 꺼냈어요. 남은 무게는?`):`${F(A,Bv)} − ${F(C,Dv)} = ?`;
 return{q,opts:strOpts(ans,[F(A-C,Dv-Bv),F(A-C,Bv+1000-Dv),t+100>=1000?F(Math.floor((t+1000)/1000),t%1000):`${t+100} ${sm}`,`${t+1000} ${sm}`,F(Math.floor(t/1000),(t%1000+100)%1000),F(Math.floor(t/1000)+1,(t%1000+100)%1000),F(Math.floor(t/1000)+2,t%1000)]),ans,ex:`<p>${Bv} ${sm}에서 ${Dv} ${jo(sm,'를')} 뺄 수 없어요. <b>1 ${jo(big,'를')} 1000 ${jo(sm,'로')} 바꿔요.</b></p><p class="eq">${F(A-1,Bv+1000)} − ${F(C,Dv)} = <b>${ans}</b></p>`}}
 };
+// ===== 서술형 (식 세우기 → 답 구하기) =====
+const two2=()=>{const a=pickOne(FR),b=pickOne(FR.filter(x=>x!==a));return[a,b]};
+function essOpts(e,ew){const fix=x=>{const m=String(x).match(/^(\d+) − (\d+)(.*)$/);return m&&+m[1]<+m[2]?`${m[2]} − ${m[1]}${m[3]}`:String(x)};const set=new Set([e]);for(const x of shuffle(ew.map(fix)))if(set.size<4)set.add(x);
+for(const x of [e.replace(/(\d+)(?!.*\d)/,m=>+m+1),e.replace(/^(\d+)/,m=>+m+10),e.replace(/(\d+)(?!.*\d)/,m=>+m+2)])if(set.size<4)set.add(x);return shuffle([...set])}
+function essayQ(o){const head=`${o.st}<br><span class="qask">${o.ask}</span>`;
+const e1={ask:o.ask1||'① 식 세우기: 먼저 어떤 식을 세워야 할까요?',q:head,opts:essOpts(o.e,o.ew),ans:o.e,step:1,ex:`<p>${o.why}</p><p class="eq">${o.e}</p><p>이제 이 식을 계산해서 답을 구해요.</p>`};
+e1.next={ask:'② 답 구하기: 식을 계산해서 답을 골라요',q:`${head}<span class="eqhint">${o.e}</span>`,opts:o.opts2||numOpts(o.v,o.near||[]),ans:o.v,u:o.u,step:2,ex:`<div class="sol"><p class="solh">이렇게 써요 (서술형 풀이)</p>${o.sol.map((x,i)=>`<p>${o.sol.length>1?'('+(i+1)+') ':''}${x}</p>`).join('')}<p class="sola">답: ${o.at||(o.v+(o.u||'').trim())}</p></div>`};
+return e1}
+const ESS2={
+bag(L){const[n1,n2]=two2(),a=ri(3,9),b=ri(3,9),it=pickOne([['사탕','봉지'],['구슬','주머니'],['딱지','묶음'],['초콜릿','상자']]),[t,bx]=it,T=a*b;
+ if(L===0)return{st:`${jo(n1,'는')} 한 ${bx}에 ${t} ${a}개씩 들어 있는 ${jo(t,'을')} ${b}${bx} 샀어요.`,ask:`${n1}가 산 ${jo(t,'은')} 모두 몇 개일까요?`.replace(`${n1}가`,jo(n1,'가')),e:`${a} × ${b}`,ew:[`${a} + ${b}`,`${a} × ${b+1}`,`${a} + ${b} + ${b}`],why:`${a}개씩 ${b}묶음은 곱셈식으로 써요.`,v:T,u:'개',near:[a+b,a*(b+1),T-a],sol:[`${a}개씩 ${b}${bx}이므로 ${a} × ${b} = ${T}(개)`]};
+ if(L===1){const c=ri(4,Math.min(19,T-3));return{st:`${jo(n1,'는')} 한 ${bx}에 ${t} ${a}개씩 들어 있는 ${jo(t,'을')} ${b}${bx} 샀어요. 그중 ${c}개를 ${n2}에게 주었어요.`,ask:`남은 ${jo(t,'은')} 몇 개일까요?`,ask1:`① 식 세우기: 먼저 산 ${t} 수를 구하는 식은?`,e:`${a} × ${b}`,ew:[`${a} + ${b}`,`${a} × ${c}`,`${b} × ${c}`],why:`먼저 산 ${t} 수를 구해야 줄 수 있어요.`,v:T-c,u:'개',near:[T+c,T,a*b-c+a],sol:[`산 ${t}: ${a} × ${b} = ${T}(개)`,`남은 ${t}: ${T} − ${c} = ${T-c}(개)`]}}
+ const d=ri(3,9),e=ri(2,9),U=d*e;return{st:`${jo(n1,'는')} ${t} ${a}개씩 ${b}${bx}, ${jo(n2,'는')} ${t} ${d}개씩 ${e}${jo(bx,'을')} 가지고 있어요.`,ask:`두 사람이 가진 ${jo(t,'은')} 모두 몇 개일까요?`,ask1:`① 식 세우기: ${n1}가 가진 ${t} 수를 구하는 식은?`.replace(`${n1}가`,jo(n1,'가')),e:`${a} × ${b}`,ew:[`${a} + ${b}`,`${a} × ${d}`,`${b} × ${e}`,`${a} × ${b+1}`,`${a} + ${b} + ${b}`],why:`한 사람씩 곱셈으로 구한 다음 더해요.`,v:T+U,u:'개',near:[T*U>999?T+U+10:T+U+a,a*b+d+e,T+U-d,T+U+e],sol:[`${n1}: ${a} × ${b} = ${T}(개)`,`${n2}: ${d} × ${e} = ${U}(개)`,`모두: ${T} + ${U} = ${T+U}(개)`]}},
+wrong(L){if(L===0){const k=ri(12,39),r=ri(21,59);return{st:`어떤 수에서 ${jo(k,'을')} 뺐더니 ${jo(r,'이')} 되었어요.`,ask:'어떤 수는 얼마일까요?',e:`${r} + ${k}`,ew:[`${r} − ${k}`,`${r} + ${k} + ${k}`,`${k} + ${k}`],why:'뺀 수를 다시 더하면 처음 수가 돼요. (덧셈과 뺄셈의 관계)',v:r+k,near:[r-k>0?r-k:r+k+10,r+2*k,r+k+10,r+k-10],sol:[`어떤 수를 □라 하면 □ − ${k} = ${r}`,`□ = ${r} + ${k} = ${r+k}`]}}
+ if(L===1){const k=ri(13,38),r=ri(25,60);const x=r+k;return{st:`어떤 수에 ${jo(k,'을')} 더해야 할 것을 잘못하여 뺐더니 ${jo(r,'이')} 되었어요.`,ask:'바르게 계산하면 얼마일까요?',ask1:'① 식 세우기: 먼저 어떤 수를 구하는 식은?',e:`${r} + ${k}`,ew:[`${r} − ${k}`,`${r} + ${k} + ${k}`,`${r} − ${k} − ${k}`],why:'잘못 계산한 식을 거꾸로 풀어 어떤 수부터 찾아요.',v:x+k,near:[x,r,x+k+10,x-k],sol:[`잘못한 식: □ − ${k} = ${r} → □ = ${r} + ${k} = ${x}`,`바른 계산: ${x} + ${k} = ${x+k}`]}}
+ const k=ri(3,9),x=ri(3,9),r=x+k;return{st:`어떤 수에 ${jo(k,'을')} 곱해야 할 것을 잘못하여 더했더니 ${jo(r,'이')} 되었어요.`,ask:'바르게 계산하면 얼마일까요?',ask1:'① 식 세우기: 먼저 어떤 수를 구하는 식은?',e:`${r} − ${k}`,ew:[`${r} + ${k}`,`${r} × ${k}`,`${r} − ${k} − ${k}`],why:'잘못 계산한 식(□ + '+k+' = '+r+')을 거꾸로 풀어 어떤 수부터 찾아요.',v:x*k,near:[r*k,x+k,x*k+k,x*(k+1)],sol:[`잘못한 식: □ + ${k} = ${r} → □ = ${r} − ${k} = ${x}`,`바른 계산: ${x} × ${k} = ${x*k}`]}},
+len(L){const[n1,n2]=two2();if(L<2){const a=ri(35,80),b=ri(8,30);const B=a+b;if(L===0)return{st:`${n1}의 리본은 ${a} cm예요. ${n2}의 리본은 ${n1}의 리본보다 ${b} cm 더 길어요.`,ask:`${n2}의 리본은 몇 cm일까요?`,e:`${a} + ${b}`,ew:[`${a} − ${b}`,`${a} + ${a}`,`${b} + ${b}`],why:'‘더 길어요’니까 더해요.',v:B,u:' cm',near:[a-b,B+10,B-1,2*a],sol:[`${a} + ${b} = ${B}(cm)`]};
+ return{st:`${n1}의 리본은 ${a} cm예요. ${n2}의 리본은 ${n1}의 리본보다 ${b} cm 더 길어요.`,ask:`두 사람의 리본을 이으면 모두 몇 cm일까요? (겹치는 곳은 없어요)`,ask1:`① 식 세우기: 먼저 ${n2}의 리본 길이를 구하는 식은?`,e:`${a} + ${b}`,ew:[`${a} − ${b}`,`${a} + ${a}`,`${b} + ${b}`],why:`${n2}의 리본 길이를 알아야 두 리본을 더할 수 있어요.`,v:a+B,u:' cm',near:[B,a+b,a+B+b,a+B-10],sol:[`${n2}의 리본: ${a} + ${b} = ${B}(cm)`,`이은 길이: ${a} + ${B} = ${a+B}(cm)`]}}
+ const c=ri(10,45),b=ri(11,29),M=100+c;return{st:`${n1}의 키는 1 m ${c} cm예요. ${jo(n2,'는')} ${n1}보다 ${b} cm 더 작아요.`,ask:`${n2}의 키는 몇 cm일까요?`,ask1:'① 식 세우기: 먼저 1 m '+c+' cm를 cm로 바꾸면?',e:`1 m ${c} cm = ${M} cm`,ew:[`1 m ${c} cm = ${1000+c} cm`,`1 m ${c} cm = ${1+c} cm`,`1 m ${c} cm = ${c*10} cm`],why:'1 m = 100 cm예요.',v:M-b,u:' cm',near:[M+b,c-b>0?c-b:M-b+10,M-b-10,M-b+1],sol:[`1 m ${c} cm = ${M} cm`,`${n2}의 키: ${M} − ${b} = ${M-b}(cm)`]}},
+time(L){const nm=pickOne(FR),A=pickOne(['숙제','피아노 연습','책 읽기','줄넘기']),B=pickOne(['블록 놀이','그림 그리기','청소','받아쓰기 연습'].filter(x=>x!==A));const hm=m=>m>=60?`${Math.floor(m/60)}시간${m%60?' '+(m%60)+'분':''}`:`${m}분`;
+ if(L===0){const a=ri(15,30),b=ri(10,25);return{st:`${jo(nm,'는')} ${jo(A,'를')} ${a}분, ${jo(B,'를')} ${b}분 했어요.`,ask:'모두 몇 분 동안 했을까요?',e:`${a} + ${b}`,ew:[`${a} − ${b}`,`${a} + ${b} + 60`,`${b} + ${b}`],why:'두 시간을 합쳐요.',v:a+b,u:'분',near:[a-b>0?a-b:a+b+5,a+b+10,a+b-5],sol:[`${a} + ${b} = ${a+b}(분)`]}}
+ const a=ri(35,55),b=ri(30,50),t=a+b;if(L===1)return{st:`${jo(nm,'는')} ${jo(A,'를')} ${a}분, ${jo(B,'를')} ${b}분 했어요.`,ask:'모두 몇 시간 몇 분 동안 했을까요?',e:`${a} + ${b}`,ew:[`${a} − ${b}`,`${a} + ${b} − 60`,`${a} × 2`],why:'먼저 몇 분인지 더하고, 60분 = 1시간으로 바꿔요.',v:hm(t),opts2:strOpts(hm(t),[`${t}시간`,hm(t+10),hm(t-10),`${Math.floor(t/60)}시간 ${t}분`]),sol:[`${a} + ${b} = ${t}(분)`,`${t}분 = 60분 + ${t-60}분 = ${hm(t)}`]};
+ const h=ri(1,4),m=ri(2,5)*10;const end=h*60+m+t,eh=Math.floor(end/60),em=end%60;const tt=x=>`${Math.floor(x/60)}시 ${x%60}분`.replace(' 0분','');return{st:`${jo(nm,'는')} ${h}시 ${m}분에 ${jo(A,'를')} 시작해서 ${a}분 동안 하고, 이어서 ${jo(B,'를')} ${b}분 동안 했어요.`,ask:'모두 끝난 시각은 몇 시 몇 분일까요?',e:`${a} + ${b}`,ew:[`${a} − ${b}`,`${h} + ${a} + ${b}`,`${m} + ${a}`],why:'먼저 걸린 시간을 모두 더해요.',v:tt(end),opts2:strOpts(tt(end),[tt(end+60),tt(end-10),tt(end+10),tt(end-60)]),sol:[`걸린 시간: ${a} + ${b} = ${t}분 = ${hm(t)}`,`${h}시 ${m}분에서 ${hm(t)} 뒤는 ${tt(end)}`]}},
+money(L){const nm=pickOne(FR),a=ri(1,5),b=ri(1,9),c=ri(1,9),T=a*1000+b*100+c*10;
+ if(L===0)return{st:`${jo(nm,'는')} 1000원짜리 지폐 ${a}장, 100원짜리 동전 ${b}개, 10원짜리 동전 ${c}개를 가지고 있어요.`,ask:'모두 얼마일까요?',e:`${a*1000} + ${b*100} + ${c*10}`,ew:[`${a} + ${b} + ${c}`,`${a*100} + ${b*10} + ${c}`,`${a*1000} + ${b*10} + ${c*100}`],why:'돈마다 얼마인지 먼저 구해서 더해요.',v:T,u:'원',near:[T+100,T+1000,T-10,a*1000+c*100+b*10],sol:[`1000원 ${a}장 = ${a*1000}원, 100원 ${b}개 = ${b*100}원, 10원 ${c}개 = ${c*10}원`,`${a*1000} + ${b*100} + ${c*10} = ${T}(원)`]};
+ const p=ri(3,Math.min(35,Math.floor(T/100)-1))*100+pickOne([0,50]),R=T-p;if(L===1)return{st:`${jo(nm,'는')} 1000원짜리 지폐 ${a}장, 100원짜리 동전 ${b}개, 10원짜리 동전 ${c}개를 가지고 있어요. ${p}원짜리 공책을 샀어요.`,ask:'남은 돈은 얼마일까요?',ask1:'① 식 세우기: 먼저 가진 돈을 구하는 식은?',e:`${a*1000} + ${b*100} + ${c*10}`,ew:[`${a} + ${b} + ${c}`,`${a*100} + ${b*10} + ${c}`,`${a*1000} + ${b*100} − ${p}`],why:'가진 돈을 알아야 남은 돈을 구할 수 있어요.',v:R,u:'원',near:[T,R+100,R-100,R+10],sol:[`가진 돈: ${a*1000} + ${b*100} + ${c*10} = ${T}(원)`,`남은 돈: ${T} − ${p} = ${R}(원)`]};
+ const n2=pickOne(FR.filter(x=>x!==nm)),k=ri(2,4),q=ri(5,9)*100,P2=q*k;const tot=Math.max(T,P2+ri(5,30)*100);const a2=Math.floor(tot/1000),b2=Math.floor(tot%1000/100);const T2=a2*1000+b2*100;return{st:`${jo(nm,'는')} 1000원짜리 지폐 ${a2}장, 100원짜리 동전 ${b2}개를 가지고 있어요. ${n2}와 함께 먹으려고 ${q}원짜리 아이스크림을 ${k}개 샀어요.`.replace(`${n2}와`,jo(n2,'와')),ask:'남은 돈은 얼마일까요?',ask1:'① 식 세우기: 먼저 아이스크림값을 구하는 식은?',e:`${q} × ${k}`,ew:[`${q} + ${k}`,`${q} × ${k+1}`,`${T2} − ${q}`],why:'같은 값을 여러 번 사면 곱셈으로 구해요.',v:T2-P2,u:'원',near:[T2-q,T2-P2+q,T2-P2-100,T2-P2+1000],sol:[`가진 돈: ${a2*1000} + ${b2*100} = ${T2}(원)`,`아이스크림값: ${q} × ${k} = ${P2}(원)`,`남은 돈: ${T2} − ${P2} = ${T2-P2}(원)`]}}
+};
+const ESS3={
+div(L){const[n1,n2]=two2(),t=pickOne(['구슬','사탕','색종이','스티커']);
+ if(L===0){const k=ri(3,8),q=ri(4,9),n=k*q;return{st:`${t} ${n}개를 ${k}명에게 똑같이 나누어 주려고 해요.`,ask:'한 명에게 몇 개씩 줄 수 있을까요?',e:`${n} ÷ ${k}`,ew:[`${n} × ${k}`,`${n} − ${k}`,`${n} + ${k}`],why:'똑같이 나누는 것은 나눗셈이에요.',v:q,u:'개',near:[q+1,q-1,n-k,k],sol:[`${n} ÷ ${k} = ${q}(개)`]}}
+ if(L===1){const k=ri(3,7),q=ri(5,12),m=ri(6,19),n=k*q+m;return{st:`${jo(n1,'는')} ${t} ${n}개 중 ${m}개를 먼저 ${n2}에게 주고, 남은 ${jo(t,'을')} 친구 ${k}명에게 똑같이 나누어 주었어요.`,ask:'친구 한 명은 몇 개를 받았을까요?',ask1:`① 식 세우기: 먼저 남은 ${t} 수를 구하는 식은?`,e:`${n} − ${m}`,ew:[`${n} + ${m}`,`${n} ÷ ${k}`,`${m} × ${k}`],why:`${n2}에게 준 것을 빼야 친구들에게 나눌 수 있어요.`,v:q,u:'개',near:[q+1,q+2,q-1,n-m],sol:[`남은 ${t}: ${n} − ${m} = ${n-m}(개)`,`한 명: ${n-m} ÷ ${k} = ${q}(개)`]}}
+ const k=ri(4,9),q=ri(4,9),r=ri(1,k-1),n=k*q+r;return{st:`${t} ${n}개를 한 상자에 ${k}개씩 담으려고 해요.`,ask:`${jo(t,'을')} 모두 담으려면 상자는 적어도 몇 개 필요할까요?`,ask1:'① 식 세우기: 나눗셈을 바르게 한 것은?',e:`${n} ÷ ${k} = ${q} … ${r}`,ew:[`${n} ÷ ${k} = ${q+1} … ${r}`,`${n} ÷ ${k} = ${q-1} … ${r+k}`,`${n} ÷ ${k} = ${q} … ${r+1}`],why:`나머지는 나누는 수(${k})보다 작아야 해요.`,v:q+1,u:'상자',near:[q,q+2,r,k],sol:[`${n} ÷ ${k} = ${q} … ${r}`,`${k}개씩 ${q}상자에 담고 남은 ${r}개도 담아야 하니 상자 1개가 더 필요해요.`,`${q} + 1 = ${q+1}(상자)`]}},
+mul(L){const[n1,n2]=two2(),it=pickOne([['귤','상자'],['연필','통'],['달걀','판'],['구슬','주머니']]),[t,bx]=it,a=ri(12,48),b=ri(3,8),T=a*b;
+ if(L===0)return{st:`한 ${bx}에 ${t} ${a}개씩 들어 있어요.`,ask:`${b}${bx}에는 ${jo(t,'이')} 모두 몇 개일까요?`,e:`${a} × ${b}`,ew:[`${a} + ${b}`,`${a} × ${b+1}`,`${a} − ${b}`],why:`${a}개씩 ${b}묶음은 곱셈으로 구해요.`,v:T,u:'개',near:[T+a,T-a,a+b,T+10],sol:[`${a} × ${b} = ${T}(개)`]};
+ if(L===1){const c=ri(5,a-2);return{st:`${jo(n1,'는')} 한 ${bx}에 ${t} ${a}개씩 들어 있는 ${bx} ${jo(b,'을')} 샀어요. 그중 ${c}개를 ${n2}에게 나누어 주었어요.`,ask:`남은 ${jo(t,'은')} 몇 개일까요?`,ask1:`① 식 세우기: 먼저 산 ${t} 수를 구하는 식은?`,e:`${a} × ${b}`,ew:[`${a} + ${b}`,`${a} × ${c}`,`${a} − ${c}`],why:`먼저 산 ${t} 수를 구해요.`,v:T-c,u:'개',near:[T,T+c,T-c-10,T-c+a],sol:[`산 ${t}: ${a} × ${b} = ${T}(개)`,`남은 ${t}: ${T} − ${c} = ${T-c}(개)`]}}
+ const c=ri(12,30),d=ri(11,25),U=c*d,A=ri(12,30),B=ri(11,25),V=A*B;if(U===V)return ESS3.mul(L);const big=U>V?n1:n2,df=Math.abs(U-V);return{st:`${jo(n1,'는')} 매일 줄넘기를 ${c}번씩 ${d}일 동안 했고, ${jo(n2,'는')} ${A}번씩 ${B}일 동안 했어요.`,ask:'누가 몇 번 더 많이 했을까요?',ask1:`① 식 세우기: 먼저 ${n1}가 한 줄넘기 횟수를 구하는 식은?`.replace(`${n1}가`,jo(n1,'가')),e:`${c} × ${d}`,ew:[`${c} + ${d}`,`${c} × ${B}`,`${A} × ${d}`],why:'두 사람의 횟수를 각각 곱셈으로 구한 다음 비교해요.',v:`${big}, ${df}번`,opts2:strOpts(`${big}, ${df}번`,[`${big===n1?n2:n1}, ${df}번`,`${big}, ${df+10}번`,`${big===n1?n2:n1}, ${df+10}번`]),sol:[`${n1}: ${c} × ${d} = ${U}(번)`,`${n2}: ${A} × ${B} = ${V}(번)`,`${Math.max(U,V)} − ${Math.min(U,V)} = ${df}(번), ${jo(big,'가')} 더 많이 했어요.`]}},
+add(L){const[n1,n2]=two2(),n3=pickOne(FR.filter(x=>x!==n1&&x!==n2)),a=ri(320,780),b=ri(105,290);
+ if(L===0)return{st:`${jo(n1,'는')} 칭찬 붙임딱지를 ${a}장 모았어요. ${jo(n2,'는')} ${n1}보다 ${b}장 적게 모았어요.`,ask:`${jo(n2,'는')} 붙임딱지를 몇 장 모았을까요?`,e:`${a} − ${b}`,ew:[`${a} + ${b}`,`${b} + ${b}`,`${a} − ${b} − ${b}`],why:'‘적게’니까 빼요.',v:a-b,u:'장',near:[a+b,a-b+100,a-b-10,a-b+10],sol:[`${a} − ${b} = ${a-b}(장)`]};
+ if(L===1)return{st:`${jo(n1,'는')} 칭찬 붙임딱지를 ${a}장 모았어요. ${jo(n2,'는')} ${n1}보다 ${b}장 적게 모았어요.`,ask:'두 사람이 모은 붙임딱지는 모두 몇 장일까요?',ask1:`① 식 세우기: 먼저 ${n2}가 모은 수를 구하는 식은?`.replace(`${n2}가`,jo(n2,'가')),e:`${a} − ${b}`,ew:[`${a} + ${b}`,`${a} + ${a}`,`${a} − ${b} − ${b}`],why:`${n2}의 수를 먼저 알아야 두 사람 것을 더할 수 있어요.`,v:2*a-b,u:'장',near:[a+b,a-b,2*a,2*a-b+100],sol:[`${n2}: ${a} − ${b} = ${a-b}(장)`,`모두: ${a} + ${a-b} = ${2*a-b}(장)`]};
+ const d=ri(400,750),c=ri(110,280),e=ri(120,240),x=d-c,y=x+e;return{st:`${jo(n1,'는')} ${n2}보다 ${e}장 많이 모았고, ${jo(n2,'는')} ${n3}보다 ${c}장 적게 모았어요. ${jo(n3,'는')} ${d}장을 모았어요.`,ask:`${jo(n1,'는')} 몇 장을 모았을까요?`,ask1:`① 식 세우기: 먼저 ${n2}가 모은 수를 구하는 식은?`.replace(`${n2}가`,jo(n2,'가')),e:`${d} − ${c}`,ew:[`${d} + ${c}`,`${d} + ${e}`,`${d} − ${e}`],why:`${n3} → ${n2} → ${n1} 순서로 차례차례 구해요.`,v:y,u:'장',near:[d+c+e,d-c-e,d+e,y+100],sol:[`${n2}: ${d} − ${c} = ${x}(장)`,`${n1}: ${x} + ${e} = ${y}(장)`]}},
+wrong(L){if(L===0){const k=ri(3,9),x=ri(12,30),r=x*k;return{st:`어떤 수에 ${jo(k,'을')} 곱했더니 ${jo(r,'이')} 되었어요.`,ask:'어떤 수는 얼마일까요?',e:`${r} ÷ ${k}`,ew:[`${r} × ${k}`,`${r} − ${k}`,`${r} + ${k}`],why:'곱셈과 나눗셈의 관계를 써요.',v:x,near:[x+1,x-1,r-k,x+k],sol:[`어떤 수를 □라 하면 □ × ${k} = ${r}`,`□ = ${r} ÷ ${k} = ${x}`]}}
+ if(L===1){const k=ri(125,389),r=ri(520,890),x=r-k;return{st:`어떤 수에서 ${jo(k,'을')} 빼야 할 것을 잘못하여 더했더니 ${jo(r,'이')} 되었어요.`,ask:'바르게 계산하면 얼마일까요?',ask1:'① 식 세우기: 먼저 어떤 수를 구하는 식은?',e:`${r} − ${k}`,ew:[`${r} + ${k}`,`${r} − ${k} − ${k}`,`${r} + ${k} + ${k}`],why:'잘못한 식을 거꾸로 풀어 어떤 수부터 찾아요.',v:x-k>0?x-k:0,near:[x,r,x+k,Math.abs(x-k)+100],sol:[`잘못한 식: □ + ${k} = ${r} → □ = ${r} − ${k} = ${x}`,`바른 계산: ${x} − ${k} = ${x-k}`]}}
+ const k=ri(3,6),q=ri(2,6),x=q*k,r=x*k;return{st:`어떤 수를 ${jo(k,'으로')} 나누어야 할 것을 잘못하여 ${jo(k,'을')} 곱했더니 ${jo(r,'이')} 되었어요.`,ask:'바르게 계산하면 얼마일까요?',ask1:'① 식 세우기: 먼저 어떤 수를 구하는 식은?',e:`${r} ÷ ${k}`,ew:[`${r} × ${k}`,`${r} − ${k}`,`${r} ÷ ${k} ÷ ${k}`],why:'잘못한 식(□ × '+k+' = '+r+')을 거꾸로 풀어요.',v:q,near:[x,r,q+1,q*2],sol:[`잘못한 식: □ × ${k} = ${r} → □ = ${r} ÷ ${k} = ${x}`,`바른 계산: ${x} ÷ ${k} = ${q}`]}},
+frac(L){const[n1,n2]=two2(),b=pickOne([3,4,5,6,8]),g=ri(3,7),n=b*g,a=ri(1,b-1),give=g*a;
+ if(L===0)return{st:`${jo(n1,'는')} 구슬 ${n}개 중 ${frj(a,b,'을')} ${n2}에게 주었어요.`,ask:`${n2}에게 준 구슬은 몇 개일까요?`,ask1:`① 식 세우기: 먼저 ${n}의 ${fr(1,b)}을 구하는 식은?`,e:`${n} ÷ ${b}`,ew:[`${n} × ${b}`,`${n} − ${b}`,`${n} ÷ ${a}`],why:`${n}의 ${fr(1,b)}은 ${jo(n,'을')} ${b}묶음으로 나눈 것 중 1묶음이에요.`,v:give,u:'개',near:[g,n-give,give+g,n-a],sol:[`${n}의 ${fr(1,b)}: ${n} ÷ ${b} = ${g}(개)`,`${n}의 ${fr(a,b)}: ${g} × ${a} = ${give}(개)`]};
+ if(L===1)return{st:`${jo(n1,'는')} 구슬 ${n}개 중 ${frj(a,b,'을')} ${n2}에게 주었어요.`,ask:'남은 구슬은 몇 개일까요?',ask1:`① 식 세우기: 먼저 ${n}의 ${fr(1,b)}을 구하는 식은?`,e:`${n} ÷ ${b}`,ew:[`${n} × ${b}`,`${n} − ${b}`,`${n} ÷ ${a}`],why:'1묶음이 몇 개인지부터 구해요.',v:n-give,u:'개',near:[give,g,n-g,n-give+g],sol:[`${n}의 ${fr(1,b)}: ${n} ÷ ${b} = ${g}(개)`,`준 구슬: ${g} × ${a} = ${give}(개)`,`남은 구슬: ${n} − ${give} = ${n-give}(개)`]};
+ const rest=n-give;const b2=pickOne([2,3,4].filter(x=>rest%x===0));if(!b2)return ESS3.frac(L);const eat=rest/b2;return{st:`쿠키 ${n}개 중 ${jo(n1,'가')} ${frj(a,b,'을')} 먹고, 남은 쿠키의 ${frj(1,b2,'을')} ${jo(n2,'가')} 먹었어요.`,ask:'남은 쿠키는 몇 개일까요?',ask1:`① 식 세우기: ${jo(n1,'가')} 먹은 쿠키 수를 구하는 식은?`,e:`${n} ÷ ${b} × ${a}`,ew:[`${n} × ${b} ÷ ${a}`,`${n} ÷ ${a} × ${b}`,`${n} − ${b} × ${a}`],why:`${n}의 ${fr(a,b)}은 ${n} ÷ ${b} × ${a}로 구해요.`,v:rest-eat,u:'개',near:[rest,eat,n-eat,rest-eat+g],sol:[`${n1}: ${n} ÷ ${b} × ${a} = ${give}(개), 남은 쿠키 ${n} − ${give} = ${rest}(개)`,`${n2}: ${rest} ÷ ${b2} = ${eat}(개)`,`남은 쿠키: ${rest} − ${eat} = ${rest-eat}(개)`]}},
+vol(L){const nm=pickOne(FR);if(L===0){const c=pickOne([150,200,250,300]),k=ri(3,6);return{st:`${jo(nm,'는')} ${c} mL짜리 우유를 ${k}개 샀어요.`,ask:'우유는 모두 몇 mL일까요?',e:`${c} × ${k}`,ew:[`${c} + ${k}`,`${c} × ${k+1}`,`${c} ÷ ${k}`],why:'같은 양이 여러 개면 곱셈이에요.',v:c*k,u:' mL',near:[c*k+c,c*k-c,c+k,c*k+100],sol:[`${c} × ${k} = ${c*k}(mL)`]}}
+ const a=ri(1,3),b=ri(1,8)*100,X=a*1000+b,c=ri(3,9)*100+pickOne([0,50]);const lq=Math.random()<.5;const [big,sm,thing,verb]=lq?['L','mL','물통의 물','마셨어요']:['kg','g','밀가루','썼어요'];
+ if(L===1)return{st:`${thing.includes('물')?'물통에 물이':'밀가루가'} ${a} ${big} ${b} ${sm} 있었어요. ${jo(nm,'가')} 그중 ${jo(c+' '+sm,'를')} ${verb}.`,ask:`남은 양은 몇 ${sm}일까요?`,ask1:`① 식 세우기: 먼저 ${jo(a+' '+big+' '+b+' '+sm,'를')} ${jo(sm,'로')} 바꾸면?`,e:`${a} ${big} ${b} ${sm} = ${X} ${sm}`,ew:[`${a} ${big} ${b} ${sm} = ${a*100+b} ${sm}`,`${a} ${big} ${b} ${sm} = ${a+b} ${sm}`,`${a} ${big} ${b} ${sm} = ${a*10000+b} ${sm}`],why:`1 ${big} = 1000 ${sm}예요.`,v:X-c,u:' '+sm,near:[X+c,X-c+100,X-c-100,a*100+b-c>0?a*100+b-c:X],sol:[`${a} ${big} ${b} ${sm} = ${X} ${sm}`,`${X} − ${c} = ${X-c}(${sm})`]};
+ const d=ri(2,4)*100+pickOne([0,50]),k=ri(2,3),Y=X+1000;return{st:`물통에 물이 ${a+1} L ${b} mL 있었어요. ${jo(nm,'는')} ${d} mL씩 들어가는 컵에 물을 가득 따라서 ${k}컵을 마셨어요.`,ask:'물통에 남은 물은 몇 mL일까요?',ask1:'① 식 세우기: 먼저 마신 물의 양을 구하는 식은?',e:`${d} × ${k}`,ew:[`${d} + ${k}`,`${d} × ${k+1}`,`${Y} − ${d}`],why:'같은 컵으로 여러 번 마셨으니 곱셈이에요.',v:Y-d*k,u:' mL',near:[Y-d,Y-d*k+100,Y-d*k-d,Y+d*k],sol:[`마신 물: ${d} × ${k} = ${d*k}(mL)`,`${a+1} L ${b} mL = ${Y} mL`,`남은 물: ${Y} − ${d*k} = ${Y-d*k}(mL)`]}}
+};
+GEN.essay2=L=>essayQ(ESS2[pickOne(Object.keys(ESS2))](L));
+GEN.essay3=L=>essayQ(ESS3[pickOne(Object.keys(ESS3))](L));
 // ===== 추리 놀이 (오리지널 캐릭터: 몽이·콩이·보리·단비·초롱이) =====
-const FCOL={몽이:'#ff8a5b',콩이:'#5aa64a',보리:'#f2b400',단비:'#3fa9dc',초롱이:'#c9508a'};
+const FCOL={몽이:'#ff8a5b',콩이:'#5aa64a',보리:'#f2b400',단비:'#3fa9dc',초롱이:'#c9508a',김종민:'#ff8a5b',문세윤:'#f2b400',딘딘:'#5aa64a',이준:'#3fa9dc',이용진:'#8a76e0',이기택:'#d4613a',원이:'#e0679f',리브:'#25a98f',미나미:'#c9508a',메이:'#ffb34d',제나:'#2a7fa8'};
 function face(n,sz){sz=sz||44;const c=FCOL[n]||'#999';const ear={몽이:`<ellipse cx="7" cy="20" rx="5" ry="10" fill="#c4602f"/><ellipse cx="37" cy="20" rx="5" ry="10" fill="#c4602f"/>`,콩이:`<circle cx="9" cy="9" r="6" fill="${c}"/><circle cx="35" cy="9" r="6" fill="${c}"/>`,보리:`<path d="M6 16 L9 1 L19 9Z M38 16 L35 1 L25 9Z" fill="${c}"/>`,단비:`<ellipse cx="15" cy="6" rx="4" ry="10" fill="${c}"/><ellipse cx="29" cy="6" rx="4" ry="10" fill="${c}"/>`,초롱이:`<path d="M22 6 V0" stroke="#173038" stroke-width="2"/><circle cx="22" cy="2" r="3" fill="#ffcf3f"/>`}[n]||'';
 return`<svg viewBox="0 0 44 44" width="${sz}" height="${sz}" aria-hidden="true">${ear}<circle cx="22" cy="25" r="17" fill="${c}"/><circle cx="16" cy="23" r="2.6" fill="#173038"/><circle cx="28" cy="23" r="2.6" fill="#173038"/><circle cx="12" cy="29" r="2.4" fill="#fff" opacity=".45"/><circle cx="32" cy="29" r="2.4" fill="#fff" opacity=".45"/><path d="M18 30q4 3.5 8 0" stroke="#173038" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
 const who=(n,sz)=>`<span class="who">${face(n,sz)}<b>${n}</b></span>`;
@@ -1549,7 +1729,7 @@ else if(C.ph==='reason'){if(C.pick===0)return;if(k===0)C.pick=0;else{C.picked.pu
 render()}
 function caseHot(i){const c=curCase(),C=S.cs;C.sel=i;C.seen=C.seen||[];if(!C.seen.includes(i))C.seen.push(i);if(c.items[i].c&&!C.found.includes(i))C.found.push(i);render()}
 
-function mkMath(id){const isL=!!LTB[id];const mk=tid=>{const L=Math.min(2,mlv(tid)+(Math.random()<.35?1:0));const q=(GEN[tid]||LGEN[tid])(L);q.tid=tid;q.L=L;return q};const qs=Array.from({length:10},(_,k)=>mk(id==='lmix'?LT[(k+ri(0,5))%LT.length].id:id));S.mq={id,isL,L:mlv(id==='lmix'?'liar':id),qs,i:0,score:0,combo:0,earned:0,pick:null,best:0};S.view='math';touch();save();render()}
+function mkMath(id){const isL=!!LTB[id];const mk=tid=>{const L=Math.min(2,mlv(tid)+(Math.random()<.35?1:0));const q=(GEN[tid]||LGEN[tid])(L);q.tid=tid;q.L=L;return q};let qs;if(/^essay/.test(id)){qs=[];for(let k=0;k<5;k++){const q=mk(id),n=q.next;delete q.next;n.tid=q.tid;n.L=q.L;qs.push(q,n)}}else qs=Array.from({length:10},(_,k)=>mk(id==='lmix'?LT[(k+ri(0,5))%LT.length].id:id));S.mq={id,isL,L:mlv(id==='lmix'?'liar':id),qs,i:0,score:0,combo:0,earned:0,pick:null,best:0};S.view='math';touch();save();render()}
 const optLabel=(q,v)=>q.lab?q.lab(v):q.frac?fr(...String(v).split('/')):`${v}${q.u||''}`;
 function mathHub(){const tile=t=>{const r=(P.mt||{})[t.id]||{};const L=mlv(t.id);return`<button class="mtile" data-act="mgo" data-id="${t.id}" style="--mc:${t.c}"><b>${t.n}</b><span>${t.sub}</span><span class="ml">${LVN[L]} 단계 · 맞힌 문제 ${r.ok||0}개</span></button>`};
 return[[2,'2학년 2학기'],[3,'3학년']].map(([g,n])=>`<h3 class="mgh">${n}</h3><div class="mhub">${MT.filter(t=>t.g===g).map(tile).join('')}</div>`).join('')+`
@@ -1564,7 +1744,7 @@ return`<section class="band"><div class="stage">
 <div class="prog"><span>${M.id==='lmix'?topicOf(q.tid).n:t.n} · ${LVN[q.L!=null?q.L:M.L]}</span><div class="tr"><div style="width:${(M.i+(done?1:0))/M.qs.length*100}%"></div></div><span class="combo${M.combo>=2?' hot':''}">콤보 ${M.combo}</span></div>
 <div class="qcard"><div class="ask">${q.ask||(q.pic?'그림을 보고 답을 골라요':'문제를 잘 읽고 답을 골라요')}</div>${q.pic?`<div class="picbox">${q.pic}</div>`:''}<div class="mq${String(q.q).length>22?' long':''}">${q.q}</div>
 <div class="opts">${q.opts.map(v=>{let c='opt mopt';if(done){if(String(v)===String(q.ans))c+=' right';else if(String(v)===String(M.pick))c+=' wrong'}return`<button class="${c}" data-act="mans" data-v="${esc(v)}" ${done?'disabled':''}>${optLabel(q,v)}</button>`}).join('')}</div>
-${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?(M.combo>=3&&M.combo%3===0?`콤보 ${M.combo}! 보너스 별사탕 +3`:'딩동댕! 맞았어요'):`아쉬워요! 정답은 ${optLabel(q,q.ans)}`}</h3><p class="jua" style="margin:4px 0 8px;color:var(--mute)">${M.isL?'이렇게 풀어요':'그림으로 이해하기'}</p><div class="expl">${q.ex}</div></div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?(M.combo>=3&&M.combo%3===0?`콤보 ${M.combo}! 보너스 별사탕 +3`:'딩동댕! 맞았어요'):`아쉬워요! 정답은 ${optLabel(q,q.ans)}`}</h3><p class="jua" style="margin:4px 0 8px;color:var(--mute)">${M.isL?'이렇게 풀어요':q.step?'풀이':'그림으로 이해하기'}</p><div class="expl">${q.ex}</div></div>
 <button class="btn y next" data-act="mnext">${M.i+1<M.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}
 </div></div></section>`}
 function mathAnswer(v){const M=S.mq,q=M.qs[M.i];if(M.pick!=null)return;M.pick=v;const ok=String(v)===String(q.ans);P.mt=P.mt||{};const tid=q.tid||M.id;const r=P.mt[tid]||(P.mt[tid]={c:0,ok:0});
@@ -1572,22 +1752,232 @@ if(ok){M.score++;M.combo++;M.best=Math.max(M.best,M.combo);r.c++;r.ok++;P.stars+
 if(M.i===M.qs.length-1&&!M.isL){const D=daily();D.math=(D.math||0)+1;checkDone()}touch();save();render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 
 // 영어 놀이
-function englishHTML(){const t=todayWord();return`<section class="band"><div class="wrap">
-<article class="today encard"><div class="lbl">Today’s word ${chip(t)}</div><div class="word" lang="en" style="font-size:clamp(34px,7vw,52px)">${t.en} ${spk(t,'en')}</div><p class="engl" lang="en">${t.enx}</p><p class="mean">우리말로는 <b class="jua" style="font-size:24px">${t.w}</b> · ${t.m}</p>${exBox(t,1)}</article>
-<h2 style="margin-top:24px">영어 놀이</h2><div class="modes">
-<button class="mode" data-act="encards"><div class="bar" style="background:var(--sun)"></div><b>영어 카드</b><span>영어 표현을 보고 우리말 뜻을 떠올려요. 뒤집으면 정답과 예문이 나와요.</span></button>
-<button class="mode" data-act="quiz" data-m="en"><div class="bar" style="background:#8a76e0"></div><b>영어 짝꿍</b><span>우리말과 영어 표현을 짝지어요.</span></button>
-<button class="mode tts-only" data-act="quiz" data-m="listen"><div class="bar" style="background:#25a98f"></div><b>듣고 고르기</b><span>영어를 듣고 알맞은 우리말을 골라요. 소리를 켜 주세요!</span></button>
-</div><p class="note">‘국어’에서 고른 주제가 영어 놀이에도 똑같이 적용돼요.</p></div></section>`}
+const ETH={school:'학교',people:'가족·사람',food:'음식',animal:'동물',body:'몸·옷',home:'집·물건',weather:'날씨·자연',action:'움직임',feel:'기분·모양',time:'시간·숫자',place:'장소·탈것',expr:'자주 쓰는 표현'};
+const ENG=[
+['book','책','school','I read a book every night.','나는 매일 밤 책을 읽어요.'],
+['pencil','연필','school','Can I borrow your pencil?','네 연필 좀 빌려도 될까?'],
+['eraser','지우개','school','I need an eraser.','지우개가 필요해요.'],
+['desk','책상','school','My bag is on the desk.','내 가방은 책상 위에 있어요.'],
+['teacher','선생님','school','Our teacher is very kind.','우리 선생님은 아주 친절하세요.'],
+['student','학생','school','I am a student.','나는 학생이에요.'],
+['classroom','교실','school','Our classroom is on the second floor.','우리 교실은 2층에 있어요.'],
+['homework','숙제','school','I finished my homework.','나는 숙제를 끝냈어요.'],
+['ruler','자','school','Draw a line with a ruler.','자로 선을 그어요.'],
+['scissors','가위','school','Be careful with the scissors.','가위를 조심해요.'],
+['music','음악','school','I like music class.','나는 음악 시간이 좋아요.'],
+['science','과학','school','Science is fun.','과학은 재미있어요.'],
+['friend','친구','people','She is my best friend.','그 애는 나의 가장 친한 친구예요.'],
+['mother','엄마, 어머니','people','My mother is a doctor.','우리 엄마는 의사예요.'],
+['father','아빠, 아버지','people','My father cooks dinner.','아빠가 저녁을 요리해요.'],
+['brother','형, 오빠, 남동생','people','My brother is ten years old.','우리 형은 열 살이에요.'],
+['sister','언니, 누나, 여동생','people','My sister likes to dance.','우리 언니는 춤추는 걸 좋아해요.'],
+['grandma','할머니','people','I visit my grandma on Sundays.','일요일마다 할머니 댁에 가요.'],
+['baby','아기','people','The baby is sleeping.','아기가 자고 있어요.'],
+['doctor','의사','people','The doctor helps sick people.','의사는 아픈 사람을 도와요.'],
+['cook','요리사; 요리하다','people','The cook makes delicious food.','요리사가 맛있는 음식을 만들어요.'],
+['police officer','경찰관','people','The police officer helps us cross the street.','경찰관이 길 건너는 걸 도와줘요.'],
+['apple','사과','food','I eat an apple every day.','나는 매일 사과를 먹어요.'],
+['banana','바나나','food','Monkeys love bananas.','원숭이는 바나나를 정말 좋아해요.'],
+['milk','우유','food','I drink milk in the morning.','아침에 우유를 마셔요.'],
+['water','물','food','Can I have some water?','물 좀 마실 수 있을까요?'],
+['bread','빵','food','I want some bread.','빵을 좀 먹고 싶어요.'],
+['egg','달걀','food','I had an egg for breakfast.','아침으로 달걀을 먹었어요.'],
+['pizza','피자','food','Let’s eat pizza for lunch.','점심으로 피자 먹자.'],
+['juice','주스','food','Orange juice is my favorite.','오렌지 주스를 가장 좋아해요.'],
+['rice','밥, 쌀','food','Koreans eat rice every day.','한국 사람들은 매일 밥을 먹어요.'],
+['carrot','당근','food','Rabbits eat carrots.','토끼는 당근을 먹어요.'],
+['hungry','배고픈','food','I’m hungry. Let’s eat!','배고파요. 먹자!'],
+['delicious','맛있는','food','This cake is delicious.','이 케이크는 맛있어요.'],
+['dog','개','animal','My dog runs fast.','우리 개는 빨리 달려요.'],
+['cat','고양이','animal','The cat is under the table.','고양이가 탁자 밑에 있어요.'],
+['bird','새','animal','A bird is singing in the tree.','새가 나무에서 노래하고 있어요.'],
+['fish','물고기','animal','Fish live in the water.','물고기는 물에서 살아요.'],
+['rabbit','토끼','animal','The rabbit has long ears.','토끼는 귀가 길어요.'],
+['tiger','호랑이','animal','A tiger is big and strong.','호랑이는 크고 힘이 세요.'],
+['elephant','코끼리','animal','An elephant has a long nose.','코끼리는 코가 길어요.'],
+['monkey','원숭이','animal','The monkey can climb trees.','원숭이는 나무를 탈 수 있어요.'],
+['lion','사자','animal','The lion is the king of animals.','사자는 동물의 왕이에요.'],
+['frog','개구리','animal','The frog can jump high.','개구리는 높이 뛸 수 있어요.'],
+['duck','오리','animal','A duck is swimming in the pond.','오리가 연못에서 헤엄치고 있어요.'],
+['bear','곰','animal','The bear likes honey.','곰은 꿀을 좋아해요.'],
+['head','머리','body','Touch your head.','머리를 만져 봐요.'],
+['eye','눈','body','Close your eyes.','눈을 감아요.'],
+['nose','코','body','My nose is cold.','코가 시려요.'],
+['mouth','입','body','Open your mouth.','입을 벌려요.'],
+['hand','손','body','Raise your hand.','손을 들어요.'],
+['foot','발','body','My foot hurts.','발이 아파요.'],
+['leg','다리','body','A spider has eight legs.','거미는 다리가 여덟 개예요.'],
+['hair','머리카락','body','She has long hair.','그 애는 머리카락이 길어요.'],
+['cap','모자(챙 모자)','body','Where is my cap?','내 모자 어디 있지?'],
+['shoes','신발','body','Put on your shoes.','신발을 신어요.'],
+['jacket','재킷, 겉옷','body','Wear your jacket. It’s cold.','추우니까 겉옷을 입어요.'],
+['glasses','안경','body','My dad wears glasses.','우리 아빠는 안경을 써요.'],
+['door','문','home','Close the door, please.','문 좀 닫아 주세요.'],
+['window','창문','home','Open the window, please.','창문 좀 열어 주세요.'],
+['bed','침대','home','It’s time for bed.','잘 시간이에요.'],
+['chair','의자','home','Sit on the chair.','의자에 앉아요.'],
+['table','탁자, 식탁','home','Dinner is on the table.','저녁이 식탁 위에 있어요.'],
+['bag','가방','home','My bag is heavy.','내 가방은 무거워요.'],
+['clock','시계(벽시계)','home','Look at the clock.','시계를 봐요.'],
+['umbrella','우산','home','Take your umbrella. It’s raining.','비가 오니까 우산 가져가요.'],
+['box','상자','home','What’s in the box?','상자 안에 뭐가 있어?'],
+['ball','공','home','Let’s play with a ball.','공 가지고 놀자.'],
+['doll','인형','home','This is my doll.','이건 내 인형이에요.'],
+['phone','전화기','home','Where is my phone?','내 전화기 어디 있지?'],
+['sunny','맑은, 화창한','weather','It’s sunny today.','오늘은 맑아요.'],
+['rainy','비 오는','weather','It’s rainy outside.','밖에 비가 와요.'],
+['cloudy','흐린','weather','It’s cloudy and dark.','흐리고 어두워요.'],
+['snowy','눈 오는','weather','It’s snowy. Let’s make a snowman!','눈이 와요. 눈사람 만들자!'],
+['windy','바람 부는','weather','It’s windy. Hold your hat!','바람이 불어요. 모자를 잡아요!'],
+['hot','더운, 뜨거운','weather','It’s hot in summer.','여름에는 더워요.'],
+['cold','추운, 차가운','weather','It’s cold in winter.','겨울에는 추워요.'],
+['sun','해, 태양','weather','The sun is bright.','해가 밝아요.'],
+['moon','달','weather','The moon is round tonight.','오늘 밤 달이 둥글어요.'],
+['star','별','weather','I can see many stars.','별이 많이 보여요.'],
+['tree','나무','weather','There is a big tree in the park.','공원에 큰 나무가 있어요.'],
+['flower','꽃','weather','This flower smells good.','이 꽃은 향기가 좋아요.'],
+['run','달리다','action','I can run fast.','나는 빨리 달릴 수 있어요.'],
+['jump','뛰다, 점프하다','action','Can you jump rope?','너 줄넘기 할 수 있어?'],
+['swim','수영하다','action','I can swim.','나는 수영할 수 있어요.'],
+['sing','노래하다','action','Let’s sing together.','같이 노래하자.'],
+['dance','춤추다','action','I like to dance.','나는 춤추는 걸 좋아해요.'],
+['read','읽다','action','I read comic books.','나는 만화책을 읽어요.'],
+['write','쓰다','action','Write your name here.','여기에 이름을 써요.'],
+['draw','그리다','action','I like to draw pictures.','나는 그림 그리는 걸 좋아해요.'],
+['sleep','자다','action','I sleep at nine.','나는 9시에 자요.'],
+['wash','씻다','action','Wash your hands.','손을 씻어요.'],
+['help','돕다','action','Can you help me?','나 좀 도와줄래?'],
+['play','놀다, (운동을) 하다','action','Let’s play soccer.','축구 하자.'],
+['come','오다','action','Come here, please.','이리 와 주세요.'],
+['go','가다','action','Let’s go to the park.','공원에 가자.'],
+['happy','행복한, 기쁜','feel','I’m happy today.','나는 오늘 기뻐요.'],
+['sad','슬픈','feel','Why are you sad?','왜 슬퍼?'],
+['angry','화난','feel','Don’t be angry.','화내지 마.'],
+['tired','피곤한','feel','I’m tired. I want to sleep.','피곤해요. 자고 싶어요.'],
+['scared','무서운, 겁먹은','feel','I’m scared of the dark.','나는 어둠이 무서워요.'],
+['big','큰','feel','The elephant is big.','코끼리는 커요.'],
+['small','작은','feel','The ant is small.','개미는 작아요.'],
+['long','긴','feel','The snake is long.','뱀은 길어요.'],
+['short','짧은, 키가 작은','feel','My pencil is short.','내 연필은 짧아요.'],
+['tall','키가 큰','feel','My dad is tall.','우리 아빠는 키가 커요.'],
+['fast','빠른, 빨리','feel','The cheetah is fast.','치타는 빨라요.'],
+['pretty','예쁜','feel','What a pretty dress!','정말 예쁜 원피스다!'],
+['Monday','월요일','time','Today is Monday.','오늘은 월요일이에요.'],
+['Friday','금요일','time','I have piano class on Friday.','금요일에 피아노 수업이 있어요.'],
+['Sunday','일요일','time','We go hiking on Sunday.','일요일에 등산을 가요.'],
+['morning','아침','time','Good morning, everyone!','모두 좋은 아침이에요!'],
+['night','밤','time','Good night, Mom.','엄마, 안녕히 주무세요.'],
+['today','오늘','time','What day is it today?','오늘 무슨 요일이야?'],
+['tomorrow','내일','time','See you tomorrow!','내일 보자!'],
+['seven','7, 일곱','time','I get up at seven.','나는 7시에 일어나요.'],
+['twelve','12, 열둘','time','It’s twelve o’clock. Lunch time!','12시예요. 점심시간!'],
+['twenty','20, 스물','time','There are twenty students in my class.','우리 반에는 학생이 스무 명 있어요.'],
+['hundred','100, 백','time','I got a hundred on the test!','시험에서 100점 받았어요!'],
+['birthday','생일','time','Happy birthday to you!','생일 축하해!'],
+['school','학교','place','I go to school by bus.','나는 버스를 타고 학교에 가요.'],
+['park','공원','place','Let’s play in the park.','공원에서 놀자.'],
+['library','도서관','place','I borrow books at the library.','도서관에서 책을 빌려요.'],
+['hospital','병원','place','The hospital is next to the bank.','병원은 은행 옆에 있어요.'],
+['zoo','동물원','place','We saw pandas at the zoo.','동물원에서 판다를 봤어요.'],
+['store','가게','place','I bought milk at the store.','가게에서 우유를 샀어요.'],
+['home','집','place','Let’s go home.','집에 가자.'],
+['bus','버스','place','The bus is coming.','버스가 오고 있어요.'],
+['bike','자전거','place','I ride my bike every day.','나는 매일 자전거를 타요.'],
+['car','자동차','place','My uncle has a red car.','삼촌은 빨간 자동차가 있어요.'],
+['train','기차','place','The train is very fast.','기차는 아주 빨라요.'],
+['airplane','비행기','place','I want to fly in an airplane.','비행기를 타고 날아 보고 싶어요.'],
+['How are you?','어떻게 지내? (안부 묻기)','expr','How are you? I’m fine, thank you.','잘 지내? 응, 잘 지내. 고마워.'],
+['Nice to meet you.','만나서 반가워.','expr','Hi, I’m Mina. Nice to meet you.','안녕, 나는 미나야. 만나서 반가워.'],
+['What’s your name?','이름이 뭐야?','expr','What’s your name? My name is Jun.','이름이 뭐야? 내 이름은 준이야.'],
+['How old are you?','몇 살이야?','expr','How old are you? I’m nine years old.','몇 살이야? 나는 아홉 살이야.'],
+['What’s this?','이건 뭐야?','expr','What’s this? It’s a pencil case.','이건 뭐야? 필통이야.'],
+['What time is it?','몇 시야?','expr','What time is it? It’s three o’clock.','몇 시야? 3시야.'],
+['How’s the weather?','날씨 어때?','expr','How’s the weather? It’s sunny.','날씨 어때? 맑아.'],
+['Can you swim?','너 수영할 수 있어?','expr','Can you swim? Yes, I can.','너 수영할 수 있어? 응, 할 수 있어.'],
+['Let’s play soccer.','축구 하자.','expr','Let’s play soccer after school.','방과 후에 축구 하자.'],
+['I like apples.','나는 사과를 좋아해.','expr','I like apples. Do you like apples?','나는 사과를 좋아해. 너도 사과 좋아해?'],
+['Do you like pizza?','피자 좋아해?','expr','Do you like pizza? Yes, I do.','피자 좋아해? 응, 좋아해.'],
+['Where is my bag?','내 가방 어디 있어?','expr','Where is my bag? It’s under the desk.','내 가방 어디 있어? 책상 밑에 있어.'],
+['How many apples?','사과가 몇 개야?','expr','How many apples? Five apples.','사과가 몇 개야? 다섯 개야.'],
+['How much is it?','얼마예요?','expr','How much is it? It’s two thousand won.','얼마예요? 이천 원이에요.'],
+['Whose bag is this?','이건 누구 가방이야?','expr','Whose bag is this? It’s mine.','이건 누구 가방이야? 내 거야.'],
+['What day is it today?','오늘 무슨 요일이야?','expr','What day is it today? It’s Wednesday.','오늘 무슨 요일이야? 수요일이야.'],
+['May I come in?','들어가도 될까요?','expr','May I come in? Sure, come in.','들어가도 될까요? 그럼요, 들어와요.'],
+['Sit down, please.','앉으세요.','expr','Sit down, please. Open your books.','앉으세요. 책을 펴세요.'],
+['Don’t run.','뛰지 마.','expr','Don’t run in the hallway.','복도에서 뛰지 마.'],
+['I’m sorry.','미안해.','expr','I’m sorry. Are you okay?','미안해. 괜찮아?'],
+['That’s okay.','괜찮아.','expr','I’m sorry. That’s okay.','미안해. 괜찮아.'],
+['Thank you.','고마워.','expr','Thank you for your help.','도와줘서 고마워.'],
+['Good job!','잘했어!','expr','You got a hundred! Good job!','100점이구나! 잘했어!'],
+['Help me, please.','도와주세요.','expr','This box is heavy. Help me, please.','이 상자가 무거워요. 도와주세요.'],
+['I’m hungry.','배고파.','expr','I’m hungry. What’s for lunch?','배고파. 점심 뭐야?'],
+['What do you want?','뭘 원해?','expr','What do you want for your birthday?','생일에 뭘 갖고 싶어?'],
+['Look at this!','이것 좀 봐!','expr','Look at this! It’s a rainbow!','이것 좀 봐! 무지개야!'],
+['See you later.','나중에 봐.','expr','Bye! See you later.','안녕! 나중에 봐.'],
+['Here you are.','여기 있어.','expr','Can I have some water? Here you are.','물 좀 줄래? 여기 있어.'],
+['Be careful!','조심해!','expr','Be careful! The floor is wet.','조심해! 바닥이 젖었어.']
+];
+
+// ===== 영어 놀이 (초등 3~4학년 교과서 낱말·표현) =====
+const EW=ENG.map((a,i)=>({i,id:'e:'+a[0],en:a[0],ko:a[1],th:a[2],ex:a[3],exk:a[4]}));
+const eSay=t=>say({w:t,en:t,ex:'',ex2:'',ee:'',ee2:''},'en');
+const espk=(t,sm)=>`<button class="spk${sm?' sm':''}" data-act="esay" data-t="${esc(t)}" aria-label="영어 소리 듣기">${SPK}</button>`;
+const ePool=()=>{const t=S.eth||'all';return t==='all'?EW:EW.filter(w=>w.th===t)};
+const eLv=w=>((P.e||{})[w.id]||{}).c||0;
+function eRec(w,ok){P.e=P.e||{};const r=P.e[w.id]||(P.e[w.id]={c:0,x:0});if(ok){r.c=Math.min(5,r.c+1)}else{r.x++;r.c=Math.max(0,r.c-1)}touch();save()}
+function eToday(){const t=fmt(new Date());let h=7;for(const ch of t)h=(h*37+ch.charCodeAt(0))%9973;const L=EW.filter(w=>w.th!=='expr');return L[h%L.length]}
+function eBlank(w){const re=new RegExp('\\b('+w.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(s|es)?\\b','i');const m=w.ex.match(re);return m?{s:w.ex.replace(re,'<span class="blank">?</span>'),word:m[0]}:null}
+function eDistract(w,key,n){const pool=EW.filter(o=>o!==w&&(o.th==='expr')===(w.th==='expr')&&o[key]!==w[key]);const same=shuffle(pool.filter(o=>o.th===w.th)),other=shuffle(pool.filter(o=>o.th!==w.th));const out=[],seen=new Set([w[key]]);for(const o of [...same,...other]){if(out.length>=n)break;if(!seen.has(o[key])){seen.add(o[key]);out.push(o)}}return out}
+function mkEng(m){let p=ePool();if(m==='fill')p=p.filter(w=>w.th!=='expr'&&eBlank(w));if(p.length<4)p=m==='fill'?EW.filter(w=>w.th!=='expr'):EW;
+const pick=shuffle(shuffle(p.slice()).sort((a,b)=>eLv(a)-eLv(b)).slice(0,m==='card'?Math.min(20,p.length):10));
+const qs=pick.map((w,k)=>{const dir=m==='match'?k%2:m==='listen'?0:2;return{w,dir,opts:shuffle([w,...eDistract(w,dir===1||dir===2?'en':'ko',3)]),pick:-1}});
+S.eg={m,qs,i:0,score:0,earned:0,flip:false};S.view='eng';touch();save();render();window.scrollTo(0,0);if(m==='listen')setTimeout(()=>eSay(qs[0].w.en),300)}
+const EQN={card:'영어 카드',match:'영어 짝꿍',listen:'듣고 고르기',fill:'문장 완성'};
+function engView(){const G=S.eg;
+if(G.m==='card'){const w=G.qs[G.i].w;return`<section class="band"><div class="stage"><div class="prog"><span>${G.i+1} / ${G.qs.length}</span><div class="tr"><div style="width:${(G.i+1)/G.qs.length*100}%"></div></div><span class="echip">${ETH[w.th]}</span></div>
+<div class="flipwrap"><div class="card3d${G.flip?' on':''}" data-act="eflip" role="button" tabindex="0" aria-label="카드 뒤집기">
+<div class="face front" aria-hidden="${G.flip}"><div><div class="word long" lang="en">${esc(w.en)}</div><div class="row" style="justify-content:center;margin-top:8px">${espk(w.en)}</div><p class="hint">무슨 뜻일까? 소리 내어 읽어 보고 카드를 눌러 봐요</p></div></div>
+<div class="face back" aria-hidden="${!G.flip}"><div class="word" style="font-size:clamp(28px,6vw,40px)">${esc(w.ko)}</div><p class="engl" lang="en" style="font-size:20px"><b>${esc(w.en)}</b> ${espk(w.en,1)}</p><div class="exbox"><p lang="en">${esc(w.ex)} ${espk(w.ex,1)}</p><p class="note" style="margin:4px 0 0">${esc(w.exk)}</p></div></div>
+</div></div>
+<div class="fcnav"><button class="btn g" data-act="ePrev">← 앞으로</button><button class="btn c" data-act="eMark" data-ok="0">아직 몰라요</button><button class="btn y" data-act="eMark" data-ok="1">알아요!</button><button class="btn g" data-act="eNext">다음 →</button></div>
+<p class="note">스피커를 눌러 원어민 발음을 듣고 따라 말해 봐요. ‘알아요!’를 누를수록 그 낱말은 덜 나와요.</p></div></section>`}
+if(G.i>=G.qs.length){const n=G.qs.length,s=G.score,st=s===n?3:s>=n*.7?2:s>=n*.4?1:0;
+return`<section class="band"><div class="stage"><div class="qcard result"><h2>${EQN[G.m]} 끝!</h2><div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
+<div class="gainrow">${charSVG(P.eq,"mini")}<p class="gain">별사탕 +${G.earned}</p></div><p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p>
+<ul class="rlist">${G.qs.map(q=>{const ok=q.opts[q.pick]===q.w;return`<li><span class="mk" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'O':'X'}</span><span lang="en"><b>${esc(q.w.en)}</b></span> · ${esc(q.w.ko)}</li>`}).join('')}</ul>
+<div class="row" style="justify-content:center"><button class="btn y" data-act="egame" data-m="${G.m}">한 번 더!</button><button class="btn g" data-act="tab" data-t="study">다른 놀이</button></div></div></div></section>`}
+const q=G.qs[G.i],w=q.w,done=q.pick>=0,right=done&&q.opts[q.pick]===w;let ask,body,lab,en=false;
+if(q.dir===0&&G.m==='listen'){ask='영어를 듣고 알맞은 뜻을 골라요';body=`<div class="row" style="justify-content:center;margin:10px 0"><button class="btn y listen" data-act="esay" data-t="${esc(w.en)}">들어 보기</button></div>${done?`<div class="qtext" lang="en" style="text-align:center"><b>${esc(w.en)}</b></div>`:''}`;lab=o=>esc(o.ko)}
+else if(q.dir===0){ask='이 영어와 뜻이 같은 우리말은?';body=`<div class="word long" lang="en" style="text-align:center">${esc(w.en)} ${espk(w.en)}</div>`;lab=o=>esc(o.ko)}
+else if(q.dir===1){ask='이 우리말을 영어로 하면?';body=`<div class="word${w.ko.length>8?' long':''}" style="text-align:center;font-size:clamp(28px,6vw,40px)">${esc(w.ko)}</div>`;lab=o=>esc(o.en);en=true}
+else{const b=eBlank(w);ask='빈칸에 들어갈 알맞은 영어 낱말은?';body=`<div class="qtext" lang="en">${done?esc(w.ex).replace(new RegExp('\\b('+b.word+')\\b'),'<b class="hl">$1</b>'):esc(w.ex.replace(new RegExp('\\b'+b.word+'\\b'),'@@')).replace('@@','<span class="blank">?</span>')}</div><p class="note" style="text-align:center;margin:6px 0 0">${esc(w.exk)}</p>`;const suf=b.word.slice(w.en.length),cap=/^[A-Z]/.test(b.word)&&/^[a-z]/.test(w.en);lab=o=>{let t=o===w?b.word:o.en+suf;if(cap)t=t[0].toUpperCase()+t.slice(1);return esc(t)};en=true}
+return`<section class="band"><div class="stage"><div class="prog"><span>${G.i+1} / ${G.qs.length}</span><div class="tr"><div style="width:${(G.i+(done?1:0))/G.qs.length*100}%"></div></div><span>맞힌 개수 ${G.score}</span></div>
+<div class="qcard"><div class="ask">${EQN[G.m]} · ${ask}</div>${body}
+<div class="opts">${q.opts.map((o,k)=>{let c='opt'+(en?' small':'');if(done){if(o===w)c+=' right';else if(k===q.pick)c+=' wrong'}return`<button class="${c}" data-act="eans" data-k="${k}" ${done?'disabled':''} ${en?'lang="en"':''}>${lab(o)}</button>`}).join('')}</div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?'딩동댕! 맞았어요':'아쉬워요! 정답은 ‘'+esc(w.en)+'’'}</h3><p lang="en" style="font-size:22px;margin:4px 0"><b>${esc(w.en)}</b> ${espk(w.en,1)} = ${esc(w.ko)}</p><div class="exbox"><p lang="en">${esc(w.ex)} ${espk(w.ex,1)}</p><p class="note" style="margin:4px 0 0">${esc(w.exk)}</p></div></div>
+<button class="btn y next" data-act="eQn">${G.i+1<G.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}</div></div></section>`}
+function eAns(k){const G=S.eg,q=G.qs[G.i];if(q.pick>=0)return;q.pick=k;const ok=q.opts[k]===q.w;if(ok){G.score++;P.stars++;earn(2);G.earned+=2}eRec(q.w,ok);render();if(ok||1)eSay(q.w.en);const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function englishHTML(){const t=eToday(),th=S.eth||'all';return`<section class="band"><div class="wrap">
+<article class="today encard"><div class="lbl">Today’s word · ${ETH[t.th]}</div><div class="word" lang="en" style="font-size:clamp(34px,7vw,52px)">${esc(t.en)} ${espk(t.en)}</div><p class="mean">뜻: <b class="jua" style="font-size:24px">${esc(t.ko)}</b></p><div class="exbox"><p lang="en">${esc(t.ex)} ${espk(t.ex,1)}</p><p class="note" style="margin:4px 0 0">${esc(t.exk)}</p></div></article>
+<h2 style="margin-top:24px">영어 놀이</h2><p class="note" style="margin:4px 0 12px">초등 3~4학년 교과서에 자주 나오는 낱말·표현 ${EW.length}개</p>
+<div class="cats echips">${[['all','모두'],...Object.entries(ETH)].map(([k,n])=>`<button data-act="eth" data-t="${k}" aria-pressed="${th===k}">${n}</button>`).join('')}</div>
+<div class="modes">
+<button class="mode" data-act="egame" data-m="card"><div class="bar" style="background:var(--sun)"></div><b>영어 카드</b><span>영어를 보고 뜻을 떠올려요. 소리를 듣고 따라 말해요.</span></button>
+<button class="mode" data-act="egame" data-m="match"><div class="bar" style="background:#8a76e0"></div><b>영어 짝꿍</b><span>영어 ↔ 우리말을 번갈아 맞혀요.</span></button>
+<button class="mode tts-only" data-act="egame" data-m="listen"><div class="bar" style="background:#25a98f"></div><b>듣고 고르기</b><span>영어를 듣고 뜻을 골라요. 소리를 켜 주세요!</span></button>
+<button class="mode" data-act="egame" data-m="fill"><div class="bar" style="background:#ff8a5b"></div><b>문장 완성</b><span>영어 문장의 빈칸에 알맞은 낱말을 넣어요.</span></button>
+</div><p class="note">‘자주 쓰는 표현’에는 How are you?, What time is it? 같은 교과서 대화 표현이 들어 있어요. <button class="linkb" data-act="encards">우리말 낱말의 영어 뜻 카드 보기</button></p></div></section>`}
 function render(keepFocus){
-if(!P.me&&S.view!=='start')S.view='start';
-document.querySelector('.top .home').hidden=['home','start','closet','rank'].includes(S.view);updCoins();
-{const tb=document.getElementById('tabs');tb.hidden=S.view==='start';const cur=S.view==='home'?S.tab:S.view==='closet'||S.view==='rank'?S.view:(S.q&&S.view==='quiz'&&S.q.m==='daily')||(S.view==='cards'&&S.fc&&S.fc.daily)?'quest':S.view==='quiz'&&S.q&&S.q.m==='surprise'?'pet':'study';for(const x of tb.children)x.setAttribute('aria-current',x.dataset.t===cur?'page':'false')}
+if(!P.me&&S.view!=='start'&&S.view!=='who')S.view='start';{const w=document.getElementById('whoN');if(w)w.textContent=P.me?P.me.nick:'친구 고르기'}
+document.querySelector('.top .home').hidden=['home','start','closet','rank','who'].includes(S.view);updCoins();
+{const tb=document.getElementById('tabs');tb.hidden=S.view==='start'||S.view==='who';const cur=S.view==='home'?S.tab:S.view==='closet'||S.view==='rank'?S.view:(S.q&&S.view==='quiz'&&S.q.m==='daily')||(S.view==='cards'&&S.fc&&S.fc.daily)?'quest':S.view==='quiz'&&S.q&&S.q.m==='surprise'?'pet':'study';for(const x of tb.children)x.setAttribute('aria-current',x.dataset.t===cur?'page':'false')}
+if(S.view==='who'){app.innerHTML=whoView();return}
 if(S.view==='start'){app.innerHTML=startView();return}
 if(S.view==='closet'){app.innerHTML=closetView();return}
 if(S.view==='rank'){app.innerHTML=rankView();return}
 if(S.view==='math'){app.innerHTML=mathView();return}
 if(S.view==='case'){app.innerHTML=caseView();return}
+if(S.view==='eng'){app.innerHTML=engView();return}
 if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 }
 function seeCard(){if(!S.fc||!S.fc.daily)return;const D=daily();const id=S.fc.list[S.fc.i].id;if(!D.seen.includes(id)){D.seen.push(id);touch();checkDone();save()}}
@@ -1602,6 +1992,13 @@ if(tts){try{await tts.speak(text,{language:en?'en':'ko',rate:f==='w'?.85:.95});r
 if(hasSS)ssSay(text,en)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
 if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
+if(a==='esay'){e.stopPropagation();eSay(b.dataset.t);return}
+if(a==='eflip'){S.eg.flip=!S.eg.flip;render();return}
+if(a==='egame'){mkEng(b.dataset.m);return}
+if(a==='eth'){S.eth=b.dataset.t;render();return}
+if(a==='eans'){eAns(+b.dataset.k);return}
+if(a==='eQn'){S.eg.i++;render();window.scrollTo(0,0);if(S.eg.m==='listen'&&S.eg.qs[S.eg.i])setTimeout(()=>eSay(S.eg.qs[S.eg.i].w.en),250);return}
+if(a==='ePrev'||a==='eNext'||a==='eMark'){const G=S.eg;if(a==='eMark'){const w=G.qs[G.i].w;eRec(w,b.dataset.ok==='1');if(b.dataset.ok==='1'){P.stars++;}}if(a==='ePrev')G.i=(G.i-1+G.qs.length)%G.qs.length;else G.i=(G.i+1)%G.qs.length;G.flip=false;render();return}
 if(a==='eng'){S.eng=!S.eng;try{localStorage.setItem(KEY+'-eng',S.eng?'1':'0')}catch(e){}applyEng();return}
 if(a==='tab'){const t=b.dataset.t;if(t==='closet'){S.msg='';S.welcome=0;S.slot=S.slot||'body';go('closet')}else if(t==='rank'){go('rank');pushRank().then(loadRank).then(()=>{if(S.view==='rank')render()})}else{S.tab=t;if(t==='study'&&S.view==='math')S.sub=S.mq&&S.mq.isL?'logic':'math';if(t==='study'&&S.view==='case')S.sub='logic';go('home')}return}
 if(a==='qmath'){S.tab='study';S.sub='math';go('home');return}
@@ -1625,6 +2022,12 @@ else if(a==='item'){const it=IT[b.dataset.id];P.eq=P.eq||{};P.own=P.own||{};
  else S.msg=`별사탕이 ${it.p-(P.coins||0)}개 더 필요해요. 퀴즈를 풀고 모아 봐요!`;
  save();queueRank();render()}
 else if(a==='rank'){go('rank');loadRank().then(()=>{if(S.view==='rank')render()})}
+else if(a==='who'){S.pedit=false;S.delAsk=null;go('who')}
+else if(a==='prof'){switchProf(b.dataset.id)}
+else if(a==='padd'){addProf()}
+else if(a==='pedit'){S.pedit=!S.pedit;S.delAsk=null;render()}
+else if(a==='pdel'){S.delAsk=b.dataset.id;render()}
+else if(a==='pdelyes'){delProf(b.dataset.id)}
 else if(a==='renick'){S.nickDraft=null;S.nickMsg='';go('start')}
 else if(a==='nickIdea'){S.nickDraft=newNick();S.nickMsg='';render()}
 else if(a==='nickOk'){const v=(document.getElementById('nick')||{}).value||'';const err=nickErr(v);if(err){S.nickDraft=v;S.nickMsg=err;render();return}setNick(v);S.nickDraft=null;S.nickMsg='';go('home')}
@@ -1653,18 +2056,19 @@ document.addEventListener('keydown',e=>{if(S.view!=='cards'||e.target.tagName===
 if(e.key==='ArrowRight'){S.fc.i=(S.fc.i+1)%S.fc.list.length;S.fc.flip=false;render()}
 else if(e.key==='ArrowLeft'){S.fc.i=(S.fc.i-1+S.fc.list.length)%S.fc.list.length;S.fc.flip=false;render()}
 else if(e.key===' '||e.key==='Enter'){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();S.fc.flip=!S.fc.flip;seeCard();render()}});
+try{if(PROF.list.length>1&&!sessionStorage.getItem(PKEY+'-ok'))S.view='who'}catch(e){}
 applyEng();render();
 (async()=>{if(!window.claude||!window.claude.use)return;
 claude.use('tts').then(t=>{if(t){tts=t;document.body.classList.add('tts')}}).catch(()=>{});
-try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
-const doc=db.collection('data/users/'+id).doc('progress');
+try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;dbH={db,id};await connectDb()}catch(e){}})();
+async function connectDb(){if(!dbH)return;const pid=PROF.cur;dbDoc=null;try{const doc=dbH.db.collection('data/users/'+dbH.id).doc(pid==='p1'?'progress':'progress-'+pid);
 const timer=new Promise(r=>setTimeout(()=>r(null),10000));
-const r=await Promise.race([doc.get(),timer]);
+const r=await Promise.race([doc.get(),timer]);if(PROF.cur!==pid)return;
 const un=x=>{if(!x)return null;if(typeof x.data==='function')return x.data();if(x.w)return x;if(x.data&&x.data.w)return x.data;if(x.value&&x.value.w)return x.value;return null};
 const d=un(r);dbDoc=doc;synced=true;
-if(d&&d.w&&(d.t||0)>(P.t||0)){P=Object.assign(blankP(),d);try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+if(d&&d.w&&(d.t||0)>(P.t||0)){P=Object.assign(blankP(),d);try{localStorage.setItem(pKey(pid),JSON.stringify(P))}catch(e){}updCoins()}
 else if(P.t)save();
-if(S.view==='home')render()}catch(e){}})();
+if(S.view==='home'||S.view==='start'||S.view==='who')render()}catch(e){}}
 }
 </script>
 </body></html>
