@@ -2007,7 +2007,16 @@ const DANCES=[
 {id:'nonstop',g:'오마이걸',s:'살짝 설렜어',y:2020,n:'밀당 춤',c:'#c97adf',d:'두 손바닥으로 벽을 밀듯이 쭉 밀었다가, 다시 가슴으로 쏙 당겨요. 밀고 당기고!',
  f:[dp({a:[-90,-90,90,90],x:3,d:320}),dp({a:[-30,150,30,-150],x:-2,d:320})]},
 {id:'bopeep',g:'티아라',s:'보핍보핍',y:2009,n:'고양이 춤',c:'#d4613a',d:'손을 고양이 발처럼 동그랗게 말고, 얼굴 옆에서 번갈아 “냥!” 하고 할퀴는 흉내를 내요.',p:'fist',
- f:[dp({a:[-70,160,45,-120],h:-10,x:-2,d:300}),dp({a:[-50,120,70,-160],h:10,x:2,d:300})]}
+ f:[dp({a:[-70,160,45,-120],h:-10,x:-2,d:300}),dp({a:[-50,120,70,-160],h:10,x:2,d:300})]},
+{id:'nextlv',g:'에스파',s:'Next Level',y:2021,n:'ㄷ 춤',c:'#6c7bff',d:'두 팔을 각지게 꺾어서 한글 자음 하나를 만들어요. 그 모양 그대로 박자에 맞춰 쿵쿵!',
+ f:[dp({a:[-20,90,60,-90],d:300}),dp({a:[-20,90,60,-90],y:5,g:[-16,2,16,-2],x:3,d:200}),dp({a:[-60,90,20,-90],d:300}),dp({a:[-60,90,20,-90],y:5,g:[-16,2,16,-2],x:-3,d:200})]},
+{id:'whip',g:'에스파',s:'Whiplash',y:2024,n:'어깨 튕기기 춤',c:'#9aa7b8',d:'두 팔을 대각선으로 길게 쭉 뻗어 선을 만들고, 어깨를 툭툭 튕겨요.',
+ f:[dp({a:[-135,-135,45,45],d:280}),dp({a:[-135,-135,45,45],sl:-8,d:160}),dp({a:[-45,-45,135,135],d:280}),dp({a:[-45,-45,135,135],sr:-8,d:160})]},
+{id:'hdrop',g:'리센느',s:'Heart Drop',y:2025,n:'하트 떨어뜨리기',c:'#ff6fa0',d:'머리 위에서 두 손으로 하트를 만들었다가, 하트를 거꾸로 뒤집어 아래로 툭 떨어뜨려요. 그리고 모델처럼 당당하게 걸어요!',p:'heart',
+ f:[dp({a:[-150,165,150,-165],d:420}),dp({a:[-40,150,40,-150],d:300}),dp({a:[-28,165,28,-165],y:3,d:250}),dp({a:[-20,-10,20,10],x:-5,g:[-16,2,4,2],t:-3,d:280}),dp({a:[-20,-10,20,10],x:5,g:[-4,-2,16,-2],t:3,d:280})]},
+{id:'pretty',g:'리센느',s:'Pretty Girl',y:2026,n:'고무장갑 손춤',c:'#ff9ec7',d:'분홍 고무장갑을 낀 것처럼 두 손을 쫙 펴서 얼굴 옆에서 살랑살랑 흔들어요.',p:'glove',
+ f:[dp({a:[-60,165,60,195],x:-2,h:-6,d:260}),dp({a:[-60,195,60,165],x:2,h:6,d:260})]}
+
 ];
 const DGX=['르세라핌','아일릿','레드벨벳','(여자)아이들'];
 const vv=(a,l)=>[Math.sin(a*Math.PI/180)*l,Math.cos(a*Math.PI/180)*l];
@@ -2021,9 +2030,10 @@ const lim=ln(SL,EL)+ln(EL,HL)+ln(SR,ER)+ln(ER,HR)+ln(H,KL)+ln(KL,FL)+ln(H,KR)+ln
 const q=s=>svg.querySelector(s);q('.dl').setAttribute('d',lim);
 const sk=add(H,180+P0.t,14);q('.dsk').setAttribute('d',`M${(sk[0]-9).toFixed(1)} ${sk[1].toFixed(1)}L${(sk[0]+9).toFixed(1)} ${sk[1].toFixed(1)}L${(H[0]+19).toFixed(1)} ${(H[1]+10).toFixed(1)}L${(H[0]-19).toFixed(1)} ${(H[1]+10).toFixed(1)}Z`);
 q('.dh').setAttribute('transform',`translate(${Hd[0].toFixed(1)} ${Hd[1].toFixed(1)}) rotate(${(-(P0.t+P0.h)).toFixed(1)})`);
-const r=dc.p==='fist'?6:4.5;for(const [cl,p] of [['.dhl',HL],['.dhr',HR]]){const c=q(cl);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',r)}
+const r=dc.p==='fist'?6:dc.p==='glove'?7.5:4.5;for(const [cl,p] of [['.dhl',HL],['.dhr',HR]]){const c=q(cl);c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',r)}
 const sh=q('.dsh');const air=Math.max(0,-P0.y);sh.setAttribute('cx',x.toFixed(1));sh.setAttribute('rx',(30-air*.5).toFixed(1));
 const ex=q('.dex');if(ex){if(dc.p==='tt')ex.setAttribute('d',`M${HL[0]-6} ${HL[1]-3}h12M${HL[0]} ${HL[1]-3}v12M${HR[0]-6} ${HR[1]-3}h12M${HR[0]} ${HR[1]-3}v12`);
+else if(dc.p==='heart'){const mx=(HL[0]+HR[0])/2,my=(HL[1]+HR[1])/2,f=my>86?-1:1,u=v=>(my+v*f).toFixed(1);ex.style.display=Math.abs(HL[0]-HR[0])>20?'none':'';ex.setAttribute('d',`M${mx} ${u(7)}C${mx-14} ${u(-3)} ${mx-7} ${u(-13)} ${mx} ${u(-5)}C${mx+7} ${u(-13)} ${mx+14} ${u(-3)} ${mx} ${u(7)}Z`)}
 else if(dc.p==='point'){const fp=(E,Hh)=>{const d=[Hh[0]-E[0],Hh[1]-E[1]],l=Math.hypot(...d)||1;return ln(Hh,[Hh[0]+d[0]/l*9,Hh[1]+d[1]/l*9])};ex.setAttribute('d',fp(EL,HL)+fp(ER,HR))}}}
 function danceSVG(dc,cls){return`<svg class="dfig${cls?' '+cls:''}" data-dz="${dc.id}" viewBox="35 24 130 208" role="img" aria-label="막대 인형이 춤을 춰요">
 <ellipse class="dsh" cx="100" cy="221" rx="30" ry="5" fill="rgba(0,40,60,.12)"/>
@@ -2033,8 +2043,8 @@ ${dc.p==='helmet'?`<path d="M-19 -2a19 19 0 0 1 38 0z" fill="${dc.c}" stroke="#2
 <path d="${dc.id==='tt'?'M-4 12q4 -3 8 0':'M-4 10q4 4 8 0'}" fill="none" stroke="#2b3a4a" stroke-width="2" stroke-linecap="round"/></g>
 <path class="dsk" fill="${dc.c}" opacity=".9"/>
 <path class="dl" fill="none" stroke="#2b3a4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="dhl" r="4.5" fill="#2b3a4a"/><circle class="dhr" r="4.5" fill="#2b3a4a"/>
-${dc.p==='tt'||dc.p==='point'?`<path class="dex" fill="none" stroke="${dc.c}" stroke-width="4" stroke-linecap="round"/>`:''}
+<circle class="dhl" r="4.5" fill="${dc.p==='glove'?'#ff6fae':'#2b3a4a'}"/><circle class="dhr" r="4.5" fill="${dc.p==='glove'?'#ff6fae':'#2b3a4a'}"/>
+${dc.p==='heart'?`<path class="dex" fill="#ff4f8b" stroke="#fff" stroke-width="1.5"/>`:''}${dc.p==='tt'||dc.p==='point'?`<path class="dex" fill="none" stroke="${dc.c}" stroke-width="4" stroke-linecap="round"/>`:''}
 </svg>`}
 let dRaf=0;const DMAP=Object.fromEntries(DANCES.map(d=>[d.id,d]));
 function dTick(now){const figs=document.querySelectorAll('svg.dfig');if(!figs.length){dRaf=0;return}
