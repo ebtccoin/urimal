@@ -199,8 +199,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .qpill b{font-family:Jua;font-weight:400;font-size:22px}.qpill span{font-size:15px}.qpill.ok{background:var(--okbg);color:var(--ok)}
 .start{min-height:calc(100vh - 60px)}
 /* 과목 탭 · 수학 */
-.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
+.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
 .subj button{border-radius:14px;font-family:Jua;font-size:21px;background:var(--soft);color:var(--mute);min-height:50px}
+.subj button{padding:0 2px}.subj small{display:block;font-size:16px;line-height:1.15;white-space:nowrap}
+.mykind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mykind button{border-radius:999px;padding:0 14px;border:2px solid var(--line);background:var(--card);font-size:16px}.mykind button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff}
+.mypic{margin:4px auto 12px;max-width:380px;border-radius:18px;overflow:hidden;border:2px solid var(--line)}.mypic.ob{max-width:190px;padding:10px;background:var(--soft)}.mart{display:block;width:100%;height:auto}
+.opts.mypo{grid-template-columns:repeat(2,minmax(0,1fr))}.mypo .opt{padding:8px;display:grid;place-items:center}.mypo .mart{max-width:120px}
+.mybook{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.mycard{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}.mycard .mye{font-size:34px;line-height:1;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 18%,#fff)}
+.mycard .mye.pic{width:100px;height:80px;border-radius:12px;overflow:hidden}
+.mycard b{display:block;font-family:Jua;font-weight:400;font-size:23px}.mycard em{display:block;font-style:normal;color:var(--mute);font-size:15px}.mycard p{margin:4px 0;font-size:17px;line-height:1.6}.mycard small{font-size:14px;color:var(--mute)}
+.opt.myo{font-size:clamp(18px,4.6vw,21px);line-height:1.35;word-break:keep-all}.myx{margin:4px 0;font-size:18px;line-height:1.65}
 .subj button[aria-selected=true]{background:var(--lake);color:#fff}
 .mhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .mtile{display:grid;gap:3px;text-align:start;align-content:start;border-radius:20px;border:3px solid var(--mc);background:var(--card);padding:14px;position:relative;overflow:hidden}
@@ -767,7 +776,7 @@ const pKey=id=>id==='p1'?KEY:KEY+':'+id;
 const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
 const loadP=id=>{try{const v=JSON.parse(localStorage.getItem(pKey(id)));if(v&&v.w)return Object.assign(blankP(),v)}catch(e){}return blankP()};
 function profInfo(id){const p=id===PROF.cur?P:loadP(id);return{id,nick:p.me&&p.me.nick||'',eq:p.eq||{},earned:p.earned||0}}
-function switchProf(id){P.t=Date.now();try{localStorage.setItem(pKey(PROF.cur),JSON.stringify(P))}catch(e){}clearTimeout(saveT);if(dbDoc){const d=dbDoc,p=P;Promise.resolve().then(()=>d.set(p)).catch(()=>{})}dbDoc=null;PROF.cur=id;saveProf();try{sessionStorage.setItem(PKEY+'-ok','1')}catch(e){}P=loadP(id);S.q=null;S.mq=null;S.cs=null;S.fc=null;S.tab='pet';S.sub='ko';S.slot=null;S.view=P.me?'home':'start';S.nickDraft=null;S.nickMsg='';rankList=null;updCoins();if(typeof connectDb==='function')connectDb();render();window.scrollTo(0,0)}
+function switchProf(id){P.t=Date.now();try{localStorage.setItem(pKey(PROF.cur),JSON.stringify(P))}catch(e){}clearTimeout(saveT);if(dbDoc){const d=dbDoc,p=P;Promise.resolve().then(()=>d.set(p)).catch(()=>{})}dbDoc=null;PROF.cur=id;saveProf();try{sessionStorage.setItem(PKEY+'-ok','1')}catch(e){}P=loadP(id);S.q=null;S.mq=null;S.cs=null;S.my=null;S.fc=null;S.tab='pet';S.sub='ko';S.slot=null;S.view=P.me?'home':'start';S.nickDraft=null;S.nickMsg='';rankList=null;updCoins();if(typeof connectDb==='function')connectDb();render();window.scrollTo(0,0)}
 function addProf(){if(PROF.list.length>=4)return;let n=2;while(PROF.list.some(p=>p.id==='p'+n))n++;PROF.list.push({id:'p'+n});saveProf();switchProf('p'+n)}
 function delProf(id){if(PROF.list.length<2)return;const was=PROF.cur===id;PROF.list=PROF.list.filter(p=>p.id!==id);try{localStorage.removeItem(pKey(id))}catch(e){}S.delAsk=null;if(was){clearTimeout(saveT);dbDoc=null;PROF.cur=PROF.list[0].id;P=loadP(PROF.cur);updCoins();if(typeof connectDb==='function')connectDb()}saveProf();if(PROF.list.length<2)S.pedit=false;render()}
 function whoView(){const L=PROF.list.map(p=>profInfo(p.id));return`<section class="band whoband"><div class="wrap" style="max-width:720px;text-align:center"><h1 class="jua" style="font-size:clamp(30px,7vw,44px);margin:6px 0 4px">누가 공부할까요?</h1><p class="note" style="margin:0 0 18px">내 말랑이를 눌러 주세요</p>
@@ -850,7 +859,7 @@ const W=`<section class="lake band">${LAKE}<div class="wrap">
 ${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
 <p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
 ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
-</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab==='dance')return danceHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='logic'?`<section class="band"><div class="wrap"><h2>사건 파일</h2><p class="note" style="margin-top:0">강아지 몽이, 개구리 콩이, 고양이 보리, 토끼 단비, 반딧불이 초롱이에게 사건이 생겼어요! 현장을 조사하고 범인을 밝혀요.</p>${casesHub()}<h2 class="lgh">추리 연습 문제</h2>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
+</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab==='dance')return danceHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리'],['myth','<small>그리스<br>로마 신화</small>']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='myth'?mythHTML():sub==='logic'?`<section class="band"><div class="wrap"><h2>사건 파일</h2><p class="note" style="margin-top:0">강아지 몽이, 개구리 콩이, 고양이 보리, 토끼 단비, 반딧불이 초롱이에게 사건이 생겼어요! 현장을 조사하고 범인을 밝혀요.</p>${casesHub()}<h2 class="lgh">추리 연습 문제</h2>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
 ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
@@ -2092,6 +2101,380 @@ if(!S.dvid)return`<div class="row dvrow"><button class="btn c" data-act="dvid">�
 return`<div class="dvid">${dc.v?`<div class="dvframe"><iframe src="https://www.youtube-nocookie.com/embed/${dc.v}?rel=0&playsinline=1&autoplay=1" title="${esc(dc.g+' '+dc.s)} 공식 뮤직비디오" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:''}
 <p class="note" style="text-align:center;margin:8px 0 0">${dc.v?'공식 채널의 뮤직비디오예요. 포인트 춤은 후렴에 나와요. 화면이 안 나오면 ':''}<a href="${yt}" target="_blank" rel="noopener">유튜브에서 ${dc.v?'열기':'찾아보기'}</a></p></div>`}
 
+// 신화 그림 (모두 직접 그린 SVG). MA=장면 200x160, MO=물건 100x100
+const AL='#3a2e4a';
+const aP=(d,f='none',w=3,s=AL)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,aE=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${AL}" stroke-width="3" ${t}/>`,aC=(x,y,r,f)=>aE(x,y,r,r,f),aD=(x,y,r,f=AL)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+// 굵은 선에 테두리를 두른 모양 (팔, 다리, 뱀)
+const aT=(d,f,w=8)=>aP(d,'none',w+5)+aP(d,'none',w,f);
+const aF=(x,y,g=8,m=1)=>aD(x-g,y,2.8)+aD(x+g,y,2.8)+aP(m?`M${x-4} ${y+6} Q${x} ${y+10} ${x+4} ${y+6}`:`M${x-4} ${y+9} Q${x} ${y+5} ${x+4} ${y+9}`,'none',2.2)+aD(x-g-5,y+6,3,'#ff9d9d')+aD(x+g+5,y+6,3,'#ff9d9d');
+const SK='#ffdfc4';
+// 사람: x,y=얼굴 가운데. arms=팔 경로들
+const aM=(x,y,o={})=>{const {robe='#fff',hair='#6b4a34',beard,long,arms=[],m=1,trim='#f2b400',legs=1}=o;return`${long?aP(`M${x-19} ${y-4} Q${x-26} ${y+30} ${x-18} ${y+38} L${x+18} ${y+38} Q${x+26} ${y+30} ${x+19} ${y-4}Z`,hair):''}${legs?aT(`M${x-8} ${y+56} V${y+70}`,SK,6)+aT(`M${x+8} ${y+56} V${y+70}`,SK,6):''}${aP(`M${x-12} ${y+14} L${x-21} ${y+58} Q${x} ${y+65} ${x+21} ${y+58} L${x+12} ${y+14}Z`,robe)}${aP(`M${x-16} ${y+38} Q${x} ${y+43} ${x+16} ${y+38}`,'none',4,trim)}${arms.map(d=>aT(d,SK,6)).join('')}${aC(x,y,18,SK)}${beard?aP(`M${x-17} ${y+4} Q${x-14} ${y+30} ${x} ${y+31} Q${x+14} ${y+30} ${x+17} ${y+4} Q${x+8} ${y+13} ${x} ${y+12} Q${x-8} ${y+13} ${x-17} ${y+4}Z`,beard):''}${aP(`M${x-19} ${y+1} Q${x-22} ${y-22} ${x} ${y-22} Q${x+22} ${y-22} ${x+19} ${y+1} Q${x+12} ${y-9} ${x} ${y-9} Q${x-12} ${y-9} ${x-19} ${y+1}Z`,beard||hair)}${aF(x,y+1,7,m)}`};
+const aBolt=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${aP('M8 -34 L-16 4 L-2 4 L-10 34 L18 -8 L3 -8 L16 -34Z','#ffcf3f')}</g>`;
+const aTri=(x,y,h)=>aT(`M${x} ${y} V${y+h}`,'#f2b400',5)+aP(`M${x-15} ${y-20} V${y-4} Q${x-15} ${y+4} ${x} ${y+4} Q${x+15} ${y+4} ${x+15} ${y-4} V${y-20} L${x+9} ${y-10} V${y-5} H${x+4} V${y-16} L${x} ${y-26} L${x-4} ${y-16} V${y-5} H${x-9} V${y-10}Z`,'#ffcf3f');
+const aLyre=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${aT('M-14 14 Q-30 -10 -16 -26 M14 14 Q30 -10 16 -26','#f2b400',6)}${aT('M-19 -20 H19','#f2b400',5)}${[-8,0,8].map(a=>aP(`M${a} -18 V16`,'none',2)).join('')}${aE(0,20,20,13,'#c98a4b')}${aP('M-10 17 H10','none',2)}</g>`;
+const aWing=(x,y,k=1,f='#fff')=>`<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})">${aP('M0 0 Q6 -34 44 -40 Q44 -30 36 -26 Q44 -24 40 -15 Q34 -12 30 -13 Q34 -8 28 -3 Q14 8 0 0Z',f)}${aP('M10 -8 Q18 -22 34 -26 M14 -3 Q22 -12 30 -13','none',2)}</g>`;
+const aLeg=(xs,y,h,f)=>xs.map(x=>aT(`M${x} ${y} V${y+h}`,f,8)+aP(`M${x-4} ${y+h+1} H${x+4}`,'none',6)).join('');
+// 말 몸통 (머리는 오른쪽)
+const aHorse=(f,mane,wood)=>`${aT('M62 88 Q42 90 44 118',mane,9)}${aLeg([72,84,116,128],104,30,f)}${aE(100,94,38,21,f)}${aP('M116 84 Q122 50 142 40 L160 62 Q144 70 138 98 Q126 108 116 84Z',f)}${aP('M138 36 L142 26 L150 38','#fff'===f?'#ffd9e2':f)}${aP('M136 44 Q142 34 154 38 L172 58 Q174 70 162 68 Q148 68 138 58Z',f)}${aT('M120 72 Q124 48 140 36',mane,7)}${aD(152,50,3)}${aD(167,61,1.8)}${wood?'':aD(158,58,3,'#ff9d9d')}`;
+const aLion=(x,y,r)=>`${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return aC(x+Math.cos(a)*r*.95,y+Math.sin(a)*r*.95,r*.42,'#c9743a')}).join('')}${aC(x,y,r,'#ffc766')}${aD(x-r*.38,y-2,2.8)}${aD(x+r*.38,y-2,2.8)}${aP(`M${x-4} ${y+4} H${x+4} L${x} ${y+9}Z`,AL,1)}${aP(`M${x-6} ${y+13} Q${x-3} ${y+15} ${x} ${y+10} Q${x+3} ${y+15} ${x+6} ${y+13}`,'none',2)}`;
+const aSnake=(d,x,y,f='#6cc070')=>aT(d,f,8)+aC(x,y,7,f)+aD(x-2.5,y-1,1.7)+aD(x+2.5,y-1,1.7);
+const aSea=(y=128)=>`<path d="M0 ${y} q12 -9 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V160 H0Z" fill="#4fb4d8"/>`;
+const aGr=(f='#a9d98a',y=140)=>`<rect y="${y}" width="200" height="${160-y}" fill="${f}"/>`;
+const aCld=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#fff"><circle r="12"/><circle cx="14" cy="-5" r="14"/><circle cx="30" r="11"/><rect x="-2" y="0" width="34" height="11"/></g>`;
+const aSun=(x,y,r)=>[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return aP(`M${x+Math.cos(a)*(r+5)} ${y+Math.sin(a)*(r+5)} L${x+Math.cos(a)*(r+13)} ${y+Math.sin(a)*(r+13)}`,'none',4,'#ffb52e')}).join('')+aC(x,y,r,'#ffcf3f');
+const aStar=(ps,ln)=>`<rect width="200" height="160" fill="#1d2b5a"/>${[[15,20],[60,12],[185,30],[22,130],[178,140],[95,150],[150,12],[8,75],[192,90],[120,20]].map(([x,y])=>aD(x,y,1.2,'#8ea0d8')).join('')}${ln.map(([a,b])=>aP(`M${ps[a]} L${ps[b]}`,'none',2,'#7f93d6')).join('')}${ps.map(p=>aD(...p.split(' '),5,'#fff3b0')).join('')}`;
+const MA={
+medusa:['#e6dcf5',()=>[['M78 70 Q50 70 50 48',50,44],['M82 58 Q66 40 76 24',76,20],['M100 54 Q92 34 102 16',102,12],['M118 58 Q136 44 128 24',128,20],['M122 70 Q152 70 152 46',152,42],['M74 86 Q46 92 36 78',34,74],['M126 86 Q154 92 166 78',168,74],['M78 104 Q54 124 44 108',42,104],['M122 104 Q146 124 158 108',160,104]].map(a=>aSnake(...a)).join('')+aP('M70 160 Q72 128 100 126 Q128 128 130 160Z','#8a76e0')+aC(100,88,34,'#cfe8b8')+[86,114].map(x=>aC(x,86,8,'#fff27a')+aD(x,86,3)).join('')+aP('M90 106 Q100 100 110 106','none',3)+aP('M76 74 L92 78 M124 74 L108 78','none',3)],
+cerberus:['#d9d3e3',()=>aGr('#8d83a3')+aT('M54 96 Q30 90 34 66','#6d5a80',8)+aLeg([66,80,122,136],112,26,'#6d5a80')+aE(100,102,44,24,'#6d5a80')+[[62,66],[138,66],[100,52]].map(([x,y])=>aT(`M${x} ${y+12} L100 96`,'#6d5a80',16)).join('')+[[60,62],[140,62],[100,48]].map(([x,y])=>aP(`M${x-18} ${y-6} L${x-20} ${y-28} L${x-5} ${y-17}Z M${x+18} ${y-6} L${x+20} ${y-28} L${x+5} ${y-17}Z`,'#4d3c60')+aC(x,y,20,'#7d6a92')+aE(x,y+8,10,7,'#cbbfd8')+aD(x,y+5,3.5)+aD(x-8,y-4,3)+aD(x+8,y-4,3)+aP(`M${x-5} ${y+12} l2 4 l2 -4 M${x+1} ${y+12} l2 4 l2 -4`,'#fff',1.5)).join('')],
+pegasus:['#cdeaf8',()=>aCld(24,40)+aCld(20,140,1.2)+aCld(140,146,1.1)+aHorse('#fff','#b9c9ea')+aWing(98,88,-1.35,'#eef4ff')],
+trojan:['#fdeccd',()=>aGr('#e0c088')+aP('M0 140 V70 H12 V60 H24 V70 H36 V140Z','#d8c6a8')+`<g transform="translate(4 -8)">${aHorse('#c98a4b','#8a5a2c',1)}${aP('M70 88 H130 M68 98 H132 M126 74 L146 66','none',2,'#8a5a2c')}${aP('M88 84 H108 V104 H88Z','#a86e36')}${aD(104,94,2)}${aP('M58 138 H142','none',9,'#8a5a2c')}${[70,130].map(x=>aC(x,146,10,'#a86e36')+aD(x,146,3)).join('')}</g>`],
+centaur:['#dff2cf',()=>aGr()+aT('M56 92 Q36 94 38 122','#6b4a34',9)+aLeg([66,80,112,124],106,28,'#b9794a')+aE(94,98,38,20,'#b9794a')+aP('M112 104 Q104 70 116 58 H136 Q142 80 132 104Z',SK)+aT('M130 66 L158 62',SK,6)+aP('M160 34 Q186 62 160 90','none',5,'#8a5a2c')+aP('M160 34 L146 62 L160 90','none',1.6)+aP('M126 62 H188 M188 62 l-7 -5 M188 62 l-7 5','none',3)+aT('M118 68 L146 62',SK,6)+aC(126,40,17,SK)+aP('M107 42 Q104 18 126 18 Q148 18 145 42 Q138 31 126 31 Q112 31 107 42Z','#6b4a34')+aF(127,41,6)],
+minotaur:['#e8dcc4',()=>aP('M0 20 H40 V60 H20 V110 H50 V160 M200 20 H160 V60 H180 V110 H150 V160 M60 0 V12 H140 V0','none',8,'#c4ad84')+aT('M74 92 Q52 104 56 126 M126 92 Q148 104 144 126',SK,11)+aP('M72 84 Q100 74 128 84 L122 130 H78Z',SK)+aP('M76 122 H124 L130 146 H70Z','#d8432d')+aLeg([86,114],146,8,'#8a5a3c')+aP('M74 46 Q48 44 48 18 Q58 32 80 34Z M126 46 Q152 44 152 18 Q142 32 120 34Z','#fff6dd')+aP('M74 56 L56 58 L70 68Z M126 56 L144 58 L130 68Z','#8a5a3c')+aP('M72 44 Q74 26 100 26 Q126 26 128 44 Q126 70 116 84 Q100 94 84 84 Q74 70 72 44Z','#8a5a3c')+aE(100,78,17,11,'#d9ab8a')+aD(94,77,2.6)+aD(106,77,2.6)+aD(87,54,3.4)+aD(113,54,3.4)+aP('M80 44 L94 49 M120 44 L106 49','none',3)+aC(100,91,5,'#ffcf3f')],
+cyclops:['#dcecd0',()=>aGr()+aP('M150 140 Q150 60 200 52 V140Z','#a99a8c')+aP('M170 140 Q172 92 200 88 V140Z','#5b5060')+aT('M66 100 L40 78','#b8cf9a',10)+aP('M34 88 L22 36 Q30 22 42 34 L46 84Z','#a86e36')+aT('M118 100 Q138 112 130 128','#b8cf9a',10)+aP('M66 92 H118 L126 140 H58Z','#c98a4b')+aLeg([78,106],138,10,'#b8cf9a')+aC(92,64,34,'#b8cf9a')+aC(92,56,14,'#fff')+aC(92,57,6.5,'#3fa9dc')+aD(92,57,3)+aP('M74 40 Q92 30 110 40','none',4)+aP('M80 82 Q92 90 104 82','none',3)+aE(154,134,14,9,'#fff')+aC(168,128,6,'#5b5060')],
+sphinx:['#fdeccd',()=>aGr('#e8c98a',132)+aP('M4 132 L34 84 L64 132Z','#e0b36a')+aWing(98,92,-1.2,'#8ed0e0')+aT('M62 122 Q36 126 40 100','#e8a94f',7)+aP('M64 134 Q60 88 104 82 H132 L136 134Z','#f2b95c')+aT('M112 132 H150 M88 133 H100','#f2b95c',9)+aP('M100 58 Q96 92 104 98 H140 Q148 92 144 58Z','#3f6fb0')+aC(122,58,20,SK)+aP('M101 60 Q100 34 122 34 Q144 34 143 60 Q136 46 122 46 Q108 46 101 60Z','#3f6fb0')+aP('M102 48 Q122 38 142 48','none',4,'#ffcf3f')+aF(122,59,7)+aC(174,34,18,'#fff')+`<text x="174" y="43" text-anchor="middle" font-family="Jua" font-size="26" fill="${AL}">?</text>`],
+siren:['#cdeaf8',()=>aSea(118)+aP('M96 134 Q106 92 146 90 Q186 94 192 134Z','#9a8f9c')+aP('M118 78 Q100 100 116 104 Q150 112 164 78Z','#e58fb0')+aWing(140,84,1.1,'#ffc2d6')+aT('M132 102 V112 M146 102 V112','#f2b400',4)+aP('M116 48 Q106 84 118 88 H150 Q160 82 152 48Z','#d4613a')+aC(134,52,18,SK)+aP('M115 54 Q113 30 134 30 Q155 30 153 54 Q146 42 134 42 Q121 42 115 54Z','#d4613a')+aD(127,52,2.8)+aD(141,52,2.8)+aE(134,61,4,5,'#c9508a')+['M92 40 v18 M92 40 l12 -4 v18','M72 66 v14'].map(d=>aP(d,'none',3,'#8a76e0')).join('')+[[88,59],[100,55],[68,81]].map(([x,y])=>aD(x,y,5,'#8a76e0')).join('')+aP('M14 118 H72 Q68 138 54 138 H30 Q16 136 14 118Z','#a86e36')+aP('M42 118 V74','none',4)+aP('M46 78 Q70 90 46 110Z','#fff')],
+hydra:['#d6eadc',()=>aGr('#7fb7a0',132)+[['M92 112 Q30 110 34 70',34,60],['M94 108 Q58 80 68 44',68,34],['M100 106 Q92 70 104 34',104,24],['M108 108 Q146 84 138 44',138,34],['M110 112 Q172 112 168 70',168,60]].map(([d,x,y])=>aT(d,'#4fa58a',13)+aP(`M${x-8} ${y-9} l-3 -9 l8 5 M${x+8} ${y-9} l3 -9 l-8 5`,'#ffcf3f',2)+aE(x,y,15,12,'#5fbd9c')+aD(x-6,y-2,2.8)+aD(x+6,y-2,2.8)+aP(`M${x} ${y+7} v8 l-3 4 M${x} ${y+15} l3 4`,'none',2,'#d8432d')).join('')+aE(102,122,46,24,'#4fa58a')+aE(102,128,28,14,'#bfe6cf')+aT('M146 128 Q176 136 186 118','#4fa58a',9)],
+chimera:['#fbe0d2',()=>aGr('#d9a98a')+aT('M58 96 Q28 96 34 62','#6cc070',9)+aC(34,54,10,'#6cc070')+aD(30,52,2)+aD(38,52,2)+aP('M34 62 v8','none',2,'#d8432d')+aLeg([70,84,112,126],112,26,'#ffc766')+aE(96,102,42,22,'#ffc766')+aT('M88 86 L80 58','#e9e3da',14)+aP('M72 40 Q60 26 68 12 Q72 28 82 34Z M88 38 Q92 22 104 18 Q98 32 94 42Z','#c9b28a')+aE(80,48,15,13,'#f4efe8')+aD(75,46,2.6)+aD(86,46,2.6)+aP('M78 61 L82 72 L86 60Z','#fff',2)+aLion(134,76,20)+aP('M158 84 Q176 72 172 60 Q188 72 184 78 Q196 80 196 90 Q184 104 158 92Z','#ff8a3c')+aP('M162 88 Q178 82 184 90 Q174 96 162 90Z','#ffe08a',0)],
+icarus:['#bfe6f8',()=>aSun(168,30,17)+aSea(134)+`<g transform="rotate(12 96 78)">${aWing(108,82,1.25)}${aWing(84,82,-1.25)}${aM(96,58,{robe:'#ffe9b0',hair:'#c98a4b',arms:['M86 78 L60 70','M106 78 L132 70'],m:0})}</g>`+[[44,96],[150,92],[158,112],[34,118]].map(([x,y])=>`<g transform="rotate(35 ${x} ${y})">${aE(x,y,4,9,'#fff')}</g>`).join('')],
+atlas:['#2b3a6e',()=>aGr('#5b6aa0')+aD(18,30,1.6,'#fff')+aD(180,20,1.6,'#fff')+aD(30,86,1.6,'#fff')+aD(176,96,1.6,'#fff')+aC(100,44,40,'#4f8fd0')+[[80,30],[108,22],[122,46],[94,54],[74,56],[112,68]].map(([x,y])=>aP(`M${x} ${y-6} l2 4 l4 2 l-4 2 l-2 4 l-2 -4 l-4 -2 l4 -2Z`,'#fff3b0',0)).join('')+aP('M62 40 Q100 56 138 40','none',2,'#bfe0ff')+aT('M84 114 Q56 100 68 76 M116 114 Q144 100 132 76',SK,9)+aP('M82 108 H118 L124 142 H76Z','#c98a4b')+aT('M80 144 H70 M120 144 H130',SK,8)+aC(100,98,17,SK)+aP('M82 98 Q80 78 100 80 Q120 78 118 98 Q110 90 100 90 Q90 90 82 98Z','#6b4a34')+aP('M88 104 Q90 122 100 122 Q110 122 112 104 Q106 110 100 109 Q94 110 88 104Z','#6b4a34')+aF(100,99,6,0)],
+sisyphus:['#e3dff0',()=>aP('M0 160 L0 146 L170 58 L200 70 V160Z','#a99a8c')+aC(132,46,30,'#8d8796')+aP('M118 32 l10 8 l-4 10 M144 54 l-8 8','none',2.5)+`<g transform="translate(-14 6) rotate(8 80 80)">${aM(82,58,{robe:'#e8a94f',hair:'#6b4a34',beard:'#6b4a34',arms:['M90 78 L114 62','M86 82 L116 78'],m:0})}</g>`+aP('M54 40 l-5 7 M46 54 l-6 4','none',3,'#4fb4d8')],
+narcissus:['#dff2cf',()=>aGr('#a9d98a',84)+aE(116,128,74,26,'#7cc7e6')+`<g transform="rotate(38 60 70)">${aM(66,48,{robe:'#fff',hair:'#f2b95c',arms:['M74 68 L88 84'],legs:0})}</g>`+`<g opacity=".55" transform="translate(112 126) scale(1 -.8)">${aC(0,0,17,SK)}${aP('M-18 1 Q-20 -21 0 -21 Q20 -21 18 1 Q11 -9 0 -9 Q-11 -9 -18 1Z','#f2b95c')}${aF(0,1,7)}</g>`+[[20,132],[182,96]].map(([x,y])=>aP(`M${x} ${y} V${y+20}`,'none',3,'#5aa64a')+[0,1,2,3,4,5].map(i=>`<g transform="rotate(${i*60} ${x} ${y})">${aE(x,y-8,4,7,'#fff')}</g>`).join('')+aC(x,y,4.5,'#ffcf3f')).join('')],
+midas:['#fff1c4',()=>aGr('#f0d08a')+aP('M20 140 V104 H62 V140 M16 104 H66','#ffcf3f')+aE(41,96,9,7,'#ffcf3f')+aM(110,58,{robe:'#8a4fb0',hair:'#8a5a2c',beard:'#8a5a2c',arms:['M98 78 L84 96','M122 78 L146 82']})+aP('M92 42 L88 18 L100 30 L110 14 L120 30 L132 18 L128 42Z','#ffcf3f')+aD(110,34,3,'#d8432d')+aP('M158 78 V136 M158 108 q14 -4 14 -14 q-12 0 -14 14 M158 120 q-14 -4 -14 -14 q12 0 14 14','#ffcf3f',4,'#c99400')+aC(158,72,12,'#ffcf3f')+aP('M152 72 q6 -8 12 0 q-2 8 -8 5 q-3 -4 2 -6','none',2)+[[180,60],[136,56],[178,40]].map(([x,y])=>aP(`M${x} ${y-7} l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2Z`,'#fff',0)).join('')],
+pandora:['#e9e2f6',()=>aGr('#cbbfe0')+aM(58,60,{robe:'#ff9fc0',hair:'#6b4a34',long:1,arms:['M68 80 L96 96'],m:0})+aP('M104 104 H164 V140 H104Z','#c98a4b')+aP('M104 104 L96 76 H156 L164 104Z','#a86e36')+aP('M108 104 L104 90 H152 L160 104Z','#4d3c60')+aP('M104 120 H164','none',3,'#ffcf3f')+[[120,62,11],[146,46,13],[172,66,10],[126,28,10],[176,28,11]].map(([x,y,r])=>aC(x,y,r,'#7d6a92')+aD(x-3.5,y-1,1.9,'#fff')+aD(x+3.5,y-1,1.9,'#fff')).join('')+aP('M133 88 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1Z','#fff27a',2)],
+arachne:['#f3e4ea',()=>[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/6;return aP(`M${100-Math.cos(a)*110} ${76-Math.sin(a)*110} L${100+Math.cos(a)*110} ${76+Math.sin(a)*110}`,'none',2,'#b59ab0')}).join('')+[26,48,70].map(r=>aP('M'+[...Array(12)].map((_,i)=>`${100+Math.cos(i*Math.PI/6)*r} ${76+Math.sin(i*Math.PI/6)*r}`).join(' L')+'Z','none',2,'#b59ab0')).join('')+[-1,1].map(s=>[[-14,-34],[-4,-44],[8,-44],[20,-34]].map(([dy,dx])=>aP(`M100 ${84+dy/2} Q${100-s*dx*.8} ${72+dy} ${100-s*dx} ${92+dy}`,'none',4)).join('')).join('')+aE(100,96,22,19,'#8a76e0')+aP('M88 98 Q100 106 112 98 M90 88 Q100 94 110 88','none',2.5,'#ffcf3f')+aC(100,68,16,SK)+aP('M83 70 Q82 50 100 50 Q118 50 117 70 Q110 60 100 60 Q90 60 83 70Z','#6b4a34')+aF(100,69,6)],
+orpheus:['#dff2cf',()=>aGr()+aM(88,56,{robe:'#8ed0e0',hair:'#c98a4b',arms:['M78 76 L70 92']})+aP('M70 44 Q88 30 106 44','none',4,'#5aa64a')+aLyre(116,86,.95)+aT('M98 76 L116 84',SK,6)+aP('M150 38 v16 M150 38 l12 -4 v16','none',3,'#c9508a')+aD(146,55,5,'#c9508a')+aD(158,51,5,'#c9508a')+aE(166,128,13,12,'#fff')+aE(161,104,4,10,'#fff')+aE(171,104,4,10,'#fff')+aC(166,116,11,'#fff')+aD(162,115,2)+aD(170,115,2)+aE(28,130,14,10,'#ffb34d')+aC(34,116,10,'#ffb34d')+aP('M26 110 l0 -9 l7 5 M42 110 l0 -9 l-7 5','#ffb34d',2.5)+aD(31,116,2)+aD(38,116,2)],
+theseus:['#e8dcc4',()=>aGr('#d8c6a8')+aP('M92 140 V24 H196 V140Z','#c4ad84')+aP('M112 140 V44 H176 V140Z','#5b5060')+aP('M124 140 V58 H164 V140 M136 140 V74 H152 V140','none',5,'#8d83a3')+aM(56,58,{robe:'#fff',hair:'#8a5a2c',trim:'#d8432d',arms:['M46 78 L34 94','M66 78 L84 90']})+aP('M34 98 L24 60 L30 56 L40 94Z','#cfd8e0')+aP('M92 92 Q110 120 130 118 Q150 112 144 134','none',4,'#d8432d')+aC(90,92,10,'#ff7a6b')+aP('M83 88 Q90 96 97 90 M85 97 Q90 90 96 84','none',2)],
+perseus:['#dcecf5',()=>aGr('#b9c9ad')+aM(54,58,{robe:'#fff',hair:'#c98a4b',trim:'#3f8de0',arms:['M44 78 L30 92','M66 78 L92 84']})+aP('M28 96 L14 58 L20 53 L36 90Z','#cfd8e0')+aC(130,80,44,'#c4ccd6')+aC(130,80,36,'#eef7ff')+`<g transform="translate(130 84) scale(.62) translate(-100 -84)">${[['M78 70 Q56 66 56 52',56,48],['M88 58 Q76 44 84 32',84,28],['M112 58 Q124 44 116 32',116,28],['M122 70 Q144 66 144 52',144,48]].map(a=>aSnake(...a)).join('')}${aC(100,88,28,'#cfe8b8')}${aF(100,86,9,0)}</g>`+aP('M104 60 Q110 50 120 48','none',4,'#fff')],
+heracles:['#fdeccd',()=>aGr('#e0c088')+aT('M112 86 L140 74',SK,10)+aP('M136 80 L160 18 Q176 10 180 26 L148 84Z','#a86e36')+aM(92,66,{robe:'#ffc766',hair:'#6b4a34',beard:'#6b4a34',trim:'#8a5a2c',arms:['M80 86 L62 104']})+aP('M70 72 Q62 34 92 34 Q122 34 114 72 Q110 54 92 54 Q74 54 70 72Z','#e8a94f')+aC(74,40,7,'#e8a94f')+aC(110,40,7,'#e8a94f')+aD(84,45,2.4)+aD(100,45,2.4)+aP('M88 49 H96 L92 53Z',AL,1)],
+zeus:['#cfd8ee',()=>aCld(20,40)+aCld(20,146,1.8)+aCld(86,150,1.8)+aCld(146,146,1.6)+aM(92,56,{robe:'#fff',beard:'#eef0f5',arms:['M82 76 L62 90','M102 76 L136 56']})+aP('M76 40 Q92 28 108 40','none',5,'#ffcf3f')+aBolt(148,50,1)],
+poseidon:['#bfe6f8',()=>aM(92,54,{robe:'#4fa58a',beard:'#5f8fd0',arms:['M82 74 L62 88','M102 74 L136 82']})+aP('M76 36 L76 22 L84 30 L92 18 L100 30 L108 22 L108 36Z','#ffcf3f')+aTri(140,44,88)+aSea(122)+aP('M28 126 q14 -14 26 0 l10 -7 v14 l-10 -7 q-14 12 -26 0Z','#ff8a5b')+aD(35,124,2)],
+hermes:['#d9eefb',()=>aCld(24,130,1.2)+aCld(148,38,.9)+aWing(108,136,.5)+aWing(84,136,-.5)+aM(96,60,{robe:'#ffe9b0',hair:'#c98a4b',arms:['M86 80 L66 70','M106 80 L132 88']})+aP('M76 52 Q78 32 96 32 Q114 32 116 52Z','#f2b400')+aWing(114,44,.5)+aWing(78,44,-.5)+aP('M84 132 h10 M98 132 h10','none',8,'#c98a4b')+aP('M130 78 H162 V104 H130Z','#fff')+aP('M130 78 L146 92 L162 78','none',2.5)],
+athena:['#eee6d2',()=>aGr('#cdb98f')+aM(88,58,{robe:'#fff',hair:'#6b4a34',long:1,arms:['M98 78 L118 74']})+aP('M68 58 Q66 34 88 34 Q110 34 108 58 Q100 46 88 46 Q76 46 68 58Z','#cfd8e0')+aP('M72 36 Q88 10 108 40 Q92 26 72 36Z','#d8432d')+aT('M122 26 V138','#c98a4b',4)+aP('M116 28 L122 8 L128 28Z','#cfd8e0')+aC(56,102,24,'#f2b400')+aC(56,102,14,'#ffe08a')+aE(160,118,15,19,'#a8866a')+aP('M147 104 l0 -10 l9 5 M173 104 l0 -10 l-9 5','#a8866a')+[154,166].map(x=>aC(x,110,6.5,'#fff')+aD(x,110,2.8)).join('')+aP('M157 116 H163 L160 122Z','#f2b400',2)],
+artemis:['#2b3a6e',()=>aGr('#3f6b5a')+aC(160,34,20,'#fff3b0')+aD(24,24,1.8,'#fff')+aD(60,14,1.8,'#fff')+aD(112,18,1.8,'#fff')+aM(76,58,{robe:'#cfe0ff',hair:'#d4a14a',long:1,arms:['M86 78 L114 80']})+aP('M112 50 Q140 80 112 110','none',5,'#cfd8e0')+aP('M112 50 L100 80 L112 110','none',1.8,'#fff')+aP('M84 80 H138 M138 80 l-7 -5 M138 80 l-7 5','none',3,'#fff')+aLeg([152,162,174,182],118,18,'#d9a06a')+aE(167,114,20,11,'#d9a06a')+aT('M154 108 L148 92','#d9a06a',7)+aE(146,88,10,8,'#d9a06a')+aD(143,87,2)+aP('M148 80 q2 -12 -4 -16 M147 72 l8 -5 M142 80 q-6 -8 -12 -8','none',3,'#f4e0c0')],
+eros:['#ffe3ec',()=>aCld(30,140,1.3)+aCld(120,146,1.4)+aWing(106,78,1.05)+aWing(82,78,-1.05)+aM(94,56,{robe:'#ffc2d6',hair:'#f2b95c',arms:['M104 76 L126 78']})+aP('M126 50 Q152 78 126 106','none',5,'#c98a4b')+aP('M126 50 L114 78 L126 106','none',1.8)+aP('M102 78 H156','none',3)+aP('M162 86 Q148 76 154 70 Q159 67 162 73 Q165 67 170 70 Q176 76 162 86Z','#ff5b7f')+[[30,40],[176,30]].map(([x,y])=>aP(`M${x} ${y+14} Q${x-16} ${y+2} ${x-8} ${y-5} Q${x-3} ${y-8} ${x} ${y-1} Q${x+3} ${y-8} ${x+8} ${y-5} Q${x+16} ${y+2} ${x} ${y+14}Z`,'#ff9fb8',0)).join('')],
+cassi:['',()=>aStar(['30 52','66 104','102 66','140 112','172 48'],[[0,1],[1,2],[2,3],[3,4]])],
+orion:['',()=>aStar(['66 28','132 34','88 78','100 82','112 86','70 134','138 130'],[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,1]])],
+dipper:['',()=>aStar(['22 46','56 38','84 56','112 70','122 108','168 112','176 68'],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]])]
+};
+const MO={
+bolt:()=>aBolt(50,50,1.15),trident:()=>`<g transform="rotate(20 50 50)">${aTri(50,34,58)}</g>`,
+owl:()=>aE(50,56,28,34,'#a8866a')+aP('M26 34 L24 14 L42 24 M74 34 L76 14 L58 24','#a8866a')+aE(50,68,16,18,'#e9d6bf')+[38,62].map(x=>aC(x,42,11,'#fff')+aD(x,42,4.5)).join('')+aP('M45 50 H55 L50 59Z','#f2b400',2)+aP('M40 90 v5 M60 90 v5','none',5,'#f2b400'),
+peacock:()=>'<g transform="translate(50 50) scale(.84) translate(-50 -50)">'+[-60,-36,-12,12,36,60].map(a=>`<g transform="rotate(${a} 50 78)">${aE(50,34,11,24,'#4fb3a0')}${aC(50,24,7,'#f2b400')}${aC(50,24,3.5,'#2a5fb0')}</g>`).join('')+aE(50,78,14,16,'#2f7fd0')+aC(50,56,10,'#2f7fd0')+aD(46,55,2,'#fff')+aD(54,55,2,'#fff')+aP('M47 60 H53 L50 65Z','#ffcf3f',1.5)+aP('M50 46 v-7 M45 47 l-4 -6 M55 47 l4 -6','none',2)+'</g>',
+sandal:()=>aWing(34,56,-.8)+aP('M22 74 Q24 62 34 62 L46 44 H58 Q58 60 82 66 Q90 70 88 78 H22Z','#e8b070')+aP('M20 78 H90 V84 H20Z','#8a5a2c')+aP('M44 48 L60 58 M38 58 L58 68 M62 60 L56 74 M74 64 L68 76','none',3,'#8a5a2c'),
+lyre:()=>aLyre(50,52,1.25),
+bow:()=>aP('M30 12 Q82 50 30 88','none',7)+aP('M30 12 Q82 50 30 88','none',3.5,'#cfd8e0')+aP('M30 12 V88','none',2)+aP('M16 50 H88 M88 50 l-10 -7 M88 50 l-10 7 M16 50 l-6 -6 M16 50 l-6 6 M22 50 l-6 -6 M22 50 l-6 6','none',3.5),
+hammer:()=>aP('M14 74 H64 Q80 74 88 66 V80 Q72 84 66 86 L70 96 H28 L32 86 H14Z','#7a8594')+`<g transform="rotate(-32 50 40)">${aT('M50 34 V74','#a86e36',6)}${aP('M30 16 H70 V38 H30Z','#aab4c0')}</g>`+aP('M20 60 l-8 -6 M26 54 l-4 -8','none',3,'#ff8a3c'),
+grapes:()=>aP('M50 24 V8','none',5,'#8a5a2c')+aP('M52 20 Q62 2 84 12 Q80 30 54 24Z','#6cc070')+[[32,34],[50,34],[68,34],[41,50],[59,50],[50,66],[32,50],[68,50],[41,66],[59,66],[50,82]].map(([x,y])=>aC(x,y,10,'#8a5ac0')+aD(x-3,y-3,2,'#d9c2f2')).join(''),
+wheat:()=>[-18,0,18].map(a=>`<g transform="rotate(${a} 50 92)">${aP('M50 94 V30','none',4,'#c99400')}${[24,36,48].map(y=>`<g transform="rotate(-28 43 ${y})">${aE(43,y,5,9,'#ffcf3f')}</g><g transform="rotate(28 57 ${y})">${aE(57,y,5,9,'#ffcf3f')}</g>`).join('')}${aE(50,14,5,9,'#ffcf3f')}</g>`).join('')+aP('M38 74 Q50 80 62 74','none',6,'#d8432d'),
+pomeg:()=>aP('M42 22 L38 8 L46 14 L50 6 L54 14 L62 8 L58 22Z','#c9384a')+aC(50,56,35,'#d8465a')+aE(54,58,22,23,'#fff0d8')+[[46,48],[56,46],[64,54],[44,60],[54,58],[62,66],[50,70]].map(([x,y])=>aE(x,y,4.5,5.5,'#e0244a')).join(''),
+hearth:()=>aP('M14 92 V44 Q50 4 86 44 V92Z','#b9a79a')+aP('M28 92 V54 Q50 28 72 54 V92Z','#4d3c48')+aP('M50 44 Q70 62 62 82 Q50 92 38 82 Q32 68 42 60 Q46 66 48 62 Q50 54 50 44Z','#ff8a3c')+aP('M50 64 Q58 74 54 83 Q48 87 44 81 Q43 74 50 64Z','#ffe08a',0)+aP('M34 90 L66 84 M34 84 L66 90','none',5,'#a86e36'),
+heart:()=>`<g transform="rotate(-20 50 50)">${aP('M8 50 H92','none',4)}${aP('M50 84 Q14 58 24 34 Q34 20 50 36 Q66 20 76 34 Q86 58 50 84Z','#ff5b7f')}${aP('M92 50 l-11 -8 v16Z M8 50 l-6 -7 M8 50 l-6 7 M16 50 l-6 -7 M16 50 l-6 7',AL,3)}</g>`,
+thread:()=>aC(46,48,32,'#ff7a6b')+aP('M20 34 Q48 52 74 34 M16 50 Q46 70 78 48 M30 22 Q36 52 28 74 M58 20 Q50 48 64 72','none',3,'#c23a2c')+aP('M70 70 Q92 78 74 88 Q54 96 90 95','none',4,'#d8432d'),
+web:()=>[0,1,2,3].map(i=>{const a=i*Math.PI/4;return aP(`M${50-Math.cos(a)*44} ${46-Math.sin(a)*44} L${50+Math.cos(a)*44} ${46+Math.sin(a)*44}`,'none',2)}).join('')+[14,28,41].map(r=>aP('M'+[...Array(8)].map((_,i)=>`${50+Math.cos(i*Math.PI/4)*r} ${46+Math.sin(i*Math.PI/4)*r}`).join(' L')+'Z','none',2)).join('')+aP('M58 74 l-9 -4 M58 80 l-10 2 M74 74 l9 -4 M74 80 l10 2','none',3)+aC(66,77,9,'#8a76e0')+aD(63,75,1.8,'#fff')+aD(69,75,1.8,'#fff'),
+fleece:()=>aP('M16 26 Q26 10 38 20 Q50 8 62 20 Q76 10 84 26 Q94 36 84 48 Q92 62 80 70 Q78 86 64 80 Q50 94 38 80 Q22 86 20 70 Q8 60 16 48 Q6 36 16 26Z','#ffcf3f')+[[34,34],[56,32],[70,48],[44,52],[30,62],[60,66]].map(([x,y])=>aP(`M${x-6} ${y} a6 6 0 1 1 7 6`,'none',2.5,'#c99400')).join(''),
+laurel:()=>[-1,1].map(s=>aP(`M50 88 Q${50+s*46} 76 ${50+s*30} 16`,'none',4,'#4d8a3c')+[[14,84,60],[28,74,40],[36,58,15],[37,42,0],[33,26,-15]].map(([dx,y,r])=>`<g transform="rotate(${s*r} ${50+s*dx} ${y})">${aE(50+s*dx-6,y-4,5,10,'#6cc070')}${aE(50+s*dx+6,y-4,5,10,'#6cc070')}</g>`).join('')).join(''),
+olive:()=>aP('M14 84 Q46 60 86 16','none',5,'#8a6a3c')+[[30,58,-10],[48,42,-10],[66,24,-10],[42,78,70],[60,62,70],[78,44,70]].map(([x,y,r])=>`<g transform="rotate(${r} ${x} ${y})">${aE(x,y,6,15,'#9cc47c')}</g>`).join('')+aE(36,66,7,9,'#5f7a34')+aE(66,46,7,9,'#5f7a34'),
+apple:()=>aP('M50 30 Q50 16 58 8','none',5,'#8a5a2c')+aP('M54 20 Q66 6 82 14 Q74 28 54 20Z','#6cc070')+aP('M50 32 Q34 20 20 34 Q8 54 24 78 Q36 94 50 86 Q64 94 76 78 Q92 54 80 34 Q66 20 50 32Z','#ffcf3f')+aP('M26 44 Q28 36 36 36','none',5,'#fff'),
+daffodil:()=>aP('M50 56 V96 M50 90 Q70 84 72 62 Q56 68 50 90','#6cc070',4,'#4d8a3c')+[0,1,2,3,4,5].map(i=>`<g transform="rotate(${i*60} 50 40)">${aE(50,20,10,17,'#fff')}</g>`).join('')+aC(50,40,13,'#ffcf3f')+aC(50,40,6,'#ff9a3c')
+};
+const maSVG=(k,c='')=>{const a=MA[k],sc=!!a;return`<svg class="mart ${c}" viewBox="0 0 ${sc?'200 160':'100 100'}" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="신화 그림">${sc?`${a[0]?`<rect width="200" height="160" fill="${a[0]}"/>`:''}${a[1]()}`:MO[k]()}</svg>`};
+// ===== 그리스 로마 신화 (S.sub 'myth', S.view 'myth', S.my, 기록 P.myth) =====
+// 도감: [갈래, 이름, 그림, 한 줄 소개, 로마 이름, 단서 3개(어려움→쉬움), 이야기]
+const MYK={god:['신','#f2b400'],hero:['영웅','#3fa9dc'],tale:['이야기 속 인물','#c9508a'],beast:['괴물과 신비한 동물','#5aa64a']};
+const MYD=[
+['god','제우스','⚡','신들의 왕, 하늘과 번개의 신','유피테르(주피터)',['키클롭스들이 만들어 준 무기를 써요.','독수리가 나를 상징하는 새예요.','번개를 던지는 신들의 왕이에요.'],'아버지 크로노스를 물리치고 올림포스의 왕이 되었어요. 화가 나면 번개를 던져요.'],
+['god','헤라','🦚','신들의 여왕, 결혼과 가정의 여신','유노(주노)',['눈이 백 개인 거인 아르고스에게 일을 시켰어요.','공작새가 나를 상징하는 새예요.','제우스의 아내이고 신들의 여왕이에요.'],'결혼한 부부와 가정을 지켜요. 공작새 꼬리의 무늬는 아르고스의 눈을 붙여 준 것이래요.'],
+['god','포세이돈','🔱','바다의 신','넵투누스(넵튠)',['땅을 흔들어 지진을 일으키기도 해요.','아테나와 도시를 두고 선물 겨루기를 했어요.','삼지창을 든 바다의 신이에요.'],'삼지창을 휘두르면 큰 파도가 일어요. 말을 만든 신이라고도 전해져요.'],
+['god','하데스','🌑','저승의 신','플루톤(플루토)',['쓰면 모습이 안 보이는 투구가 있어요.','페르세포네를 아내로 맞았어요.','땅속 저승을 다스리는 왕이에요.'],'제우스와 포세이돈의 형제예요. 세 형제가 세상을 나눌 때 땅속 저승을 맡았어요.'],
+['god','데메테르','🌾','곡식과 농사의 여신','케레스',['내가 슬퍼하면 땅에 아무것도 자라지 않아요.','잃어버린 딸 페르세포네를 찾아다녔어요.','곡식이 잘 자라게 하는 여신이에요.'],'딸이 저승에 가 있는 동안 슬퍼해서 겨울이 오고, 딸이 돌아오면 봄이 온대요.'],
+['god','아테나','🦉','지혜와 전쟁의 여신','미네르바',['제우스의 머리에서 갑옷을 입고 태어났어요.','올리브나무를 선물해서 도시의 수호신이 됐어요.','부엉이와 함께 다니는 지혜의 여신이에요.'],'그리스의 도시 아테네는 아테나의 이름에서 왔어요. 베 짜기 솜씨도 최고였어요.'],
+['god','아폴론','☀️','태양과 음악의 신','아폴로',['델포이 신전에서 앞날을 알려 주었어요.','월계수 잎으로 만든 관을 써요.','리라를 켜는 태양과 음악의 신이에요.'],'아르테미스와 쌍둥이예요. 음악, 시, 예언, 활쏘기까지 잘하는 신이에요.'],
+['god','아르테미스','🏹','달과 사냥의 여신','디아나(다이애나)',['숲에서 요정들과 함께 지내는 것을 좋아해요.','아폴론과 쌍둥이예요.','은빛 활을 든 달과 사냥의 여신이에요.'],'사슴과 함께 숲을 누비며 들짐승과 어린이를 지켜 주는 여신이에요.'],
+['god','아레스','🛡️','전쟁의 신','마르스',['화성(Mars)은 나의 로마 이름에서 왔어요.','성격이 급하고 싸움을 좋아해요.','창과 방패를 든 전쟁의 신이에요.'],'아테나는 지혜롭게 싸우지만, 아레스는 앞뒤 가리지 않고 싸우는 것을 좋아했어요.'],
+['god','아프로디테','🌹','사랑과 아름다움의 여신','베누스(비너스)',['바다의 하얀 거품에서 태어났어요.','황금 사과를 받은 여신이에요.','사랑과 아름다움의 여신이에요.'],'커다란 조개를 타고 바닷가에 닿는 그림이 아주 유명해요. 비둘기와 장미가 상징이에요.'],
+['god','헤파이스토스','🔨','불과 대장간의 신','불카누스(벌컨)',['다리가 불편했지만 손재주는 최고였어요.','신들의 갑옷과 무기를 만들어요.','망치를 든 대장장이 신이에요.'],'화산을 뜻하는 영어 volcano는 로마 이름 불카누스에서 왔어요.'],
+['god','헤르메스','👟','소식을 전하는 신, 나그네의 신','메르쿠리우스(머큐리)',['태어난 날에 아폴론의 소를 몰래 데려갔어요.','거북 등딱지로 리라를 처음 만들었어요.','날개 달린 신발을 신고 소식을 전해요.'],'신들 가운데 가장 빨라요. 장사하는 사람과 여행하는 사람도 지켜 줘요.'],
+['god','디오니소스','🍇','포도와 축제의 신','바쿠스',['미다스 왕의 소원을 들어준 신이에요.','나를 위한 축제에서 연극이 발전했어요.','포도나무 가꾸는 법을 알려 준 축제의 신이에요.'],'포도 덩굴로 만든 관을 쓰고, 표범이 끄는 수레를 타고 다녔대요.'],
+['god','헤스티아','🔥','화로와 집의 여신','베스타',['올림포스에서 가장 조용하고 다정한 신이에요.','제우스의 큰누나예요.','집 안의 따뜻한 화로를 지켜요.'],'옛날 사람들은 집집마다 화로의 불을 소중히 지키며 헤스티아에게 감사했어요.'],
+['god','에로스','💘','사랑의 신','쿠피도(큐피드)',['프시케와 사랑에 빠졌어요.','작은 날개가 달린 모습으로 자주 그려져요.','화살을 쏘아 사랑에 빠지게 해요.'],'금 화살에 맞으면 사랑에 빠지고, 납 화살에 맞으면 상대가 싫어진대요.'],
+['god','페르세포네','🌸','봄의 여신, 저승의 여왕','프로세르피나',['저승에서 석류 알을 먹었어요.','일 년 가운데 얼마 동안은 땅속에서 살아요.','데메테르의 딸이고, 돌아오면 봄이 와요.'],'저승 음식을 먹어서 해마다 얼마 동안은 저승에 머물러야 했어요. 그래서 계절이 생겼대요.'],
+['hero','헤라클레스','🦁','힘이 가장 센 영웅','헤르쿨레스',['아기 때 요람에 들어온 뱀 두 마리를 맨손으로 잡았어요.','사자 가죽을 걸치고 다녀요.','열두 가지 어려운 일을 해낸 힘센 영웅이에요.'],'네메아의 사자, 머리 많은 히드라를 물리치고 저승의 개까지 데려왔어요.'],
+['hero','페르세우스','🪞','메두사를 물리친 영웅','',['바다 괴물에게서 안드로메다 공주를 구했어요.','거울처럼 빛나는 방패를 썼어요.','메두사를 물리쳤어요.'],'메두사의 눈을 직접 보면 돌이 되니까, 방패에 비친 모습을 보며 싸웠어요.'],
+['hero','테세우스','🧶','미로를 빠져나온 아테네의 영웅','',['커다란 바위를 들어 아버지가 남긴 칼과 신발을 찾았어요.','아리아드네 공주가 도와주었어요.','미로 속 미노타우로스를 물리쳤어요.'],'실을 풀며 미로에 들어갔다가, 그 실을 따라 무사히 나왔어요.'],
+['hero','오디세우스','⛵','꾀 많은 이타카의 왕','울릭세스(율리시스)',['집으로 돌아가는 데 십 년이나 걸렸어요.','외눈박이 거인에게 내 이름이 ‘아무도 아니’라고 했어요.','트로이 목마 꾀를 낸 영웅이에요.'],'바다를 떠돌며 온갖 모험을 한 이야기가 책 ‘오디세이아’에 담겨 있어요.'],
+['hero','이아손','🐏','아르고호 원정대의 대장','',['강을 건너다 신발 한 짝을 잃어버렸어요.','영웅들을 모아 아르고호를 탔어요.','황금 양털을 찾아 떠났어요.'],'헤라클레스와 오르페우스 같은 영웅들이 함께 배를 탔어요. 메데이아가 마법으로 도왔어요.'],
+['hero','아킬레우스','🦶','트로이 전쟁의 으뜸 용사','',['어머니는 바다의 여신 테티스예요.','아기 때 스틱스강 물에 몸을 담갔대요.','발뒤꿈치가 하나뿐인 약점이에요.'],'어머니가 잡고 있던 발뒤꿈치만 강물에 젖지 않아서 약점이 되었대요.'],
+['hero','벨레로폰','🪽','날개 달린 말을 탄 영웅','',['아테나에게 황금 고삐를 받았어요.','키마이라를 하늘에서 물리쳤어요.','페가수스를 길들여 탔어요.'],'나중에는 잘난 체하며 신들의 산까지 날아오르려다 떨어지고 말았어요.'],
+['hero','아탈란테','🏃','달리기가 가장 빠른 사냥꾼','',['아기 때 곰이 돌봐 주었어요.','달리기 시합에서 나를 이긴 사람이 없었어요.','황금 사과를 줍다가 경주에서 졌어요.'],'경주 상대가 황금 사과 세 개를 하나씩 굴렸고, 그것을 줍느라 늦어졌어요.'],
+['tale','프로메테우스','🔥','사람에게 불을 준 거인 신','',['이름에 ‘미리 생각하는 자’라는 뜻이 있어요.','진흙으로 사람을 빚었대요.','신들의 불을 가져다 사람에게 주었어요.'],'제우스의 벌로 바위산에 묶였지만, 나중에 헤라클레스가 풀어 주었어요.'],
+['tale','판도라','🏺','신들이 만든 첫 번째 여자','',['이름에 ‘모든 선물’이라는 뜻이 있어요.','신들이 저마다 선물을 하나씩 주었어요.','열지 말라는 상자를 열었어요.'],'상자에서 나쁜 것들이 쏟아져 나왔지만, 맨 밑에 희망이 남아 있었어요.'],
+['tale','미다스','👑','황금 손을 가진 왕','',['아폴론이 내 귀를 당나귀 귀로 만들었어요.','먹으려던 빵도 딱딱하게 변했어요.','만지는 것마다 황금으로 변했어요.'],'욕심을 뉘우치고 강물에 몸을 씻어서 황금 손을 없앴어요.'],
+['tale','이카로스','🪶','하늘 높이 날아오른 소년','',['아버지는 솜씨 좋은 발명가예요.','아버지의 주의를 깜빡 잊었어요.','태양 가까이 날다가 날개의 밀랍이 녹았어요.'],'너무 높지도 낮지도 않게 날라는 아버지 말을 잊고 높이 날다 바다에 떨어졌어요.'],
+['tale','다이달로스','📐','미로를 만든 발명가','',['크레타의 미노스 왕을 위해 일했어요.','깃털과 밀랍으로 날개를 만들었어요.','미노타우로스가 사는 미로를 만들었어요.'],'자기가 만든 미로에 갇히자, 날개를 만들어 아들과 함께 하늘로 달아났어요.'],
+['tale','오르페우스','🎶','노래로 모두를 감동시킨 음악가','',['내 연주에는 나무와 바위도 귀를 기울였어요.','아내 에우리디케를 찾아 저승까지 갔어요.','뒤돌아보지 말라는 약속을 지키지 못했어요.'],'저승을 거의 다 나왔을 때 뒤를 돌아보는 바람에 아내를 데려오지 못했어요.'],
+['tale','아라크네','🕸️','베 짜기를 잘하던 아가씨','',['내 솜씨가 여신보다 낫다고 자랑했어요.','아테나와 베 짜기 시합을 했어요.','거미로 변했어요.'],'거미를 연구하는 학문의 영어 이름에도 아라크네의 이름이 들어 있어요.'],
+['tale','나르키소스','🌼','자기 모습에 반한 소년','',['에코가 나를 좋아했어요.','샘물만 하염없이 들여다보았어요.','물에 비친 내 모습에 반해 수선화가 되었어요.'],'수선화의 영어 이름 가운데 하나가 나르시서스예요.'],
+['tale','에코','🗣️','목소리만 남은 요정','',['헤라에게 벌을 받은 숲의 요정이에요.','내가 먼저 말을 걸 수 없어요.','남이 한 말의 끝만 따라 해요.'],'나르키소스를 좋아했지만 마음을 전하지 못하고 메아리가 되었어요.'],
+['tale','아틀라스','🌌','하늘을 떠받치는 거인','',['제우스와 싸운 티탄 가운데 하나예요.','헤라클레스가 잠깐 내 일을 대신해 주었어요.','어깨로 하늘을 떠받치고 있어요.'],'제우스에게 진 벌로 하늘을 떠받치게 되었어요. 지도책을 뜻하는 영어 낱말도 atlas예요.'],
+['tale','시시포스','🪨','바위를 굴리는 왕','',['꾀를 부려 신들을 여러 번 속였어요.','저승에서 끝나지 않는 벌을 받아요.','굴려 올린 바위가 자꾸 다시 내려와요.'],'아무리 해도 끝이 없는 일을 ‘시시포스의 바위’ 같다고 말해요.'],
+['beast','메두사','🐍','뱀 머리카락을 가진 괴물','',['고르고라고 불리는 세 자매 가운데 하나예요.','내 눈을 보면 돌이 돼요.','머리카락이 모두 뱀이에요.'],'페르세우스가 물리쳤어요. 아테나는 메두사의 머리를 방패에 붙였대요.'],
+['beast','미노타우로스','🐂','황소 머리에 사람 몸을 한 괴물','',['크레타섬에 살았어요.','빠져나오기 힘든 미로에 갇혀 있었어요.','황소 머리에 사람 몸이에요.'],'다이달로스가 만든 미로 라비린토스 속에 살다가 테세우스에게 졌어요.'],
+['beast','케르베로스','🐕','저승 문을 지키는 개','',['꿀을 넣은 과자를 좋아해서 잠들기도 했어요.','저승의 문을 지켜요.','머리가 세 개 달린 개예요.'],'죽은 사람이 저승 밖으로 나가지 못하게 지켜요. 하데스의 충실한 개예요.'],
+['beast','페가수스','🐎','날개 달린 하얀 말','',['땅을 차서 샘물을 솟게 했어요.','벨레로폰을 태우고 싸웠어요.','날개가 달린 하얀 말이에요.'],'메두사에게서 태어났고, 나중에는 밤하늘의 별자리가 되었어요.'],
+['beast','키클롭스','👁️','외눈박이 거인','',['제우스에게 번개를 만들어 주었다고 해요.','섬에서 양을 치던 폴리페모스가 유명해요.','이마 한가운데에 눈이 하나뿐이에요.'],'오디세우스는 양의 배에 매달려 폴리페모스의 동굴을 빠져나왔어요.'],
+['beast','스핑크스','🦁','수수께끼를 내는 괴물','',['테베로 가는 길목에 앉아 있었어요.','사람 얼굴에 사자 몸을 하고 있어요.','수수께끼를 못 풀면 보내 주지 않았어요.'],'오이디푸스가 수수께끼를 풀자 도시에서 사라졌어요.'],
+['beast','켄타우로스','🏇','위는 사람, 아래는 말','',['케이론은 영웅들을 가르친 훌륭한 선생님이었어요.','궁수자리의 모습으로 알려져 있어요.','허리 위는 사람이고 아래는 말이에요.'],'대부분 거칠었지만, 지혜로운 케이론은 아킬레우스와 이아손을 가르쳤어요.'],
+['beast','세이렌','🎵','노래로 뱃사람을 홀리는 괴물','',['오디세우스의 배도 내 섬 옆을 지나갔어요.','뱃사람들은 귀를 밀랍으로 막아야 했어요.','아름다운 노래로 배를 바위로 이끌어요.'],'위험을 알리는 소리 ‘사이렌’이 바로 세이렌에서 온 말이에요.'],
+['beast','히드라','🐉','머리가 여러 개인 물뱀','',['레르나의 늪에 살았어요.','머리를 하나 자르면 두 개가 새로 나요.','헤라클레스가 불로 물리친 머리 많은 물뱀이에요.'],'헤라클레스는 조카와 힘을 합쳐, 머리가 다시 나지 않게 불로 지졌어요.'],
+['beast','키마이라','🌋','사자, 염소, 뱀이 섞인 괴물','',['영어로는 키메라라고도 해요.','입에서 불을 뿜어요.','사자, 염소, 뱀이 한 몸에 섞여 있어요.'],'벨레로폰이 페가수스를 타고 하늘에서 물리쳤어요.']
+].map(([k,n,e,r,ro,c,t])=>({k,n,e,r,ro,c,t}));
+// 문제: [갈래, 어려움 1~3, 문제, 정답, 틀린 보기 3개, 해설]. 기록이 갈래+차례로 남으니 새 문제는 갈래 맨 뒤에 추가
+const MYQ=[
+['god',1,'번개를 던지는 신들의 왕은 누구일까요?','제우스',['포세이돈','하데스','아레스'],'제우스는 하늘을 다스리는 신들의 왕이에요. 화가 나면 번개를 던졌어요.'],
+['god',1,'삼지창을 들고 바다를 다스리는 신은 누구일까요?','포세이돈',['헤르메스','아폴론','디오니소스'],'포세이돈이 삼지창을 휘두르면 파도가 일고 땅이 흔들렸대요.'],
+['god',1,'그리스의 신들이 모여 산다는 산의 이름은?','올림포스산',['에베레스트산','백두산','후지산'],'올림포스산은 그리스에서 가장 높은 산이에요. 구름 위에 신들의 궁전이 있다고 믿었어요.'],
+['god',1,'날개 달린 신발을 신고 소식을 전하는 신은?','헤르메스',['헤파이스토스','하데스','아레스'],'헤르메스는 신들 가운데 가장 빨라서 제우스의 소식을 전하는 일을 맡았어요.'],
+['god',1,'땅속 저승을 다스리는 신은 누구일까요?','하데스',['제우스','아폴론','에로스'],'하데스는 제우스, 포세이돈과 형제예요. 하늘은 제우스, 바다는 포세이돈, 저승은 하데스가 맡았어요.'],
+['god',1,'지혜의 여신 아테나를 상징하는 새는?','부엉이',['공작새','비둘기','독수리'],'공작새는 헤라, 비둘기는 아프로디테, 독수리는 제우스의 새예요.'],
+['god',2,'아테나는 어디에서 태어났을까요?','제우스의 머리',['바다의 거품','커다란 알','올리브나무'],'제우스의 머리가 몹시 아프더니, 갑옷을 입은 아테나가 머리에서 튀어나왔대요.'],
+['god',2,'아폴론과 쌍둥이인 신은 누구일까요?','아르테미스',['아테나','아프로디테','헤라'],'아폴론은 태양, 아르테미스는 달의 신으로 알려져 있어요. 둘 다 활을 아주 잘 쏘았어요.'],
+['god',2,'아테나와 포세이돈이 도시를 두고 겨룰 때, 아테나가 준 선물은?','올리브나무',['황금 사과','날개 달린 말','포도나무'],'사람들은 열매와 기름을 주는 올리브나무를 골랐어요. 그래서 도시 이름이 아테네가 되었어요.'],
+['god',2,'신들의 무기와 갑옷을 만드는 대장장이 신은?','헤파이스토스',['헤르메스','디오니소스','아레스'],'헤파이스토스는 다리가 불편했지만 손재주는 신들 가운데 으뜸이었어요.'],
+['god',2,'바다의 거품에서 태어났다고 전해지는 여신은?','아프로디테',['헤라','데메테르','헤스티아'],'아프로디테는 사랑과 아름다움의 여신이에요. 로마 이름은 비너스로 잘 알려져 있어요.'],
+['god',2,'제우스, 포세이돈, 하데스는 서로 어떤 사이일까요?','형제',['아버지와 아들','친구','사촌'],'세 형제가 제비를 뽑아 하늘, 바다, 저승을 나누어 맡았다고 해요.'],
+['god',2,'신과 다스리는 곳을 바르게 짝지은 것은?','하데스 – 저승',['제우스 – 바다','포세이돈 – 하늘','하데스 – 하늘'],'제우스는 하늘, 포세이돈은 바다, 하데스는 저승을 다스려요.'],
+['god',3,'제우스의 아버지는 누구일까요?','크로노스',['아틀라스','프로메테우스','헤라클레스'],'크로노스는 자식에게 왕의 자리를 빼앗길까 봐 아기들을 삼켰어요. 제우스가 자라서 형제들을 구해 냈어요.'],
+['god',3,'헤르메스가 처음으로 만든 악기 ‘리라’의 몸통은 무엇이었을까요?','거북의 등딱지',['호박','조개껍데기','소의 뿔'],'헤르메스는 리라를 아폴론에게 주었고, 리라는 음악의 신 아폴론의 상징이 되었어요.'],
+['god',3,'전쟁과 관련된 두 신을 바르게 견준 것은?','아테나는 꾀와 지혜로, 아레스는 거칠게 싸웠어요',['아테나는 거칠게, 아레스는 꾀로 싸웠어요','둘 다 싸움을 무척 싫어했어요','둘은 같은 신의 다른 이름이에요'],'같은 전쟁의 신이라도 성격이 달랐어요. 트로이 전쟁에서는 아테나가 아레스를 이겼어요.'],
+['god',3,'올림포스에 있던 신들이 마셨다고 하는 음료는?','넥타르',['우유','포도 주스','레모네이드'],'신들은 넥타르를 마시고 암브로시아를 먹어서 늙지 않는다고 믿었어요.'],
+['god',2,'로마 신화의 ‘넵투누스(넵튠)’는 그리스 신화의 누구일까요?','포세이돈',['제우스','하데스','아폴론'],'로마 사람들은 그리스 신들을 받아들이며 다른 이름으로 불렀어요. 해왕성의 영어 이름도 넵튠이에요.'],
+
+['hero',1,'열두 가지 어려운 일을 해낸 힘센 영웅은?','헤라클레스',['이카로스','오르페우스','나르키소스'],'헤라클레스는 사자를 물리치고 저승의 개까지 데려오며 열두 가지 일을 해냈어요.'],
+['hero',1,'메두사를 물리친 영웅은 누구일까요?','페르세우스',['테세우스','이아손','아킬레우스'],'페르세우스는 방패에 비친 모습만 보면서 메두사와 싸웠어요.'],
+['hero',1,'페르세우스는 메두사의 눈을 피하려고 무엇을 썼을까요?','거울처럼 빛나는 방패',['까만 안경','두꺼운 이불','커다란 모자'],'메두사의 눈을 똑바로 보면 돌이 돼요. 그래서 방패에 비친 모습을 보고 싸웠어요.'],
+['hero',1,'테세우스가 미로에서 길을 잃지 않은 방법은?','실을 풀며 들어갔다가 따라 나왔어요',['빵 조각을 떨어뜨렸어요','새에게 길을 물었어요','벽을 모두 부쉈어요'],'아리아드네 공주가 준 실뭉치 덕분이에요. 그래서 어려운 문제를 푸는 실마리를 ‘아리아드네의 실’이라고 해요.'],
+['hero',1,'아킬레우스의 하나뿐인 약점은 어디였을까요?','발뒤꿈치',['코','배꼽','팔꿈치'],'어머니가 발뒤꿈치를 잡고 신비한 강물에 담가서 그곳만 약했대요.'],
+['hero',1,'트로이 성에 들어가려고 그리스 군사들이 숨은 곳은?','커다란 나무 말 속',['커다란 항아리 속','고래 배 속','구름 속'],'트로이 사람들은 나무 말을 선물인 줄 알고 성안으로 들였어요. 밤이 되자 군사들이 나왔어요.'],
+['hero',2,'트로이 목마 꾀를 낸 영웅은 누구일까요?','오디세우스',['헤라클레스','페르세우스','벨레로폰'],'오디세우스는 힘보다 꾀로 유명한 영웅이에요.'],
+['hero',2,'이아손과 아르고호 원정대가 찾아 떠난 보물은?','황금 양털',['황금 물고기','마법의 거울','황금 왕관'],'잠들지 않는 용이 황금 양털을 지키고 있었어요. 메데이아가 용을 재워 주었어요.'],
+['hero',2,'벨레로폰이 타고 다닌 날개 달린 말은?','페가수스',['켄타우로스','케르베로스','키마이라'],'벨레로폰은 아테나가 준 황금 고삐로 페가수스를 길들였어요.'],
+['hero',2,'오디세우스가 집으로 돌아가는 데 걸린 시간은?','약 10년',['하루','약 한 달','약 1년'],'트로이 전쟁이 10년, 돌아오는 길이 또 10년이었어요. 집을 떠난 지 20년 만에 돌아왔어요.'],
+['hero',2,'헤라클레스가 걸치고 다닌 것은 무엇일까요?','사자 가죽',['곰 인형','공작새 깃털','황금 양털'],'첫 번째 일로 네메아의 사자를 물리치고, 칼도 뚫지 못하는 그 가죽을 걸쳤어요.'],
+['hero',2,'달리기가 아주 빠른 아탈란테가 경주에서 진 까닭은?','황금 사과를 줍느라 늦어져서',['잠이 들어서','신발이 벗겨져서','길을 잃어서'],'상대가 황금 사과를 하나씩 굴렸어요. 아탈란테는 사과를 줍다가 그만 늦어졌어요.'],
+['hero',3,'헤라클레스가 더러운 외양간을 하루 만에 치운 방법은?','강물을 끌어들여 씻어 냈어요',['친구 백 명을 불렀어요','바람을 불어 날렸어요','소를 모두 팔았어요'],'소가 수천 마리나 되고 30년 동안 치우지 않은 곳이었어요. 힘만 아니라 꾀도 쓴 거예요.'],
+['hero',3,'오디세우스가 외눈박이 거인에게 말한 가짜 이름은?','아무도 아니',['제우스','번개','용감한 사람'],'다친 거인이 “아무도 아니가 나를 괴롭힌다!”라고 외치니, 다른 거인들이 도우러 오지 않았어요.'],
+['hero',3,'오디세우스가 세이렌의 노래를 듣고도 무사했던 까닭은?','몸을 돛대에 묶었어요',['귀가 들리지 않았어요','더 큰 소리로 노래했어요','잠을 잤어요'],'뱃사람들은 밀랍으로 귀를 막았고, 노래를 듣고 싶던 오디세우스는 돛대에 몸을 묶게 했어요.'],
+['hero',3,'헤라클레스가 황금 사과를 얻으려고 잠깐 대신해 준 일은?','하늘을 떠받치는 일',['바위를 굴리는 일','양을 돌보는 일','저승 문을 지키는 일'],'아틀라스가 사과를 가져오는 동안 하늘을 대신 떠받쳤어요. 그리고 꾀를 써서 다시 돌려주었어요.'],
+['hero',3,'어린 아킬레우스와 이아손을 가르친 지혜로운 켄타우로스는?','케이론',['폴리페모스','미노스','아르고스'],'케이론은 의술, 음악, 활쏘기를 두루 잘하는 훌륭한 선생님이었어요.'],
+['hero',3,'페르세우스가 바다 괴물에게서 구한 공주는?','안드로메다',['아리아드네','판도라','에우리디케'],'안드로메다와 페르세우스는 둘 다 밤하늘의 별자리가 되었어요.'],
+
+['beast',1,'머리카락이 뱀으로 된 괴물은 누구일까요?','메두사',['세이렌','스핑크스','히드라'],'메두사의 눈을 똑바로 본 사람은 돌로 변했어요.'],
+['beast',1,'저승의 문을 지키는 케르베로스는 어떤 모습일까요?','머리가 세 개인 개',['날개 달린 고양이','뿔이 난 말','다리가 여덟 개인 소'],'케르베로스는 죽은 사람이 저승에서 도망치지 못하게 지켜요.'],
+['beast',1,'눈이 하나뿐인 거인을 무엇이라고 할까요?','키클롭스',['켄타우로스','미노타우로스','페가수스'],'키클롭스는 이마 한가운데에 둥근 눈이 하나 있어요. 이름에도 ‘둥근 눈’이라는 뜻이 있어요.'],
+['beast',1,'날개가 달린 하얀 말의 이름은?','페가수스',['키마이라','케르베로스','스핑크스'],'페가수스는 하늘을 날아다니다가 나중에 별자리가 되었어요.'],
+['beast',1,'허리 위는 사람, 아래는 말인 켄타우로스의 다리는 모두 몇 개일까요?','4개',['2개','6개','8개'],'말의 다리 4개로 달려요. 사람의 팔 2개도 있어서 활을 쏠 수 있어요.'],
+['beast',1,'미노타우로스의 머리는 어떤 동물의 머리일까요?','황소',['사자','독수리','염소'],'머리는 황소, 몸은 사람이에요. 크레타섬의 미로에 갇혀 살았어요.'],
+['beast',2,'히드라의 머리를 하나 자르면 어떻게 될까요?','두 개가 새로 나요',['바로 죽어요','돌로 변해요','꽃이 피어요'],'그래서 헤라클레스는 조카의 도움을 받아, 자른 자리를 불로 지져 다시 나지 않게 했어요.'],
+['beast',2,'스핑크스가 지나가는 사람들에게 한 일은?','수수께끼를 냈어요',['노래를 불러 주었어요','금을 나누어 주었어요','길을 알려 주었어요'],'수수께끼를 풀지 못하면 지나갈 수 없었어요. 오이디푸스가 마침내 풀었어요.'],
+['beast',2,'스핑크스의 수수께끼 “아침에는 네 발, 낮에는 두 발, 저녁에는 세 발인 것은?”의 답은?','사람',['강아지','의자','거북'],'아기 때는 기어 다니고, 자라면 두 발로 걷고, 나이가 들면 지팡이를 짚으니까요.'],
+['beast',2,'세이렌은 무엇으로 뱃사람들을 홀렸을까요?','아름다운 노래',['맛있는 냄새','반짝이는 보석','신기한 춤'],'노래에 홀린 배는 바위에 부딪히고 말았어요.'],
+['beast',2,'키마이라의 몸에 섞여 있지 않은 동물은?','토끼',['사자','염소','뱀'],'키마이라는 사자, 염소, 뱀이 섞인 괴물이고 입에서 불을 뿜었어요.'],
+['beast',2,'미노타우로스가 갇혀 있던 곳은?','빠져나오기 힘든 미로',['깊은 바닷속','눈 덮인 산꼭대기','구름 위의 성'],'발명가 다이달로스가 만든 미로예요. 이름은 라비린토스라고 해요.'],
+['beast',2,'공작새 꼬리의 동그란 무늬는 무엇이었다고 전해질까요?','아르고스의 눈',['메두사의 눈','키클롭스의 눈','하늘의 별'],'눈이 백 개인 거인 아르고스를 기리려고 헤라가 그 눈을 공작새 꼬리에 붙였대요.'],
+['beast',3,'페가수스는 누구에게서 태어났다고 전해질까요?','메두사',['헤라','스핑크스','세이렌'],'페르세우스가 메두사를 물리쳤을 때 페가수스가 태어났다고 해요.'],
+['beast',3,'오디세우스가 키클롭스의 동굴에서 빠져나온 방법은?','양의 배에 매달렸어요',['땅굴을 팠어요','새를 타고 날았어요','거인으로 변장했어요'],'거인은 양의 등만 더듬어 확인했어요. 오디세우스와 친구들은 배 쪽에 매달려 있었지요.'],
+['beast',3,'세 괴물의 특징을 바르게 말한 것은?','스핑크스는 사람 얼굴에 사자 몸이에요',['케르베로스는 머리가 한 개예요','키클롭스는 눈이 세 개예요','페가수스는 뿔이 두 개예요'],'케르베로스는 보통 머리가 세 개, 키클롭스는 눈이 한 개, 페가수스에게는 뿔이 아니라 날개가 있어요.'],
+['beast',3,'황금 양털을 지키던 것은 무엇일까요?','잠들지 않는 용',['머리 세 개인 개','외눈박이 거인','황소 머리 괴물'],'메데이아의 마법으로 용이 잠들자, 이아손이 황금 양털을 가져왔어요.'],
+
+['story',1,'판도라가 연 상자에 마지막까지 남아 있던 것은?','희망',['황금','거울','씨앗'],'슬픔과 병 같은 나쁜 것이 쏟아져 나왔지만 희망이 남아 있어서, 사람들은 힘을 낼 수 있었어요.'],
+['story',1,'미다스 왕이 손으로 만진 것은 무엇으로 변했을까요?','황금',['얼음','돌','꽃'],'음식까지 황금으로 변해서 아무것도 먹을 수 없었어요. 왕은 욕심을 뉘우쳤어요.'],
+['story',1,'이카로스의 날개가 망가진 까닭은?','태양 가까이 날아 밀랍이 녹아서',['비를 맞아서','새와 부딪쳐서','바람이 불지 않아서'],'깃털을 밀랍으로 붙인 날개라 뜨거우면 녹아요. 아버지의 주의를 잊고 너무 높이 날았어요.'],
+['story',1,'아테나와 베 짜기 시합을 한 아라크네는 무엇으로 변했을까요?','거미',['나비','누에','참새'],'그래서 거미가 지금도 실을 뽑아 거미줄을 짠다고 해요.'],
+['story',1,'나르키소스는 무엇을 보고 반했을까요?','물에 비친 자기 모습',['하늘을 나는 말','황금 사과','달의 여신'],'샘물만 들여다보다가 수선화가 되었다고 해요.'],
+['story',1,'사람들에게 불을 가져다준 신은 누구일까요?','프로메테우스',['아틀라스','에로스','크로노스'],'불이 생기자 사람들은 음식을 익히고 추위를 이길 수 있었어요.'],
+['story',2,'시시포스가 저승에서 받은 벌은?','바위를 언덕 위로 끝없이 굴려 올리기',['바닷물을 모두 마시기','별을 하나씩 세기','하늘을 떠받치기'],'꼭대기에 다다르면 바위가 다시 굴러 내려와서 영원히 끝나지 않아요. 하늘을 떠받치는 벌은 아틀라스가 받았어요.'],
+['story',2,'오르페우스가 저승에서 나올 때 지켜야 했던 약속은?','뒤돌아보지 않기',['말하지 않기','웃지 않기','눈을 감고 걷기'],'아내가 잘 따라오는지 걱정되어, 거의 다 와서 뒤를 돌아보고 말았어요.'],
+['story',2,'페르세포네가 해마다 저승에 돌아가야 하는 까닭은?','저승의 석류 알을 먹어서',['길을 잃어서','보물을 두고 와서','하데스와 내기에 져서'],'저승의 음식을 먹으면 저승에 머물러야 했어요. 그래서 일 년을 땅 위와 저승에서 나누어 지내요.'],
+['story',2,'페르세포네가 저승에 가 있는 동안 땅에는 어떤 계절이 올까요?','겨울',['봄','꽃이 만발한 여름','계절이 바뀌지 않아요'],'어머니 데메테르가 슬퍼해서 풀과 곡식이 자라지 않는대요. 딸이 돌아오면 봄이 와요.'],
+['story',2,'아폴론을 피해 달아나던 다프네는 무엇으로 변했을까요?','월계수',['소나무','장미','해바라기'],'아폴론은 다프네를 기억하려고 월계수 잎으로 관을 만들어 썼어요.'],
+['story',2,'미다스 왕이 숨기고 싶어 한 귀는 어떤 귀였을까요?','당나귀 귀',['토끼 귀','코끼리 귀','고양이 귀'],'우리나라의 ‘임금님 귀는 당나귀 귀’ 이야기와 많이 닮았어요.'],
+['story',2,'다이달로스가 이카로스에게 한 당부는?','너무 높지도 낮지도 않게 날아라',['되도록 높이 날아라','밤에만 날아라','눈을 감고 날아라'],'높이 날면 밀랍이 녹고, 낮게 날면 깃털이 바닷물에 젖어 무거워지니까요.'],
+['story',3,'황금 사과에 적혀 있던 말은 무엇일까요?','가장 아름다운 여신에게',['가장 힘센 신에게','가장 똑똑한 사람에게','가장 빠른 영웅에게'],'헤라, 아테나, 아프로디테가 서로 자기 것이라고 했어요. 이 다툼이 트로이 전쟁으로 이어졌어요.'],
+['story',3,'트로이의 왕자 파리스는 황금 사과를 누구에게 주었을까요?','아프로디테',['헤라','아테나','아르테미스'],'아프로디테는 가장 아름다운 여인의 사랑을 약속했어요. 그 여인이 스파르타의 헬레네였어요.'],
+['story',3,'파에톤이 아버지에게 졸라서 몰다가 큰일이 난 것은?','태양 마차',['아르고호','바람 자루','트로이 목마'],'말들이 길을 벗어나 땅이 불타자, 제우스가 번개로 마차를 멈추었어요.'],
+['story',3,'손님을 정성껏 대접한 노부부 바우키스와 필레몬의 손님은 누구였을까요?','변장한 제우스와 헤르메스',['길 잃은 헤라클레스','트로이의 왕자','변장한 하데스와 케르베로스'],'가난해도 따뜻하게 대접한 부부는 소원대로 한날한시에 나란히 선 나무가 되었어요.'],
+['story',3,'조각가 피그말리온의 소원을 아프로디테가 들어주어 생긴 일은?','조각상이 사람이 되었어요',['조각상이 황금이 되었어요','조각상이 하늘을 날았어요','조각가가 돌이 되었어요'],'간절히 믿고 기대하면 이루어진다는 ‘피그말리온 효과’라는 말도 여기서 나왔어요.'],
+
+['word',1,'하나뿐인 큰 약점을 뜻하는 ‘이것’은? “수학은 잘하는데 덜렁대는 게 나의 ○○○○건이야.”','아킬레스',['헤라클레스','오디세우스','페르세우스'],'아킬레우스의 약점이 발뒤꿈치였던 데서 나온 말이에요. 발뒤꿈치 위의 굵은 힘줄 이름도 아킬레스건이에요.'],
+['word',1,'위험을 알릴 때 울리는 ‘사이렌’은 누구의 이름에서 왔을까요?','세이렌',['시시포스','스핑크스','메두사'],'노래로 뱃사람을 홀리던 세이렌의 이름이 큰 소리를 내는 장치의 이름이 되었어요.'],
+['word',1,'메아리를 뜻하는 영어 echo(에코)는 누구의 이름일까요?','남의 말을 따라 하던 요정',['노래하던 음악가','바다의 여신','거미가 된 아가씨'],'요정 에코는 헤라의 벌로 남이 한 말의 끝만 따라 할 수 있었어요.'],
+['word',1,'태양계 행성 가운데 가장 큰 목성(Jupiter)은 어느 신의 이름일까요?','제우스',['포세이돈','헤르메스','아레스'],'주피터는 제우스의 로마 이름이에요. 가장 큰 행성에 신들의 왕 이름이 붙었어요.'],
+['word',1,'붉은 화성(Mars)은 어떤 신의 로마 이름일까요?','전쟁의 신',['바다의 신','음악의 신','사랑의 신'],'붉은빛이 전쟁을 떠올리게 해서 아레스의 로마 이름인 마르스가 붙었어요.'],
+['word',2,'금성(Venus)은 어느 여신의 로마 이름일까요?','아프로디테',['아테나','헤라','데메테르'],'밤하늘에서 달 다음으로 밝게 빛나는 행성이라 아름다움의 여신 이름이 붙었어요.'],
+['word',2,'태양 둘레를 가장 빨리 도는 수성(Mercury)은 어느 신의 이름일까요?','헤르메스',['하데스','제우스','헤파이스토스'],'머큐리는 발이 빠른 헤르메스의 로마 이름이에요. 수성에 꼭 어울리지요?'],
+['word',2,'지도책을 뜻하는 영어 atlas(아틀라스)는 원래 누구일까요?','하늘을 떠받치는 거인',['미로를 만든 발명가','양을 치는 외눈박이 거인','바다를 다스리는 신'],'옛 지도책에 하늘이나 지구를 짊어진 아틀라스 그림을 넣으면서 지도책 이름이 되었어요.'],
+['word',2,'스포츠 회사 이름으로도 쓰인 ‘니케(나이키)’는 무엇의 여신일까요?','승리',['달리기','신발','건강'],'날개가 달린 승리의 여신이에요. 영어로 읽으면 나이키가 돼요.'],
+['word',2,'밤하늘의 거문고자리는 누구의 악기일까요?','오르페우스',['헤라클레스','미다스','이카로스'],'거문고자리는 오르페우스가 켜던 리라예요. 우리말로는 거문고라고 옮겼어요.'],
+['word',2,'밤하늘의 사자자리는 누가 물리친 사자일까요?','헤라클레스',['오르페우스','이카로스','다이달로스'],'헤라클레스가 첫 번째 일로 물리친 네메아의 사자가 별자리가 되었대요.'],
+['word',2,'1월을 뜻하는 January는 로마의 신 야누스에서 왔어요. 야누스는 어떤 모습일까요?','얼굴이 앞뒤로 두 개',['눈이 백 개','팔이 여섯 개','머리가 사자'],'문의 신 야누스는 앞뒤를 모두 봐요. 지난해와 새해를 함께 보는 1월에 잘 어울려요.'],
+['word',2,'음악을 뜻하는 영어 music은 누구에게서 온 말일까요?','예술의 여신들 무사(뮤즈)',['노래하는 세이렌','승리의 여신 니케','숲의 요정 에코'],'제우스의 아홉 딸 무사는 음악, 시, 춤 같은 예술을 돌봐요. 박물관(museum)도 여기서 온 말이에요.'],
+['word',2,'아테네는 도시 이름이에요. 그럼 ‘유럽(Europe)’은 누구의 이름에서 왔다고 전해질까요?','공주 에우로페',['여왕 헤라','공주 안드로메다','사냥꾼 아탈란테'],'에우로페는 하얀 황소로 변한 제우스를 타고 바다를 건넜어요.'],
+['word',3,'화산을 뜻하는 영어 volcano는 어떤 신의 로마 이름에서 왔을까요?','대장장이 신',['저승의 신','태양의 신','바다의 신'],'불카누스는 헤파이스토스의 로마 이름이에요. 화산 밑에 대장간이 있다고 상상했어요.'],
+['word',3,'시리얼(cereal)은 어떤 여신의 로마 이름에서 온 말일까요?','곡식의 여신',['사냥의 여신','지혜의 여신','화로의 여신'],'데메테르의 로마 이름이 케레스예요. 곡식을 뜻하는 영어 cereal이 여기서 왔어요.'],
+['word',3,'‘판도라의 상자를 열다’는 어떤 때 쓰는 말일까요?','건드려서 뜻밖의 큰 문제가 생길 때',['좋은 선물을 받았을 때','오래된 물건을 정리할 때','비밀 친구를 만들 때'],'판도라가 상자를 열자 온갖 나쁜 것이 쏟아져 나온 이야기에서 온 말이에요.'],
+['word',3,'‘트로이의 목마’라고 부르는 컴퓨터 악성 프로그램은 어떤 것일까요?','좋은 프로그램인 척 숨어드는 것',['화면을 말 그림으로 바꾸는 것','컴퓨터를 빠르게 해 주는 것','말 소리를 내는 것'],'선물인 척 성안에 들어간 나무 말처럼, 좋은 것인 척 속이고 들어와요. 모르는 파일은 열지 않아요!'],
+['word',3,'‘미다스의 손’은 어떤 사람을 칭찬하는 말일까요?','하는 일마다 크게 성공하는 사람',['손이 아주 큰 사람','손을 깨끗이 씻는 사람','선물을 자주 하는 사람'],'만지는 것마다 황금으로 변한 이야기에서 온 말이에요. 영어 발음대로 ‘마이더스의 손’이라고도 해요.']
+];
+MYQ.push(
+['god',1,'제우스의 아내이자 신들의 여왕은 누구일까요?','헤라',['아테나','아르테미스','페르세포네'],'헤라는 결혼과 가정을 지키는 여신이에요. 로마 이름은 유노(주노)예요.'],
+['god',1,'곡식이 잘 자라게 해 주는 여신은 누구일까요?','데메테르',['아프로디테','아르테미스','헤스티아'],'데메테르가 기뻐하면 들판이 황금빛으로 물들고, 슬퍼하면 아무것도 자라지 않아요.'],
+['god',1,'화살을 쏘아 사랑에 빠지게 하는 신은?','에로스',['아레스','하데스','헤파이스토스'],'에로스의 로마 이름은 쿠피도, 영어로는 큐피드예요.'],
+['god',1,'포도와 축제의 신은 누구일까요?','디오니소스',['아폴론','포세이돈','아레스'],'디오니소스는 사람들에게 포도나무 가꾸는 법을 알려 주었어요.'],
+['god',1,'제우스를 상징하는 새는 무엇일까요?','독수리',['부엉이','공작새','참새'],'하늘 높이 나는 독수리는 신들의 왕 제우스의 새예요. 부엉이는 아테나, 공작새는 헤라의 새예요.'],
+['god',2,'집 안의 따뜻한 화로를 지키는 여신은?','헤스티아',['헤라','아테나','아프로디테'],'헤스티아는 다투는 일이 거의 없는, 조용하고 다정한 여신이에요.'],
+['god',2,'아폴론이 다스리는 일이 아닌 것은?','바다의 파도',['음악','예언','활쏘기'],'아폴론은 음악, 예언, 의술, 활쏘기의 신이에요. 바다는 포세이돈의 일이에요.'],
+['god',2,'아르테미스가 가장 좋아하는 곳은 어디일까요?','숲',['저승','바닷속 궁전','대장간'],'아르테미스는 활을 들고 요정들과 숲을 누비는 사냥의 여신이에요.'],
+['god',2,'로마 신화의 ‘미네르바’는 그리스 신화의 누구일까요?','아테나',['헤라','아르테미스','데메테르'],'미네르바는 지혜의 여신이에요. ‘미네르바의 부엉이’라는 말도 있어요.'],
+['god',2,'헤르메스가 지켜 주는 사람이 아닌 것은?','곡식을 키우는 농부',['길을 떠난 나그네','물건을 파는 장사꾼','소식을 전하는 심부름꾼'],'농부를 돌보는 신은 데메테르예요. 헤르메스는 길 위의 사람들을 지켜 줘요.'],
+['god',3,'제우스 형제가 크로노스와 벌인 큰 싸움의 상대는?','티탄 신들',['켄타우로스들','트로이 사람들','바다 괴물들'],'티탄은 제우스보다 앞선 세대의 거인 신들이에요. 열 해를 싸운 끝에 제우스 편이 이겼어요.'],
+['god',3,'신들이 거짓말을 할 수 없게 되는, 저승의 강 이름은?','스틱스강',['나일강','한강','템스강'],'신들은 스틱스강에 대고 맹세하면 꼭 지켜야 했어요.'],
+['god',3,'하데스가 가진 신비한 투구의 힘은?','쓰면 모습이 보이지 않아요',['쓰면 하늘을 날아요','쓰면 힘이 세져요','쓰면 앞날이 보여요'],'이 투구는 페르세우스가 메두사를 물리칠 때 빌려 썼다고도 해요.'],
+
+['hero',1,'오디세우스가 살던 섬나라의 이름은?','이타카',['제주도','크레타','하와이'],'오디세우스는 이타카의 왕이었어요. 아내 페넬로페와 아들 텔레마코스가 기다리고 있었어요.'],
+['hero',1,'테세우스가 물리친 괴물은 누구일까요?','미노타우로스',['메두사','히드라','키마이라'],'메두사는 페르세우스, 히드라는 헤라클레스, 키마이라는 벨레로폰이 물리쳤어요.'],
+['hero',1,'헤라클레스는 아기 때 무엇을 맨손으로 잡았을까요?','뱀 두 마리',['호랑이','독수리','커다란 물고기'],'요람에 들어온 뱀을 장난감처럼 쥐고 놀았대요. 모두 깜짝 놀랐어요!'],
+['hero',1,'이아손과 영웅들이 타고 떠난 배의 이름은?','아르고호',['거북선','타이타닉호','이타카호'],'배를 만든 사람의 이름이 아르고스였어요. 배에 탄 영웅들을 아르고나우타이라고 불러요.'],
+['hero',2,'페르세우스가 헤르메스의 도움으로 할 수 있게 된 일은?','하늘을 나는 일',['물속에서 숨 쉬는 일','돌로 변하는 일','불을 뿜는 일'],'날개 달린 신발 덕분에 하늘을 날아 메두사가 사는 먼 곳까지 갔어요.'],
+['hero',2,'테세우스를 도와준 크레타의 공주는?','아리아드네',['안드로메다','에우로페','프시케'],'아리아드네의 실 덕분에 테세우스는 미로에서 나올 수 있었어요.'],
+['hero',2,'아킬레우스가 아기 때 몸을 담근 강은?','스틱스강',['나일강','아마존강','도나우강'],'어머니 테티스는 아들이 다치지 않기를 바라며 저승의 강물에 담갔대요.'],
+['hero',2,'오디세우스가 돌아올 때까지 아내 페넬로페가 밤마다 한 일은?','낮에 짠 천을 다시 풀었어요',['성문을 닫았어요','배를 만들었어요','별을 세었어요'],'“천을 다 짜면 결혼하겠다”고 말하고는 밤마다 몰래 풀며 남편을 기다렸어요.'],
+['hero',2,'헤라클레스가 산 채로 데려온 저승의 동물은?','케르베로스',['페가수스','스핑크스','황금 양'],'마지막 열두 번째 일이었어요. 무기 없이 힘으로만 데려왔다가 다시 돌려보냈어요.'],
+['hero',3,'오디세우스를 가장 먼저 알아본 늙은 동물은?','개 아르고스',['말 페가수스','부엉이','양'],'20년 만에 거지 차림으로 돌아왔지만, 늙은 개 아르고스는 주인을 알아보고 꼬리를 흔들었어요.'],
+['hero',3,'바람의 신이 오디세우스에게 준 자루를 부하들이 열자 생긴 일은?','폭풍이 불어 배가 멀리 밀려났어요',['황금이 쏟아졌어요','배가 하늘로 날았어요','모두 잠이 들었어요'],'고향이 눈앞이었는데, 보물인 줄 알고 자루를 열어서 다시 먼 바다로 밀려났어요.'],
+['hero',3,'마녀 키르케가 오디세우스의 부하들을 무엇으로 바꾸었을까요?','돼지',['개구리','참새','토끼'],'오디세우스는 헤르메스가 준 약초 덕분에 마법에 걸리지 않고 부하들을 구했어요.'],
+['hero',3,'테세우스의 아버지가 아들이 죽은 줄 알고 슬퍼한 까닭은?','흰 돛으로 바꿔 다는 것을 잊어서',['배가 너무 늦게 와서','편지가 사라져서','꿈을 잘못 꾸어서'],'무사하면 흰 돛을 달기로 했는데 검은 돛 그대로 돌아왔어요. 아버지의 이름 아이게우스에서 ‘에게해’가 나왔어요.'],
+
+['beast',1,'세이렌의 노래를 피하려고 뱃사람들이 귀에 넣은 것은?','밀랍',['솜사탕','조약돌','나뭇잎'],'밀랍은 꿀벌이 집을 지을 때 만드는 말랑한 물질이에요.'],
+['beast',1,'히드라는 어떤 동물을 닮은 괴물일까요?','뱀',['코끼리','고양이','독수리'],'히드라는 머리가 여러 개 달린 커다란 물뱀이에요.'],
+['beast',1,'켄타우로스는 사람과 어떤 동물이 합쳐진 모습일까요?','말',['소','사자','염소'],'소와 합쳐진 것은 미노타우로스, 사자와 합쳐진 것은 스핑크스예요.'],
+['beast',1,'키마이라의 입에서 나오는 것은?','불',['물','꽃','노래'],'그래서 벨레로폰은 페가수스를 타고 하늘에서 싸웠어요.'],
+['beast',2,'염소 다리에 뿔이 나고, 피리를 잘 부는 숲의 신은?','판',['아레스','아틀라스','에로스'],'판이 갑자기 나타나면 모두 깜짝 놀랐대요. 그래서 ‘패닉’이라는 말이 생겼어요.'],
+['beast',2,'앞은 독수리, 뒤는 사자 모습인 상상의 동물은?','그리핀',['켄타우로스','케르베로스','미노타우로스'],'하늘의 왕 독수리와 땅의 왕 사자를 합친 모습으로, 황금을 지킨다고 해요.'],
+['beast',2,'불 속에서 다시 태어난다는 전설의 새는?','피닉스',['세이렌','그리핀','부엉이'],'우리말로는 불사조라고 해요. 다시 일어서는 사람을 불사조에 비유하기도 해요.'],
+['beast',2,'눈이 백 개나 있어서 망을 잘 보던 거인은?','아르고스',['폴리페모스','아틀라스','케이론'],'잠을 잘 때도 눈을 몇 개씩 뜨고 있었대요. 헤르메스가 피리와 이야기로 모두 잠들게 했어요.'],
+['beast',3,'오디세우스를 동굴에 가둔 키클롭스의 이름은?','폴리페모스',['케이론','미노스','파에톤'],'폴리페모스는 바다의 신 포세이돈의 아들이에요. 그래서 포세이돈이 크게 화를 냈어요.'],
+['beast',3,'배들이 지나는 좁은 바닷길에서 소용돌이를 일으키는 괴물은?','카리브디스',['히드라','케르베로스','스핑크스'],'맞은편에는 머리 여섯 달린 스킬라가 있어서, 이러지도 저러지도 못하는 길이었어요.'],
+['beast',3,'저승의 강을 건네주는 뱃사공은 누구일까요?','카론',['이카로스','이아손','케이론'],'옛날 그리스 사람들은 뱃삯으로 쓰라고 동전을 함께 묻어 주었대요.'],
+
+['story',1,'판도라가 받은 상자에 대해 들은 주의는 무엇일까요?','절대 열어 보지 말 것',['물에 담그지 말 것','높이 들지 말 것','노래를 부르지 말 것'],'궁금함을 참지 못하고 연 것이 이야기의 시작이에요. 원래 이야기에서는 상자가 아니라 항아리였대요.'],
+['story',1,'다이달로스가 날개를 만들 때 깃털을 붙인 재료는?','밀랍',['풀','진흙','꿀'],'밀랍은 뜨거우면 녹아요. 그래서 태양 가까이 가면 안 되었어요.'],
+['story',1,'오르페우스가 가장 잘하는 것은 무엇일까요?','노래와 리라 연주',['달리기','베 짜기','활쏘기'],'오르페우스가 연주하면 사나운 동물도 얌전해졌어요.'],
+['story',1,'프로메테우스의 이름에 담긴 뜻은?','미리 생각하는 자',['가장 빠른 자','힘이 센 자','잠을 자는 자'],'동생 에피메테우스의 이름은 ‘나중에 생각하는 자’라는 뜻이에요.'],
+['story',2,'에로스와 결혼한 프시케의 이름에 담긴 뜻은?','영혼',['바람','희망','보물'],'프시케는 어려운 일들을 이겨 내고 여신이 되었어요. 심리학(psychology)도 이 이름에서 온 말이에요.'],
+['story',2,'소년 히아킨토스가 죽은 자리에서 피어난 꽃은?','히아신스',['해바라기','코스모스','무궁화'],'아폴론은 친구를 잃고 무척 슬퍼하며 그 꽃에 이름을 붙여 주었어요.'],
+['story',2,'하늘을 떠받치던 아틀라스에게 황금 사과를 부탁한 영웅은?','헤라클레스',['이아손','페르세우스','아킬레우스'],'헤라클레스는 어깨에 받칠 것을 대게 잠깐만 다시 들어 달라고 꾀를 써서 빠져나왔어요.'],
+['story',2,'에코가 헤라에게 벌을 받아 할 수 있게 된 말은?','남이 한 말의 끝부분',['거짓말','노랫말','동물의 말'],'먼저 말을 걸 수 없어서 좋아하는 마음도 전하지 못했어요.'],
+['story',2,'제우스가 사람들에게 화가 나서 홍수를 내렸을 때 살아남은 부부는?','데우칼리온과 피라',['오르페우스와 에우리디케','바우키스와 필레몬','이아손과 메데이아'],'두 사람이 어깨 너머로 던진 돌이 새로운 사람들이 되었다고 해요.'],
+['story',3,'트로이 목마를 성안에 들이지 말라고 말린 사람은?','라오콘',['파리스','아가멤논','다이달로스'],'라오콘은 “선물을 든 그리스 사람도 조심하라”고 했지만 아무도 믿지 않았어요.'],
+['story',3,'예언이 맞아도 아무도 믿어 주지 않던 트로이의 공주는?','카산드라',['헬레네','아리아드네','안드로메다'],'아폴론에게 예언하는 힘을 받았지만, 아무도 믿지 않는 벌도 함께 받았어요.'],
+['story',3,'탄탈로스가 저승에서 받은 벌은?','눈앞의 물과 과일을 먹지 못하는 벌',['바위를 굴리는 벌','하늘을 떠받치는 벌','미로에 갇히는 벌'],'물을 마시려 하면 물이 줄고, 과일을 따려 하면 가지가 멀어졌어요.'],
+
+['word',1,'사랑을 이어 주는 사람을 가리켜 부르는 말 ‘큐피드’는 누구일까요?','사랑의 신 에로스',['전쟁의 신 아레스','바다의 신 포세이돈','저승의 신 하데스'],'‘사랑의 큐피드’라는 말을 들어 보았나요? 에로스의 로마 이름이에요.'],
+['word',1,'파란 해왕성(Neptune)은 어느 신의 로마 이름일까요?','포세이돈',['제우스','아폴론','하데스'],'푸른 바다처럼 보여서 바다의 신 이름이 붙었어요.'],
+['word',1,'올림픽은 원래 어느 신을 기리는 제전이었을까요?','제우스',['하데스','디오니소스','에로스'],'옛 그리스의 올림피아에서 제우스를 기리며 4년마다 열렸어요.'],
+['word',1,'옛 그리스의 경기에서 이긴 사람이 머리에 쓴 것은?','나뭇잎으로 만든 관',['다이아몬드 왕관','털모자','종이 모자'],'델포이의 경기에서는 월계관을, 올림피아에서는 올리브 관을 주었어요.'],
+['word',2,'갑자기 겁에 질려 허둥대는 ‘패닉’은 누구의 이름에서 왔을까요?','숲의 신 판',['저승의 개 케르베로스','거인 아틀라스','미다스 왕'],'판이 숲에서 갑자기 소리를 지르면 모두 깜짝 놀라 달아났대요.'],
+['word',2,'복잡한 미로를 뜻하는 ‘라비린스’는 누가 갇혀 있던 곳일까요?','미노타우로스',['메두사','키클롭스','히드라'],'크레타섬의 미로 라비린토스에서 온 말이에요.'],
+['word',2,'토성(Saturn)은 어느 신의 로마 이름일까요?','제우스의 아버지 크로노스',['제우스의 아내 헤라','제우스의 아들 아폴론','제우스의 형제 하데스'],'로마 이름은 사투르누스예요. 토요일을 뜻하는 Saturday도 여기서 왔어요.'],
+['word',2,'6월(June)은 어느 여신의 로마 이름에서 왔다고 할까요?','헤라',['아테나','아르테미스','헤스티아'],'헤라의 로마 이름이 유노(Juno)예요. 결혼의 여신이라서 6월의 신부는 행복하다는 말도 생겼어요.'],
+['word',3,'끝없이 되풀이되는 힘든 일을 빗대는 말은?','시시포스의 바위',['판도라의 상자','아리아드네의 실','트로이의 목마'],'시시포스가 굴려 올린 바위는 꼭대기에서 늘 다시 굴러 내려왔어요.'],
+['word',3,'어려운 문제를 푸는 실마리를 뜻하는 말은?','아리아드네의 실',['미다스의 손','시시포스의 바위','아킬레스건'],'미로에서 길을 찾게 해 준 실처럼, 문제를 풀어 주는 열쇠를 말해요.'],
+['word',3,'자기만 너무 사랑하는 ‘나르시시즘’은 누구에게서 온 말일까요?','나르키소스',['오르페우스','이카로스','미다스'],'물에 비친 자기 모습에 반한 이야기에서 온 말이에요.'],
+['word',3,'자연 관찰책에서 보는 거미류의 학술 이름(Arachnida)과 관련 있는 사람은?','아라크네',['아리아드네','아탈란테','아프로디테'],'베 짜기 시합 뒤에 거미가 된 아라크네의 이름에서 왔어요.']
+);
+{const c={};for(let i=0;i<MYQ.length;i++){const [t,l,q,a,w,x]=MYQ[i];c[t]=(c[t]||0)+1;MYQ[i]={id:t+c[t],t,l,q,a,w,x}}}
+// 그림 문제. MYAR=도감 이름→장면 그림, 물건은 [그림, 물건 이름, 주인, 보기에서 뺄 신(헷갈릴 수 있음), 해설]
+const MYAR={메두사:'medusa',케르베로스:'cerberus',페가수스:'pegasus',켄타우로스:'centaur',미노타우로스:'minotaur',키클롭스:'cyclops',스핑크스:'sphinx',세이렌:'siren',히드라:'hydra',키마이라:'chimera',이카로스:'icarus',아틀라스:'atlas',시시포스:'sisyphus',나르키소스:'narcissus',미다스:'midas',판도라:'pandora',아라크네:'arachne',오르페우스:'orpheus',테세우스:'theseus',페르세우스:'perseus',헤라클레스:'heracles',제우스:'zeus',포세이돈:'poseidon',헤르메스:'hermes',아테나:'athena',아르테미스:'artemis',에로스:'eros'};
+const MYOB=[['bolt','번개','제우스',[],'제우스는 화가 나면 번개를 던져요.'],['trident','삼지창','포세이돈',[],'삼지창을 휘두르면 파도가 일어요.'],['owl','부엉이','아테나',[],'밤에도 잘 보는 부엉이는 지혜의 상징이에요.'],['peacock','공작새','헤라',[],'꼬리의 무늬는 아르고스의 눈이래요.'],['sandal','날개 신발','헤르메스',[],'날개 신발을 신고 바람처럼 소식을 전해요.'],['lyre','리라','아폴론',['헤르메스'],'헤르메스가 만들어 준 리라를 아폴론이 연주해요.'],['bow','은빛 활','아르테미스',['아폴론','에로스'],'달의 여신은 은빛 활을 들고 숲을 누벼요.'],['hammer','망치와 모루','헤파이스토스',[],'대장간에서 신들의 무기를 만들어요.'],['grapes','포도','디오니소스',[],'사람들에게 포도 가꾸는 법을 알려 주었어요.'],['wheat','밀 이삭','데메테르',['페르세포네'],'곡식이 잘 자라게 돌보는 여신이에요.'],['pomeg','석류','페르세포네',['하데스','데메테르','헤라','아프로디테'],'저승에서 석류 알을 먹어 해마다 저승에 돌아가요.'],['hearth','화로','헤스티아',['헤파이스토스'],'집 안의 따뜻한 불을 지켜 주는 여신이에요.'],['heart','화살 꽂힌 하트','에로스',['아프로디테','아르테미스'],'에로스의 화살에 맞으면 사랑에 빠져요.']];
+const MYP=[
+...Object.entries(MYAR).map(([n,k])=>{const d=MYD.find(x=>x.n===n);return{id:'pw-'+k,l:d.k==='tale'?2:1,q:'그림 속 주인공은 누구일까요?',a:n,pic:k,x:d.t,wf:()=>MYD.filter(o=>o.k===d.k&&o!==d).map(o=>o.n)}}),
+...MYOB.map(([k,on,g,ex,x])=>({id:'po-'+k,l:2,q:'이 그림과 가장 잘 어울리는 신은 누구일까요?',a:g,pic:k,x:`${on} 그림이에요. ${x}`,wf:()=>MYD.filter(o=>o.k==='god'&&o.n!==g&&!ex.includes(o.n)).map(o=>o.n)})),
+...MYOB.map(([k,on,g,ex,x])=>({id:'pr-'+k,l:2,po:1,q:`‘${g}’에게 가장 잘 어울리는 그림을 골라요`,a:k,nm:on,x,wf:()=>MYOB.filter(o=>o[0]!==k&&!o[3].includes(g)).map(o=>o[0])})),
+...[
+['trojan',1,'이 나무 말 안에 숨어 있던 것은 무엇일까요?','그리스 군사들',['황금 보물','아기 말','사자'],'트로이 사람들은 선물인 줄 알고 성안에 들였어요. 밤이 되자 군사들이 나왔어요.'],
+['trojan',2,'이 나무 말로 무너진 도시는 어디일까요?','트로이',['아테네','로마','스파르타'],'십 년을 버틴 트로이 성이 하룻밤 만에 무너졌어요.'],
+['icarus',1,'그림 속 소년에게 이제 어떤 일이 일어날까요?','날개가 녹아 바다에 떨어져요',['태양에 도착해요','새들과 친구가 돼요','별자리가 돼요'],'태양에 너무 가까이 가서 깃털을 붙인 밀랍이 녹았어요. 떨어지는 깃털이 보이지요?'],
+['pandora',1,'상자 맨 밑에 남아 반짝이는 것은 무엇일까요?','희망',['번개','황금 사과','거울'],'나쁜 것들이 다 빠져나갔지만 희망이 남아서 사람들은 힘을 낼 수 있었어요.'],
+['midas',1,'왕이 만진 장미는 어떻게 되었을까요?','황금으로 변했어요',['노래를 불렀어요','하늘로 날아갔어요','얼음으로 변했어요'],'미다스 왕의 손이 닿으면 꽃도 빵도 모두 황금이 되었어요.'],
+['sisyphus',2,'바위가 꼭대기에 다다르면 어떻게 될까요?','다시 아래로 굴러 내려와요',['반으로 쪼개져요','황금으로 변해요','하늘로 날아가요'],'그래서 시시포스는 처음부터 다시 바위를 굴려야 했어요.'],
+['atlas',1,'이 거인이 떠받치고 있는 것은 무엇일까요?','하늘',['커다란 공','수박','바위산'],'아틀라스는 제우스와 싸워 진 벌로 하늘을 떠받치게 되었어요.'],
+['cerberus',1,'이 개가 지키는 곳은 어디일까요?','저승의 문',['올림포스산 꼭대기','바닷속 궁전','황금 사과밭'],'케르베로스는 하데스의 충실한 개예요.'],
+['hydra',2,'이 괴물을 물리친 영웅은 누구일까요?','헤라클레스',['페르세우스','오디세우스','이아손'],'머리를 자르면 두 개가 나는 히드라를, 헤라클레스가 불로 지져 물리쳤어요.'],
+['pegasus',2,'이 말을 타고 키마이라와 싸운 영웅은?','벨레로폰',['아킬레우스','이아손','오디세우스'],'아테나가 준 황금 고삐로 길들였어요.'],
+['centaur',2,'이 모습으로 그려지는 별자리는 무엇일까요?','궁수자리',['사자자리','물병자리','전갈자리'],'활을 쏘는 켄타우로스의 모습이에요. ‘궁수’는 활 쏘는 사람이라는 뜻이에요.'],
+['sphinx',2,'이 괴물이 낸 수수께끼를 푼 사람은?','오이디푸스',['이카로스','미다스','오르페우스'],'정답은 ‘사람’이었어요.'],
+['siren',2,'오디세우스의 뱃사람들은 이 노래를 어떻게 피했을까요?','밀랍으로 귀를 막았어요',['물속으로 숨었어요','같이 춤을 추었어요','돌을 던졌어요'],'오디세우스만은 돛대에 몸을 묶고 노래를 들었어요.'],
+['minotaur',1,'이 괴물이 살던 곳은 어디일까요?','미로',['구름 위','바닷속','꽃밭'],'다이달로스가 만든 크레타섬의 미로예요.'],
+['orpheus',2,'이 음악가가 아내를 찾으러 간 곳은?','저승',['달나라','바닷속','미로'],'노래에 감동한 하데스가 아내를 돌려보내 주었지만, 뒤를 돌아보고 말았어요.'],
+['chimera',2,'이 괴물의 몸에 들어 있지 않은 동물은?','독수리',['사자','염소','뱀'],'꼬리는 뱀, 등에는 염소, 앞은 사자예요.'],
+['cyclops',2,'오디세우스가 이 거인에게 말한 이름은?','아무도 아니',['번개 왕','제우스','착한 친구'],'그래서 거인이 “아무도 아니가 나를 괴롭힌다!”라고 외쳐도 아무도 오지 않았어요.'],
+['perseus',2,'방패에 비친 괴물은 누구일까요?','메두사',['세이렌','히드라','스핑크스'],'눈을 직접 보면 돌이 되니까, 방패에 비친 모습만 보며 싸웠어요.'],
+['theseus',1,'이 영웅이 실을 풀면서 들어가는 까닭은?','나올 때 길을 찾으려고',['괴물을 묶으려고','옷을 만들려고','연을 날리려고'],'실을 따라 되돌아 나오면 길을 잃지 않아요.'],
+['narcissus',2,'이 소년이 물속에서 보고 있는 것은?','자기 모습',['황금 물고기','바다의 신','떨어뜨린 보물'],'자기 모습인 줄도 모르고 반해 버렸어요.'],
+['heracles',2,'이 영웅이 머리에 쓴 것은 어떤 동물의 가죽일까요?','사자',['곰','황소','늑대'],'첫 번째 일로 물리친 네메아의 사자예요.'],
+['thread',2,'이 실뭉치를 들고 미로에 들어간 영웅은?','테세우스',['페르세우스','아킬레우스','벨레로폰'],'아리아드네 공주가 준 실이에요.'],
+['fleece',2,'이 황금 양털을 찾아 떠난 배의 이름은?','아르고호',['트로이호','올림포스호','페가수스호'],'이아손이 영웅들을 모아 아르고호를 타고 떠났어요.'],
+['web',1,'이것을 짜는 동물로 변한 아가씨는 누구일까요?','아라크네',['에코','판도라','아탈란테'],'아테나와 베 짜기 시합을 한 뒤 거미가 되었어요.'],
+['laurel',3,'아폴론이 이 잎으로 관을 만든 것은 누구를 기억하려고일까요?','다프네',['헤라','에코','판도라'],'다프네는 아폴론을 피해 달아나다 월계수가 되었어요.'],
+['olive',2,'이 나무를 도시에 선물하고 수호신이 된 여신은?','아테나',['아프로디테','헤라','데메테르'],'올리브 가지예요. 포세이돈과의 선물 겨루기에서 아테나가 이겼어요.'],
+['apple',3,'이 황금 사과를 두고 다툰 여신이 아닌 신은 누구일까요?','데메테르',['헤라','아테나','아프로디테'],'사과에는 ‘가장 아름다운 여신에게’라고 적혀 있었어요. 다툰 여신은 헤라, 아테나, 아프로디테예요.'],
+['daffodil',1,'물에 비친 자기 모습에 반한 소년이 변한 이 꽃은?','수선화',['장미','해바라기','튤립'],'나르키소스가 변한 꽃이에요.'],
+['cassi',3,'W 모양의 이 별자리는 자랑이 심했던 왕비의 이름이에요. 누구일까요?','카시오페이아',['페넬로페','헬레네','에우리디케'],'안드로메다 공주의 어머니예요. 딸이 바다 요정보다 예쁘다고 자랑하다 벌을 받았어요.'],
+['orion',3,'허리띠처럼 별 세 개가 나란한 이 별자리는 어떤 사냥꾼일까요?','오리온',['아킬레우스','이아손','다이달로스'],'겨울 밤하늘에서 가장 찾기 쉬운 별자리예요. 가운데 나란한 별 세 개를 찾아봐요!'],
+['dipper',3,'북두칠성이 들어 있는 큰곰자리는 원래 누구였을까요?','요정 칼리스토',['공주 안드로메다','마녀 키르케','요정 에코'],'곰으로 변한 칼리스토와 아들을 제우스가 하늘에 올려 큰곰자리와 작은곰자리가 되었어요.']
+].map(([pic,l,q,a,w,x],i)=>({id:'ps'+(i+1),pic,l,q,a,w,x}))
+].map(q=>({...q,t:'pic'}));
+const MYT=[['pic','그림 보고 맞히기','그림 속 주인공과 물건을 찾아요','#25a98f','🖼️'],['god','올림포스의 신들','번개, 바다, 지혜의 신을 만나요','#f2b400','⚡'],['hero','영웅들의 모험','헤라클레스와 페르세우스의 활약','#3fa9dc','🛡️'],['beast','괴물과 신비한 동물','메두사, 페가수스, 스핑크스','#5aa64a','🐍'],['story','신화 속 이야기','판도라의 상자, 황금 손 이야기','#c9508a','🏺'],['word','신화에서 온 말','행성, 별자리, 낱말에 숨은 신화','#8a76e0','🪐'],['who','나는 누구일까요?','단서를 보고 누구인지 맞혀요','#d4613a','❓']];
+const MYN=Object.fromEntries(MYT.map(t=>[t[0],t[1]]));MYN.mix='모두 섞기';
+const MYW=MYD.map(d=>({id:'who-'+d.n,t:'who',d,a:d.n}));
+const mySt=()=>P.myth||(P.myth={s:{},n:0,best:0});
+const myList=t=>t==='who'?MYW:t==='pic'?MYP:MYQ.filter(q=>q.t===t);
+// 안 맞혀 본 문제부터, 쉬운 문제 4 · 보통 4 · 어려운 문제 2 정도로 섞어 쉬운 순서로
+function myPick(list,n){const s=mySt().s,sorted=shuffle(list.slice()).sort((a,b)=>(s[a.id]||0)-(s[b.id]||0));const out=[];
+for(const [l,k] of [[1,Math.round(n*.4)],[2,Math.round(n*.4)],[3,n]])out.push(...sorted.filter(q=>q.l===l).slice(0,Math.min(k,n-out.length)));
+for(const q of sorted)if(out.length<n&&!out.includes(q))out.push(q);return out.sort((a,b)=>a.l-b.l)}
+function myWho(n){const s=mySt().s;return shuffle(MYW.slice()).sort((a,b)=>(s[a.id]||0)-(s[b.id]||0)).slice(0,n)}
+function mkMyth(m){const list=m==='who'?myWho(10):m==='mix'?[...shuffle([...myPick(MYQ,5),...myPick(MYP,3)]).sort((a,b)=>a.l-b.l),...myWho(2)]:myPick(myList(m),10);
+S.my={m,i:0,score:0,earned:0,qs:list.map(q=>({q,cl:1,pick:-1,opts:shuffle([q.a,...(q.d?shuffle(MYD.filter(d=>d.k===q.d.k&&d!==q.d)).slice(0,3).map(d=>d.n):q.wf?shuffle(q.wf()).slice(0,3):q.w)])}))};
+S.tab='study';S.sub='myth';S.view='myth';touch();save();render();window.scrollTo(0,0)}
+function myAns(k){const G=S.my,x=G.qs[G.i];if(!x||x.pick>=0)return;x.pick=k;const M=mySt();
+if(x.opts[k]===x.q.a){const g=x.q.d&&x.cl===1?3:2;G.score++;P.stars++;M.s[x.q.id]=(M.s[x.q.id]||0)+1;earn(g);G.earned+=g}
+if(G.i+1>=G.qs.length){M.n++;M.best=Math.max(M.best,G.score);if(G.score===G.qs.length){earn(5);G.earned+=5}}
+save();render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function mythHTML(){const M=mySt(),k=S.myk||'god',all=[...MYQ,...MYP,...MYW],got=l=>l.filter(q=>M.s[q.id]).length;
+return`<section class="band"><div class="wrap"><h2>그리스 로마 신화 퀴즈</h2><p class="note" style="margin-top:0">신과 영웅, 괴물이 나오는 아주 오래된 이야기예요. 틀려도 괜찮아요. 문제를 풀 때마다 짧은 이야기를 들려줘요!</p>
+<div class="mhub">${MYT.map(([id,n,sub,c,e])=>{const l=myList(id);return`<button class="mtile" data-act="mygo" data-m="${id}" style="--mc:${c}"><b>${e} ${n}</b><span>${sub}</span><span class="ml">맞혀 본 문제 ${got(l)} / ${l.length}</span></button>`}).join('')}
+<button class="mtile mix" data-act="mygo" data-m="mix" style="--mc:#173038"><b>모두 섞기</b><span>여러 가지 문제가 골고루 나와요</span><span class="ml">맞혀 본 문제 ${got(all)} / ${all.length}</span></button></div>
+<p class="note">한 판은 10문제예요. 맞히면 별사탕 2개, 다 맞히면 5개 더! ‘나는 누구일까요?’는 첫 단서만 보고 맞히면 3개예요.${M.n?` 지금까지 ${M.n}판, 최고 기록은 ${M.best}개예요.`:''}</p>
+<h2 class="lgh">신화 도감</h2><p class="note" style="margin-top:0">먼저 읽어 보면 퀴즈가 쉬워져요.</p>
+<div class="mykind">${Object.entries(MYK).map(([id,[n]])=>`<button data-act="mykind" data-k="${id}" aria-pressed="${k===id}">${n}</button>`).join('')}</div>
+<div class="mybook">${MYD.filter(d=>d.k===k).map(d=>myCard(d)).join('')}</div></div></section>`}
+const myCard=d=>`<div class="mycard" style="--mc:${MYK[d.k][1]}"><span class="mye${MYAR[d.n]?' pic':''}" aria-hidden="true">${MYAR[d.n]?maSVG(MYAR[d.n]):d.e}</span><div><b>${d.n}</b><em>${d.r}</em><p>${d.t}</p>${d.ro?`<small>로마 이름: ${d.ro}</small>`:''}</div></div>`;
+function mythView(){const G=S.my;
+if(G.i>=G.qs.length){const n=G.qs.length,s=G.score,st=s===n?3:s>=n*.7?2:s>=n*.4?1:0;
+return`<section class="band"><div class="stage"><div class="qcard result"><h2>${MYN[G.m]} 끝!</h2><div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
+<div class="gainrow">${charSVG(P.eq,"mini")}<p class="gain">별사탕 +${G.earned}</p></div><p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p>${s===n?'<p>다 맞혀서 보너스 별사탕 5개를 더 받았어요!</p>':''}
+<ul class="rlist">${G.qs.map(x=>{const ok=x.opts[x.pick]===x.q.a;return`<li><span class="mk" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'O':'X'}</span><span>${x.q.d?x.q.d.r:x.q.q}<br><b>${x.q.nm||x.q.a}</b></span></li>`}).join('')}</ul>
+<div class="row" style="justify-content:center"><button class="btn y" data-act="mygo" data-m="${G.m}">한 번 더!</button><button class="btn g" data-act="tab" data-t="study">신화 탭으로</button></div></div></div></section>`}
+const x=G.qs[G.i],q=x.q,done=x.pick>=0,right=done&&x.opts[x.pick]===q.a,nc=done?3:x.cl;
+return`<section class="band"><div class="stage"><div class="prog"><span>${G.i+1} / ${G.qs.length}</span><div class="tr"><div style="width:${(G.i+(done?1:0))/G.qs.length*100}%"></div></div><span>맞힌 개수 ${G.score}</span></div>
+<div class="qcard"><div class="ask">${q.d?'단서를 보고 맞혀 봐요':MYN[q.t]}${q.l?` · ${['쉬움','보통','어려움'][q.l-1]}`:''}</div>
+${q.d?`<div class="mq long">나는 누구일까요?</div><ol class="clues">${q.d.c.slice(0,nc).map(c=>`<li>${c}</li>`).join('')}</ol>${!done&&x.cl<3?`<button class="btn g" data-act="myclue" style="margin-top:12px">단서 하나 더 보기</button>`:''}`:`${q.pic?`<div class="mypic${MO[q.pic]?' ob':''}">${maSVG(q.pic)}</div>`:''}<div class="mq long">${q.q}</div>`}
+<div class="opts${q.po?' mypo':''}">${x.opts.map((o,k)=>`<button ${q.po?`aria-label="${k+1}번 그림" `:''}class="opt myo${done?o===q.a?' right':k===x.pick?' wrong':'':''}" data-act="myans" data-k="${k}" ${done?'disabled':''}>${q.po?maSVG(o):o}</button>`).join('')}</div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?'딩동댕! 맞았어요':'아쉬워요! 정답은 ‘'+(q.nm||q.a)+'’'}</h3>${q.d?myCard(q.d):`<p class="myx">${q.x}</p>`}</div>
+<button class="btn y next" data-act="myn">${G.i+1<G.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}</div></div></section>`}
+
 function render(keepFocus){
 if(!P.me&&S.view!=='start'&&S.view!=='who')S.view='start';{const w=document.getElementById('whoN');if(w)w.textContent=P.me?P.me.nick:'친구 고르기'}
 document.querySelector('.top .home').hidden=['home','start','closet','rank','who'].includes(S.view);updCoins();
@@ -2103,6 +2486,7 @@ if(S.view==='rank'){app.innerHTML=rankView();return}
 if(S.view==='math'){app.innerHTML=mathView();return}
 if(S.view==='case'){app.innerHTML=caseView();return}
 if(S.view==='eng'){app.innerHTML=engView();return}
+if(S.view==='myth'){app.innerHTML=mythView();return}
 if(S.view==='dance'){app.innerHTML=danceView();dStart();return}
 if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 if(S.view==='home'&&S.tab==='dance')dStart()
@@ -2122,6 +2506,11 @@ if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='esay'){e.stopPropagation();eSay(b.dataset.t);return}
 if(a==='eflip'){S.eg.flip=!S.eg.flip;render();return}
 if(a==='egame'){mkEng(b.dataset.m);return}
+if(a==='mygo'){mkMyth(b.dataset.m);return}
+if(a==='myans'){myAns(+b.dataset.k);return}
+if(a==='myclue'){const x=S.my.qs[S.my.i];if(x.pick<0&&x.cl<3)x.cl++;render();return}
+if(a==='myn'){S.my.i++;render();window.scrollTo(0,0);return}
+if(a==='mykind'){S.myk=b.dataset.k;render();return}
 if(a==='dgame'){mkDance(b.dataset.m);return}
 if(a==='dans'){dAns(+b.dataset.k);return}
 if(a==='dQn'){S.dvid=false;S.dq.i++;render();window.scrollTo(0,0);return}
