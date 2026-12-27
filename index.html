@@ -199,8 +199,14 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .qpill b{font-family:Jua;font-weight:400;font-size:22px}.qpill span{font-size:15px}.qpill.ok{background:var(--okbg);color:var(--ok)}
 .start{min-height:calc(100vh - 60px)}
 /* 과목 탭 · 수학 */
-.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
+.subj{position:sticky;top:60px;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--line)}
 .subj button{border-radius:14px;font-family:Jua;font-size:21px;background:var(--soft);color:var(--mute);min-height:50px}
+.subj button{padding:0 2px}.subj small{display:block;font-size:16px;line-height:1.15;white-space:nowrap}
+.mykind{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.mykind button{border-radius:999px;padding:0 14px;border:2px solid var(--line);background:var(--card);font-size:16px}.mykind button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff}
+.mybook{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.mycard{display:flex;gap:12px;align-items:flex-start;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}.mycard .mye{font-size:34px;line-height:1;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 18%,#fff)}
+.mycard b{display:block;font-family:Jua;font-weight:400;font-size:23px}.mycard em{display:block;font-style:normal;color:var(--mute);font-size:15px}.mycard p{margin:4px 0;font-size:17px;line-height:1.6}.mycard small{font-size:14px;color:var(--mute)}
+.opt.myo{font-size:clamp(18px,4.6vw,21px);line-height:1.35;word-break:keep-all}.myx{margin:4px 0;font-size:18px;line-height:1.65}
 .subj button[aria-selected=true]{background:var(--lake);color:#fff}
 .mhub{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .mtile{display:grid;gap:3px;text-align:start;align-content:start;border-radius:20px;border:3px solid var(--mc);background:var(--card);padding:14px;position:relative;overflow:hidden}
@@ -767,7 +773,7 @@ const pKey=id=>id==='p1'?KEY:KEY+':'+id;
 const saveProf=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PROF))}catch(e){}};
 const loadP=id=>{try{const v=JSON.parse(localStorage.getItem(pKey(id)));if(v&&v.w)return Object.assign(blankP(),v)}catch(e){}return blankP()};
 function profInfo(id){const p=id===PROF.cur?P:loadP(id);return{id,nick:p.me&&p.me.nick||'',eq:p.eq||{},earned:p.earned||0}}
-function switchProf(id){P.t=Date.now();try{localStorage.setItem(pKey(PROF.cur),JSON.stringify(P))}catch(e){}clearTimeout(saveT);if(dbDoc){const d=dbDoc,p=P;Promise.resolve().then(()=>d.set(p)).catch(()=>{})}dbDoc=null;PROF.cur=id;saveProf();try{sessionStorage.setItem(PKEY+'-ok','1')}catch(e){}P=loadP(id);S.q=null;S.mq=null;S.cs=null;S.fc=null;S.tab='pet';S.sub='ko';S.slot=null;S.view=P.me?'home':'start';S.nickDraft=null;S.nickMsg='';rankList=null;updCoins();if(typeof connectDb==='function')connectDb();render();window.scrollTo(0,0)}
+function switchProf(id){P.t=Date.now();try{localStorage.setItem(pKey(PROF.cur),JSON.stringify(P))}catch(e){}clearTimeout(saveT);if(dbDoc){const d=dbDoc,p=P;Promise.resolve().then(()=>d.set(p)).catch(()=>{})}dbDoc=null;PROF.cur=id;saveProf();try{sessionStorage.setItem(PKEY+'-ok','1')}catch(e){}P=loadP(id);S.q=null;S.mq=null;S.cs=null;S.my=null;S.fc=null;S.tab='pet';S.sub='ko';S.slot=null;S.view=P.me?'home':'start';S.nickDraft=null;S.nickMsg='';rankList=null;updCoins();if(typeof connectDb==='function')connectDb();render();window.scrollTo(0,0)}
 function addProf(){if(PROF.list.length>=4)return;let n=2;while(PROF.list.some(p=>p.id==='p'+n))n++;PROF.list.push({id:'p'+n});saveProf();switchProf('p'+n)}
 function delProf(id){if(PROF.list.length<2)return;const was=PROF.cur===id;PROF.list=PROF.list.filter(p=>p.id!==id);try{localStorage.removeItem(pKey(id))}catch(e){}S.delAsk=null;if(was){clearTimeout(saveT);dbDoc=null;PROF.cur=PROF.list[0].id;P=loadP(PROF.cur);updCoins();if(typeof connectDb==='function')connectDb()}saveProf();if(PROF.list.length<2)S.pedit=false;render()}
 function whoView(){const L=PROF.list.map(p=>profInfo(p.id));return`<section class="band whoband"><div class="wrap" style="max-width:720px;text-align:center"><h1 class="jua" style="font-size:clamp(30px,7vw,44px);margin:6px 0 4px">누가 공부할까요?</h1><p class="note" style="margin:0 0 18px">내 말랑이를 눌러 주세요</p>
@@ -850,7 +856,7 @@ const W=`<section class="lake band">${LAKE}<div class="wrap">
 ${cats.map(([k,c])=>{const ws=WORDS.filter(w=>w.cat===k);const pts=ws.reduce((s,w)=>s+lvl(w.id),0);const pct=Math.round(pts/(ws.length*3)*100);return`<div class="cbar"><span>${c.n}</span><div class="tr"><div style="width:${pct}%;background:${c.c}"></div></div><em>${pct}%</em></div>`}).join('')}
 <p class="note">퀴즈를 맞히면 낱말마다 별이 하나씩 쌓이고, 틀리면 하나 줄어요. 별 3개면 익힌 낱말이에요. ${synced?'기록은 로그인한 계정에 저장돼서 다른 기기에서도 이어져요.':'기록은 이 기기의 브라우저에 저장돼요.'}</p>
 ${S.reset?`<div class="confirm"><span>정말 기록을 모두 지울까요?</span><button class="btn c" data-act="resetYes">네, 지워요</button><button class="btn g" data-act="resetNo">아니요</button></div>`:`<button class="btn g" data-act="reset" style="margin-top:6px">기록 처음부터 다시 하기</button>`}
-</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab==='dance')return danceHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='logic'?`<section class="band"><div class="wrap"><h2>사건 파일</h2><p class="note" style="margin-top:0">강아지 몽이, 개구리 콩이, 고양이 보리, 토끼 단비, 반딧불이 초롱이에게 사건이 생겼어요! 현장을 조사하고 범인을 밝혀요.</p>${casesHub()}<h2 class="lgh">추리 연습 문제</h2>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
+</div></section>`;if(S.tab==='quest')return questHTML();if(S.tab==='dance')return danceHTML();if(S.tab!=='study')return petHTML();const sub=S.sub||'ko';const seg=`<div class="subj" role="tablist">${[['ko','국어'],['math','수학'],['en','영어'],['logic','추리'],['myth','<small>그리스<br>로마 신화</small>']].map(([k,n])=>`<button role="tab" aria-selected="${sub===k}" data-act="sub" data-s="${k}">${n}</button>`).join('')}</div>`;return seg+(sub==='myth'?mythHTML():sub==='logic'?`<section class="band"><div class="wrap"><h2>사건 파일</h2><p class="note" style="margin-top:0">강아지 몽이, 개구리 콩이, 고양이 보리, 토끼 단비, 반딧불이 초롱이에게 사건이 생겼어요! 현장을 조사하고 범인을 밝혀요.</p>${casesHub()}<h2 class="lgh">추리 연습 문제</h2>${logicHub()}</div></section>`:sub==='math'?`<section class="band"><div class="wrap"><h2>수학 놀이</h2>${mathHub()}</div></section>`:sub==='en'?englishHTML():W)}
 function cardsView(){const f=S.fc;const w=f.list[f.i];
 return`<section class="band"><div class="stage">
 ${f.daily?`<p class="ask">오늘의 새 낱말 · 카드를 눌러 뒤집으면 ‘봤어요’로 기록돼요 (${questState().seen}/${f.list.length})</p>`:""}<div class="prog"><span>${f.i+1} / ${f.list.length}</span><div class="tr"><div style="width:${(f.i+1)/f.list.length*100}%"></div></div>${lvStars(w.id)}</div>
@@ -2092,6 +2098,194 @@ if(!S.dvid)return`<div class="row dvrow"><button class="btn c" data-act="dvid">�
 return`<div class="dvid">${dc.v?`<div class="dvframe"><iframe src="https://www.youtube-nocookie.com/embed/${dc.v}?rel=0&playsinline=1&autoplay=1" title="${esc(dc.g+' '+dc.s)} 공식 뮤직비디오" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:''}
 <p class="note" style="text-align:center;margin:8px 0 0">${dc.v?'공식 채널의 뮤직비디오예요. 포인트 춤은 후렴에 나와요. 화면이 안 나오면 ':''}<a href="${yt}" target="_blank" rel="noopener">유튜브에서 ${dc.v?'열기':'찾아보기'}</a></p></div>`}
 
+// ===== 그리스 로마 신화 (S.sub 'myth', S.view 'myth', S.my, 기록 P.myth) =====
+// 도감: [갈래, 이름, 그림, 한 줄 소개, 로마 이름, 단서 3개(어려움→쉬움), 이야기]
+const MYK={god:['신','#f2b400'],hero:['영웅','#3fa9dc'],tale:['이야기 속 인물','#c9508a'],beast:['괴물과 신비한 동물','#5aa64a']};
+const MYD=[
+['god','제우스','⚡','신들의 왕, 하늘과 번개의 신','유피테르(주피터)',['키클롭스들이 만들어 준 무기를 써요.','독수리가 나를 상징하는 새예요.','번개를 던지는 신들의 왕이에요.'],'아버지 크로노스를 물리치고 올림포스의 왕이 되었어요. 화가 나면 번개를 던져요.'],
+['god','헤라','🦚','신들의 여왕, 결혼과 가정의 여신','유노(주노)',['눈이 백 개인 거인 아르고스에게 일을 시켰어요.','공작새가 나를 상징하는 새예요.','제우스의 아내이고 신들의 여왕이에요.'],'결혼한 부부와 가정을 지켜요. 공작새 꼬리의 무늬는 아르고스의 눈을 붙여 준 것이래요.'],
+['god','포세이돈','🔱','바다의 신','넵투누스(넵튠)',['땅을 흔들어 지진을 일으키기도 해요.','아테나와 도시를 두고 선물 겨루기를 했어요.','삼지창을 든 바다의 신이에요.'],'삼지창을 휘두르면 큰 파도가 일어요. 말을 만든 신이라고도 전해져요.'],
+['god','하데스','🌑','저승의 신','플루톤(플루토)',['쓰면 모습이 안 보이는 투구가 있어요.','페르세포네를 아내로 맞았어요.','땅속 저승을 다스리는 왕이에요.'],'제우스와 포세이돈의 형제예요. 세 형제가 세상을 나눌 때 땅속 저승을 맡았어요.'],
+['god','데메테르','🌾','곡식과 농사의 여신','케레스',['내가 슬퍼하면 땅에 아무것도 자라지 않아요.','잃어버린 딸 페르세포네를 찾아다녔어요.','곡식이 잘 자라게 하는 여신이에요.'],'딸이 저승에 가 있는 동안 슬퍼해서 겨울이 오고, 딸이 돌아오면 봄이 온대요.'],
+['god','아테나','🦉','지혜와 전쟁의 여신','미네르바',['제우스의 머리에서 갑옷을 입고 태어났어요.','올리브나무를 선물해서 도시의 수호신이 됐어요.','부엉이와 함께 다니는 지혜의 여신이에요.'],'그리스의 도시 아테네는 아테나의 이름에서 왔어요. 베 짜기 솜씨도 최고였어요.'],
+['god','아폴론','☀️','태양과 음악의 신','아폴로',['델포이 신전에서 앞날을 알려 주었어요.','월계수 잎으로 만든 관을 써요.','리라를 켜는 태양과 음악의 신이에요.'],'아르테미스와 쌍둥이예요. 음악, 시, 예언, 활쏘기까지 잘하는 신이에요.'],
+['god','아르테미스','🏹','달과 사냥의 여신','디아나(다이애나)',['숲에서 요정들과 함께 지내는 것을 좋아해요.','아폴론과 쌍둥이예요.','은빛 활을 든 달과 사냥의 여신이에요.'],'사슴과 함께 숲을 누비며 들짐승과 어린이를 지켜 주는 여신이에요.'],
+['god','아레스','🛡️','전쟁의 신','마르스',['화성(Mars)은 나의 로마 이름에서 왔어요.','성격이 급하고 싸움을 좋아해요.','창과 방패를 든 전쟁의 신이에요.'],'아테나는 지혜롭게 싸우지만, 아레스는 앞뒤 가리지 않고 싸우는 것을 좋아했어요.'],
+['god','아프로디테','🌹','사랑과 아름다움의 여신','베누스(비너스)',['바다의 하얀 거품에서 태어났어요.','황금 사과를 받은 여신이에요.','사랑과 아름다움의 여신이에요.'],'커다란 조개를 타고 바닷가에 닿는 그림이 아주 유명해요. 비둘기와 장미가 상징이에요.'],
+['god','헤파이스토스','🔨','불과 대장간의 신','불카누스(벌컨)',['다리가 불편했지만 손재주는 최고였어요.','신들의 갑옷과 무기를 만들어요.','망치를 든 대장장이 신이에요.'],'화산을 뜻하는 영어 volcano는 로마 이름 불카누스에서 왔어요.'],
+['god','헤르메스','👟','소식을 전하는 신, 나그네의 신','메르쿠리우스(머큐리)',['태어난 날에 아폴론의 소를 몰래 데려갔어요.','거북 등딱지로 리라를 처음 만들었어요.','날개 달린 신발을 신고 소식을 전해요.'],'신들 가운데 가장 빨라요. 장사하는 사람과 여행하는 사람도 지켜 줘요.'],
+['god','디오니소스','🍇','포도와 축제의 신','바쿠스',['미다스 왕의 소원을 들어준 신이에요.','나를 위한 축제에서 연극이 발전했어요.','포도나무 가꾸는 법을 알려 준 축제의 신이에요.'],'포도 덩굴로 만든 관을 쓰고, 표범이 끄는 수레를 타고 다녔대요.'],
+['god','헤스티아','🔥','화로와 집의 여신','베스타',['올림포스에서 가장 조용하고 다정한 신이에요.','제우스의 큰누나예요.','집 안의 따뜻한 화로를 지켜요.'],'옛날 사람들은 집집마다 화로의 불을 소중히 지키며 헤스티아에게 감사했어요.'],
+['god','에로스','💘','사랑의 신','쿠피도(큐피드)',['프시케와 사랑에 빠졌어요.','작은 날개가 달린 모습으로 자주 그려져요.','화살을 쏘아 사랑에 빠지게 해요.'],'금 화살에 맞으면 사랑에 빠지고, 납 화살에 맞으면 상대가 싫어진대요.'],
+['god','페르세포네','🌸','봄의 여신, 저승의 여왕','프로세르피나',['저승에서 석류 알을 먹었어요.','일 년 가운데 얼마 동안은 땅속에서 살아요.','데메테르의 딸이고, 돌아오면 봄이 와요.'],'저승 음식을 먹어서 해마다 얼마 동안은 저승에 머물러야 했어요. 그래서 계절이 생겼대요.'],
+['hero','헤라클레스','🦁','힘이 가장 센 영웅','헤르쿨레스',['아기 때 요람에 들어온 뱀 두 마리를 맨손으로 잡았어요.','사자 가죽을 걸치고 다녀요.','열두 가지 어려운 일을 해낸 힘센 영웅이에요.'],'네메아의 사자, 머리 많은 히드라를 물리치고 저승의 개까지 데려왔어요.'],
+['hero','페르세우스','🪞','메두사를 물리친 영웅','',['바다 괴물에게서 안드로메다 공주를 구했어요.','거울처럼 빛나는 방패를 썼어요.','메두사를 물리쳤어요.'],'메두사의 눈을 직접 보면 돌이 되니까, 방패에 비친 모습을 보며 싸웠어요.'],
+['hero','테세우스','🧶','미로를 빠져나온 아테네의 영웅','',['커다란 바위를 들어 아버지가 남긴 칼과 신발을 찾았어요.','아리아드네 공주가 도와주었어요.','미로 속 미노타우로스를 물리쳤어요.'],'실을 풀며 미로에 들어갔다가, 그 실을 따라 무사히 나왔어요.'],
+['hero','오디세우스','⛵','꾀 많은 이타카의 왕','울릭세스(율리시스)',['집으로 돌아가는 데 십 년이나 걸렸어요.','외눈박이 거인에게 내 이름이 ‘아무도 아니’라고 했어요.','트로이 목마 꾀를 낸 영웅이에요.'],'바다를 떠돌며 온갖 모험을 한 이야기가 책 ‘오디세이아’에 담겨 있어요.'],
+['hero','이아손','🐏','아르고호 원정대의 대장','',['강을 건너다 신발 한 짝을 잃어버렸어요.','영웅들을 모아 아르고호를 탔어요.','황금 양털을 찾아 떠났어요.'],'헤라클레스와 오르페우스 같은 영웅들이 함께 배를 탔어요. 메데이아가 마법으로 도왔어요.'],
+['hero','아킬레우스','🦶','트로이 전쟁의 으뜸 용사','',['어머니는 바다의 여신 테티스예요.','아기 때 스틱스강 물에 몸을 담갔대요.','발뒤꿈치가 하나뿐인 약점이에요.'],'어머니가 잡고 있던 발뒤꿈치만 강물에 젖지 않아서 약점이 되었대요.'],
+['hero','벨레로폰','🪽','날개 달린 말을 탄 영웅','',['아테나에게 황금 고삐를 받았어요.','키마이라를 하늘에서 물리쳤어요.','페가수스를 길들여 탔어요.'],'나중에는 잘난 체하며 신들의 산까지 날아오르려다 떨어지고 말았어요.'],
+['hero','아탈란테','🏃','달리기가 가장 빠른 사냥꾼','',['아기 때 곰이 돌봐 주었어요.','달리기 시합에서 나를 이긴 사람이 없었어요.','황금 사과를 줍다가 경주에서 졌어요.'],'경주 상대가 황금 사과 세 개를 하나씩 굴렸고, 그것을 줍느라 늦어졌어요.'],
+['tale','프로메테우스','🔥','사람에게 불을 준 거인 신','',['이름에 ‘미리 생각하는 자’라는 뜻이 있어요.','진흙으로 사람을 빚었대요.','신들의 불을 가져다 사람에게 주었어요.'],'제우스의 벌로 바위산에 묶였지만, 나중에 헤라클레스가 풀어 주었어요.'],
+['tale','판도라','🏺','신들이 만든 첫 번째 여자','',['이름에 ‘모든 선물’이라는 뜻이 있어요.','신들이 저마다 선물을 하나씩 주었어요.','열지 말라는 상자를 열었어요.'],'상자에서 나쁜 것들이 쏟아져 나왔지만, 맨 밑에 희망이 남아 있었어요.'],
+['tale','미다스','👑','황금 손을 가진 왕','',['아폴론이 내 귀를 당나귀 귀로 만들었어요.','먹으려던 빵도 딱딱하게 변했어요.','만지는 것마다 황금으로 변했어요.'],'욕심을 뉘우치고 강물에 몸을 씻어서 황금 손을 없앴어요.'],
+['tale','이카로스','🪶','하늘 높이 날아오른 소년','',['아버지는 솜씨 좋은 발명가예요.','아버지의 주의를 깜빡 잊었어요.','태양 가까이 날다가 날개의 밀랍이 녹았어요.'],'너무 높지도 낮지도 않게 날라는 아버지 말을 잊고 높이 날다 바다에 떨어졌어요.'],
+['tale','다이달로스','📐','미로를 만든 발명가','',['크레타의 미노스 왕을 위해 일했어요.','깃털과 밀랍으로 날개를 만들었어요.','미노타우로스가 사는 미로를 만들었어요.'],'자기가 만든 미로에 갇히자, 날개를 만들어 아들과 함께 하늘로 달아났어요.'],
+['tale','오르페우스','🎶','노래로 모두를 감동시킨 음악가','',['내 연주에는 나무와 바위도 귀를 기울였어요.','아내 에우리디케를 찾아 저승까지 갔어요.','뒤돌아보지 말라는 약속을 지키지 못했어요.'],'저승을 거의 다 나왔을 때 뒤를 돌아보는 바람에 아내를 데려오지 못했어요.'],
+['tale','아라크네','🕸️','베 짜기를 잘하던 아가씨','',['내 솜씨가 여신보다 낫다고 자랑했어요.','아테나와 베 짜기 시합을 했어요.','거미로 변했어요.'],'거미를 연구하는 학문의 영어 이름에도 아라크네의 이름이 들어 있어요.'],
+['tale','나르키소스','🌼','자기 모습에 반한 소년','',['에코가 나를 좋아했어요.','샘물만 하염없이 들여다보았어요.','물에 비친 내 모습에 반해 수선화가 되었어요.'],'수선화의 영어 이름 가운데 하나가 나르시서스예요.'],
+['tale','에코','🗣️','목소리만 남은 요정','',['헤라에게 벌을 받은 숲의 요정이에요.','내가 먼저 말을 걸 수 없어요.','남이 한 말의 끝만 따라 해요.'],'나르키소스를 좋아했지만 마음을 전하지 못하고 메아리가 되었어요.'],
+['tale','아틀라스','🌌','하늘을 떠받치는 거인','',['제우스와 싸운 티탄 가운데 하나예요.','헤라클레스가 잠깐 내 일을 대신해 주었어요.','어깨로 하늘을 떠받치고 있어요.'],'제우스에게 진 벌로 하늘을 떠받치게 되었어요. 지도책을 뜻하는 영어 낱말도 atlas예요.'],
+['tale','시시포스','🪨','바위를 굴리는 왕','',['꾀를 부려 신들을 여러 번 속였어요.','저승에서 끝나지 않는 벌을 받아요.','굴려 올린 바위가 자꾸 다시 내려와요.'],'아무리 해도 끝이 없는 일을 ‘시시포스의 바위’ 같다고 말해요.'],
+['beast','메두사','🐍','뱀 머리카락을 가진 괴물','',['고르고라고 불리는 세 자매 가운데 하나예요.','내 눈을 보면 돌이 돼요.','머리카락이 모두 뱀이에요.'],'페르세우스가 물리쳤어요. 아테나는 메두사의 머리를 방패에 붙였대요.'],
+['beast','미노타우로스','🐂','황소 머리에 사람 몸을 한 괴물','',['크레타섬에 살았어요.','빠져나오기 힘든 미로에 갇혀 있었어요.','황소 머리에 사람 몸이에요.'],'다이달로스가 만든 미로 라비린토스 속에 살다가 테세우스에게 졌어요.'],
+['beast','케르베로스','🐕','저승 문을 지키는 개','',['꿀을 넣은 과자를 좋아해서 잠들기도 했어요.','저승의 문을 지켜요.','머리가 세 개 달린 개예요.'],'죽은 사람이 저승 밖으로 나가지 못하게 지켜요. 하데스의 충실한 개예요.'],
+['beast','페가수스','🐎','날개 달린 하얀 말','',['땅을 차서 샘물을 솟게 했어요.','벨레로폰을 태우고 싸웠어요.','날개가 달린 하얀 말이에요.'],'메두사에게서 태어났고, 나중에는 밤하늘의 별자리가 되었어요.'],
+['beast','키클롭스','👁️','외눈박이 거인','',['제우스에게 번개를 만들어 주었다고 해요.','섬에서 양을 치던 폴리페모스가 유명해요.','이마 한가운데에 눈이 하나뿐이에요.'],'오디세우스는 양의 배에 매달려 폴리페모스의 동굴을 빠져나왔어요.'],
+['beast','스핑크스','🦁','수수께끼를 내는 괴물','',['테베로 가는 길목에 앉아 있었어요.','사람 얼굴에 사자 몸을 하고 있어요.','수수께끼를 못 풀면 보내 주지 않았어요.'],'오이디푸스가 수수께끼를 풀자 도시에서 사라졌어요.'],
+['beast','켄타우로스','🏇','위는 사람, 아래는 말','',['케이론은 영웅들을 가르친 훌륭한 선생님이었어요.','궁수자리의 모습으로 알려져 있어요.','허리 위는 사람이고 아래는 말이에요.'],'대부분 거칠었지만, 지혜로운 케이론은 아킬레우스와 이아손을 가르쳤어요.'],
+['beast','세이렌','🎵','노래로 뱃사람을 홀리는 괴물','',['오디세우스의 배도 내 섬 옆을 지나갔어요.','뱃사람들은 귀를 밀랍으로 막아야 했어요.','아름다운 노래로 배를 바위로 이끌어요.'],'위험을 알리는 소리 ‘사이렌’이 바로 세이렌에서 온 말이에요.'],
+['beast','히드라','🐉','머리가 여러 개인 물뱀','',['레르나의 늪에 살았어요.','머리를 하나 자르면 두 개가 새로 나요.','헤라클레스가 불로 물리친 머리 많은 물뱀이에요.'],'헤라클레스는 조카와 힘을 합쳐, 머리가 다시 나지 않게 불로 지졌어요.'],
+['beast','키마이라','🌋','사자, 염소, 뱀이 섞인 괴물','',['영어로는 키메라라고도 해요.','입에서 불을 뿜어요.','사자, 염소, 뱀이 한 몸에 섞여 있어요.'],'벨레로폰이 페가수스를 타고 하늘에서 물리쳤어요.']
+].map(([k,n,e,r,ro,c,t])=>({k,n,e,r,ro,c,t}));
+// 문제: [갈래, 어려움 1~3, 문제, 정답, 틀린 보기 3개, 해설]. 기록이 갈래+차례로 남으니 새 문제는 갈래 맨 뒤에 추가
+const MYQ=[
+['god',1,'번개를 던지는 신들의 왕은 누구일까요?','제우스',['포세이돈','하데스','아레스'],'제우스는 하늘을 다스리는 신들의 왕이에요. 화가 나면 번개를 던졌어요.'],
+['god',1,'삼지창을 들고 바다를 다스리는 신은 누구일까요?','포세이돈',['헤르메스','아폴론','디오니소스'],'포세이돈이 삼지창을 휘두르면 파도가 일고 땅이 흔들렸대요.'],
+['god',1,'그리스의 신들이 모여 산다는 산의 이름은?','올림포스산',['에베레스트산','백두산','후지산'],'올림포스산은 그리스에서 가장 높은 산이에요. 구름 위에 신들의 궁전이 있다고 믿었어요.'],
+['god',1,'날개 달린 신발을 신고 소식을 전하는 신은?','헤르메스',['헤파이스토스','하데스','아레스'],'헤르메스는 신들 가운데 가장 빨라서 제우스의 소식을 전하는 일을 맡았어요.'],
+['god',1,'땅속 저승을 다스리는 신은 누구일까요?','하데스',['제우스','아폴론','에로스'],'하데스는 제우스, 포세이돈과 형제예요. 하늘은 제우스, 바다는 포세이돈, 저승은 하데스가 맡았어요.'],
+['god',1,'지혜의 여신 아테나를 상징하는 새는?','부엉이',['공작새','비둘기','독수리'],'공작새는 헤라, 비둘기는 아프로디테, 독수리는 제우스의 새예요.'],
+['god',2,'아테나는 어디에서 태어났을까요?','제우스의 머리',['바다의 거품','커다란 알','올리브나무'],'제우스의 머리가 몹시 아프더니, 갑옷을 입은 아테나가 머리에서 튀어나왔대요.'],
+['god',2,'아폴론과 쌍둥이인 신은 누구일까요?','아르테미스',['아테나','아프로디테','헤라'],'아폴론은 태양, 아르테미스는 달의 신으로 알려져 있어요. 둘 다 활을 아주 잘 쏘았어요.'],
+['god',2,'아테나와 포세이돈이 도시를 두고 겨룰 때, 아테나가 준 선물은?','올리브나무',['황금 사과','날개 달린 말','포도나무'],'사람들은 열매와 기름을 주는 올리브나무를 골랐어요. 그래서 도시 이름이 아테네가 되었어요.'],
+['god',2,'신들의 무기와 갑옷을 만드는 대장장이 신은?','헤파이스토스',['헤르메스','디오니소스','아레스'],'헤파이스토스는 다리가 불편했지만 손재주는 신들 가운데 으뜸이었어요.'],
+['god',2,'바다의 거품에서 태어났다고 전해지는 여신은?','아프로디테',['헤라','데메테르','헤스티아'],'아프로디테는 사랑과 아름다움의 여신이에요. 로마 이름은 비너스로 잘 알려져 있어요.'],
+['god',2,'제우스, 포세이돈, 하데스는 서로 어떤 사이일까요?','형제',['아버지와 아들','친구','사촌'],'세 형제가 제비를 뽑아 하늘, 바다, 저승을 나누어 맡았다고 해요.'],
+['god',2,'신과 다스리는 곳을 바르게 짝지은 것은?','하데스 – 저승',['제우스 – 바다','포세이돈 – 하늘','하데스 – 하늘'],'제우스는 하늘, 포세이돈은 바다, 하데스는 저승을 다스려요.'],
+['god',3,'제우스의 아버지는 누구일까요?','크로노스',['아틀라스','프로메테우스','헤라클레스'],'크로노스는 자식에게 왕의 자리를 빼앗길까 봐 아기들을 삼켰어요. 제우스가 자라서 형제들을 구해 냈어요.'],
+['god',3,'헤르메스가 처음으로 만든 악기 ‘리라’의 몸통은 무엇이었을까요?','거북의 등딱지',['호박','조개껍데기','소의 뿔'],'헤르메스는 리라를 아폴론에게 주었고, 리라는 음악의 신 아폴론의 상징이 되었어요.'],
+['god',3,'전쟁과 관련된 두 신을 바르게 견준 것은?','아테나는 꾀와 지혜로, 아레스는 거칠게 싸웠어요',['아테나는 거칠게, 아레스는 꾀로 싸웠어요','둘 다 싸움을 무척 싫어했어요','둘은 같은 신의 다른 이름이에요'],'같은 전쟁의 신이라도 성격이 달랐어요. 트로이 전쟁에서는 아테나가 아레스를 이겼어요.'],
+['god',3,'올림포스에 있던 신들이 마셨다고 하는 음료는?','넥타르',['우유','포도 주스','레모네이드'],'신들은 넥타르를 마시고 암브로시아를 먹어서 늙지 않는다고 믿었어요.'],
+['god',2,'로마 신화의 ‘넵투누스(넵튠)’는 그리스 신화의 누구일까요?','포세이돈',['제우스','하데스','아폴론'],'로마 사람들은 그리스 신들을 받아들이며 다른 이름으로 불렀어요. 해왕성의 영어 이름도 넵튠이에요.'],
+
+['hero',1,'열두 가지 어려운 일을 해낸 힘센 영웅은?','헤라클레스',['이카로스','오르페우스','나르키소스'],'헤라클레스는 사자를 물리치고 저승의 개까지 데려오며 열두 가지 일을 해냈어요.'],
+['hero',1,'메두사를 물리친 영웅은 누구일까요?','페르세우스',['테세우스','이아손','아킬레우스'],'페르세우스는 방패에 비친 모습만 보면서 메두사와 싸웠어요.'],
+['hero',1,'페르세우스는 메두사의 눈을 피하려고 무엇을 썼을까요?','거울처럼 빛나는 방패',['까만 안경','두꺼운 이불','커다란 모자'],'메두사의 눈을 똑바로 보면 돌이 돼요. 그래서 방패에 비친 모습을 보고 싸웠어요.'],
+['hero',1,'테세우스가 미로에서 길을 잃지 않은 방법은?','실을 풀며 들어갔다가 따라 나왔어요',['빵 조각을 떨어뜨렸어요','새에게 길을 물었어요','벽을 모두 부쉈어요'],'아리아드네 공주가 준 실뭉치 덕분이에요. 그래서 어려운 문제를 푸는 실마리를 ‘아리아드네의 실’이라고 해요.'],
+['hero',1,'아킬레우스의 하나뿐인 약점은 어디였을까요?','발뒤꿈치',['코','배꼽','팔꿈치'],'어머니가 발뒤꿈치를 잡고 신비한 강물에 담가서 그곳만 약했대요.'],
+['hero',1,'트로이 성에 들어가려고 그리스 군사들이 숨은 곳은?','커다란 나무 말 속',['커다란 항아리 속','고래 배 속','구름 속'],'트로이 사람들은 나무 말을 선물인 줄 알고 성안으로 들였어요. 밤이 되자 군사들이 나왔어요.'],
+['hero',2,'트로이 목마 꾀를 낸 영웅은 누구일까요?','오디세우스',['헤라클레스','페르세우스','벨레로폰'],'오디세우스는 힘보다 꾀로 유명한 영웅이에요.'],
+['hero',2,'이아손과 아르고호 원정대가 찾아 떠난 보물은?','황금 양털',['황금 물고기','마법의 거울','황금 왕관'],'잠들지 않는 용이 황금 양털을 지키고 있었어요. 메데이아가 용을 재워 주었어요.'],
+['hero',2,'벨레로폰이 타고 다닌 날개 달린 말은?','페가수스',['켄타우로스','케르베로스','키마이라'],'벨레로폰은 아테나가 준 황금 고삐로 페가수스를 길들였어요.'],
+['hero',2,'오디세우스가 집으로 돌아가는 데 걸린 시간은?','약 10년',['하루','약 한 달','약 1년'],'트로이 전쟁이 10년, 돌아오는 길이 또 10년이었어요. 집을 떠난 지 20년 만에 돌아왔어요.'],
+['hero',2,'헤라클레스가 걸치고 다닌 것은 무엇일까요?','사자 가죽',['곰 인형','공작새 깃털','황금 양털'],'첫 번째 일로 네메아의 사자를 물리치고, 칼도 뚫지 못하는 그 가죽을 걸쳤어요.'],
+['hero',2,'달리기가 아주 빠른 아탈란테가 경주에서 진 까닭은?','황금 사과를 줍느라 늦어져서',['잠이 들어서','신발이 벗겨져서','길을 잃어서'],'상대가 황금 사과를 하나씩 굴렸어요. 아탈란테는 사과를 줍다가 그만 늦어졌어요.'],
+['hero',3,'헤라클레스가 더러운 외양간을 하루 만에 치운 방법은?','강물을 끌어들여 씻어 냈어요',['친구 백 명을 불렀어요','바람을 불어 날렸어요','소를 모두 팔았어요'],'소가 수천 마리나 되고 30년 동안 치우지 않은 곳이었어요. 힘만 아니라 꾀도 쓴 거예요.'],
+['hero',3,'오디세우스가 외눈박이 거인에게 말한 가짜 이름은?','아무도 아니',['제우스','번개','용감한 사람'],'다친 거인이 “아무도 아니가 나를 괴롭힌다!”라고 외치니, 다른 거인들이 도우러 오지 않았어요.'],
+['hero',3,'오디세우스가 세이렌의 노래를 듣고도 무사했던 까닭은?','몸을 돛대에 묶었어요',['귀가 들리지 않았어요','더 큰 소리로 노래했어요','잠을 잤어요'],'뱃사람들은 밀랍으로 귀를 막았고, 노래를 듣고 싶던 오디세우스는 돛대에 몸을 묶게 했어요.'],
+['hero',3,'헤라클레스가 황금 사과를 얻으려고 잠깐 대신해 준 일은?','하늘을 떠받치는 일',['바위를 굴리는 일','양을 돌보는 일','저승 문을 지키는 일'],'아틀라스가 사과를 가져오는 동안 하늘을 대신 떠받쳤어요. 그리고 꾀를 써서 다시 돌려주었어요.'],
+['hero',3,'어린 아킬레우스와 이아손을 가르친 지혜로운 켄타우로스는?','케이론',['폴리페모스','미노스','아르고스'],'케이론은 의술, 음악, 활쏘기를 두루 잘하는 훌륭한 선생님이었어요.'],
+['hero',3,'페르세우스가 바다 괴물에게서 구한 공주는?','안드로메다',['아리아드네','판도라','에우리디케'],'안드로메다와 페르세우스는 둘 다 밤하늘의 별자리가 되었어요.'],
+
+['beast',1,'머리카락이 뱀으로 된 괴물은 누구일까요?','메두사',['세이렌','스핑크스','히드라'],'메두사의 눈을 똑바로 본 사람은 돌로 변했어요.'],
+['beast',1,'저승의 문을 지키는 케르베로스는 어떤 모습일까요?','머리가 세 개인 개',['날개 달린 고양이','뿔이 난 말','다리가 여덟 개인 소'],'케르베로스는 죽은 사람이 저승에서 도망치지 못하게 지켜요.'],
+['beast',1,'눈이 하나뿐인 거인을 무엇이라고 할까요?','키클롭스',['켄타우로스','미노타우로스','페가수스'],'키클롭스는 이마 한가운데에 둥근 눈이 하나 있어요. 이름에도 ‘둥근 눈’이라는 뜻이 있어요.'],
+['beast',1,'날개가 달린 하얀 말의 이름은?','페가수스',['키마이라','케르베로스','스핑크스'],'페가수스는 하늘을 날아다니다가 나중에 별자리가 되었어요.'],
+['beast',1,'허리 위는 사람, 아래는 말인 켄타우로스의 다리는 모두 몇 개일까요?','4개',['2개','6개','8개'],'말의 다리 4개로 달려요. 사람의 팔 2개도 있어서 활을 쏠 수 있어요.'],
+['beast',1,'미노타우로스의 머리는 어떤 동물의 머리일까요?','황소',['사자','독수리','염소'],'머리는 황소, 몸은 사람이에요. 크레타섬의 미로에 갇혀 살았어요.'],
+['beast',2,'히드라의 머리를 하나 자르면 어떻게 될까요?','두 개가 새로 나요',['바로 죽어요','돌로 변해요','꽃이 피어요'],'그래서 헤라클레스는 조카의 도움을 받아, 자른 자리를 불로 지져 다시 나지 않게 했어요.'],
+['beast',2,'스핑크스가 지나가는 사람들에게 한 일은?','수수께끼를 냈어요',['노래를 불러 주었어요','금을 나누어 주었어요','길을 알려 주었어요'],'수수께끼를 풀지 못하면 지나갈 수 없었어요. 오이디푸스가 마침내 풀었어요.'],
+['beast',2,'스핑크스의 수수께끼 “아침에는 네 발, 낮에는 두 발, 저녁에는 세 발인 것은?”의 답은?','사람',['강아지','의자','거북'],'아기 때는 기어 다니고, 자라면 두 발로 걷고, 나이가 들면 지팡이를 짚으니까요.'],
+['beast',2,'세이렌은 무엇으로 뱃사람들을 홀렸을까요?','아름다운 노래',['맛있는 냄새','반짝이는 보석','신기한 춤'],'노래에 홀린 배는 바위에 부딪히고 말았어요.'],
+['beast',2,'키마이라의 몸에 섞여 있지 않은 동물은?','토끼',['사자','염소','뱀'],'키마이라는 사자, 염소, 뱀이 섞인 괴물이고 입에서 불을 뿜었어요.'],
+['beast',2,'미노타우로스가 갇혀 있던 곳은?','빠져나오기 힘든 미로',['깊은 바닷속','눈 덮인 산꼭대기','구름 위의 성'],'발명가 다이달로스가 만든 미로예요. 이름은 라비린토스라고 해요.'],
+['beast',2,'공작새 꼬리의 동그란 무늬는 무엇이었다고 전해질까요?','아르고스의 눈',['메두사의 눈','키클롭스의 눈','하늘의 별'],'눈이 백 개인 거인 아르고스를 기리려고 헤라가 그 눈을 공작새 꼬리에 붙였대요.'],
+['beast',3,'페가수스는 누구에게서 태어났다고 전해질까요?','메두사',['헤라','스핑크스','세이렌'],'페르세우스가 메두사를 물리쳤을 때 페가수스가 태어났다고 해요.'],
+['beast',3,'오디세우스가 키클롭스의 동굴에서 빠져나온 방법은?','양의 배에 매달렸어요',['땅굴을 팠어요','새를 타고 날았어요','거인으로 변장했어요'],'거인은 양의 등만 더듬어 확인했어요. 오디세우스와 친구들은 배 쪽에 매달려 있었지요.'],
+['beast',3,'세 괴물의 특징을 바르게 말한 것은?','스핑크스는 사람 얼굴에 사자 몸이에요',['케르베로스는 머리가 한 개예요','키클롭스는 눈이 세 개예요','페가수스는 뿔이 두 개예요'],'케르베로스는 보통 머리가 세 개, 키클롭스는 눈이 한 개, 페가수스에게는 뿔이 아니라 날개가 있어요.'],
+['beast',3,'황금 양털을 지키던 것은 무엇일까요?','잠들지 않는 용',['머리 세 개인 개','외눈박이 거인','황소 머리 괴물'],'메데이아의 마법으로 용이 잠들자, 이아손이 황금 양털을 가져왔어요.'],
+
+['story',1,'판도라가 연 상자에 마지막까지 남아 있던 것은?','희망',['황금','거울','씨앗'],'슬픔과 병 같은 나쁜 것이 쏟아져 나왔지만 희망이 남아 있어서, 사람들은 힘을 낼 수 있었어요.'],
+['story',1,'미다스 왕이 손으로 만진 것은 무엇으로 변했을까요?','황금',['얼음','돌','꽃'],'음식까지 황금으로 변해서 아무것도 먹을 수 없었어요. 왕은 욕심을 뉘우쳤어요.'],
+['story',1,'이카로스의 날개가 망가진 까닭은?','태양 가까이 날아 밀랍이 녹아서',['비를 맞아서','새와 부딪쳐서','바람이 불지 않아서'],'깃털을 밀랍으로 붙인 날개라 뜨거우면 녹아요. 아버지의 주의를 잊고 너무 높이 날았어요.'],
+['story',1,'아테나와 베 짜기 시합을 한 아라크네는 무엇으로 변했을까요?','거미',['나비','누에','참새'],'그래서 거미가 지금도 실을 뽑아 거미줄을 짠다고 해요.'],
+['story',1,'나르키소스는 무엇을 보고 반했을까요?','물에 비친 자기 모습',['하늘을 나는 말','황금 사과','달의 여신'],'샘물만 들여다보다가 수선화가 되었다고 해요.'],
+['story',1,'사람들에게 불을 가져다준 신은 누구일까요?','프로메테우스',['아틀라스','에로스','크로노스'],'불이 생기자 사람들은 음식을 익히고 추위를 이길 수 있었어요.'],
+['story',2,'시시포스가 저승에서 받은 벌은?','바위를 언덕 위로 끝없이 굴려 올리기',['바닷물을 모두 마시기','별을 하나씩 세기','하늘을 떠받치기'],'꼭대기에 다다르면 바위가 다시 굴러 내려와서 영원히 끝나지 않아요. 하늘을 떠받치는 벌은 아틀라스가 받았어요.'],
+['story',2,'오르페우스가 저승에서 나올 때 지켜야 했던 약속은?','뒤돌아보지 않기',['말하지 않기','웃지 않기','눈을 감고 걷기'],'아내가 잘 따라오는지 걱정되어, 거의 다 와서 뒤를 돌아보고 말았어요.'],
+['story',2,'페르세포네가 해마다 저승에 돌아가야 하는 까닭은?','저승의 석류 알을 먹어서',['길을 잃어서','보물을 두고 와서','하데스와 내기에 져서'],'저승의 음식을 먹으면 저승에 머물러야 했어요. 그래서 일 년을 땅 위와 저승에서 나누어 지내요.'],
+['story',2,'페르세포네가 저승에 가 있는 동안 땅에는 어떤 계절이 올까요?','겨울',['봄','꽃이 만발한 여름','계절이 바뀌지 않아요'],'어머니 데메테르가 슬퍼해서 풀과 곡식이 자라지 않는대요. 딸이 돌아오면 봄이 와요.'],
+['story',2,'아폴론을 피해 달아나던 다프네는 무엇으로 변했을까요?','월계수',['소나무','장미','해바라기'],'아폴론은 다프네를 기억하려고 월계수 잎으로 관을 만들어 썼어요.'],
+['story',2,'미다스 왕이 숨기고 싶어 한 귀는 어떤 귀였을까요?','당나귀 귀',['토끼 귀','코끼리 귀','고양이 귀'],'우리나라의 ‘임금님 귀는 당나귀 귀’ 이야기와 많이 닮았어요.'],
+['story',2,'다이달로스가 이카로스에게 한 당부는?','너무 높지도 낮지도 않게 날아라',['되도록 높이 날아라','밤에만 날아라','눈을 감고 날아라'],'높이 날면 밀랍이 녹고, 낮게 날면 깃털이 바닷물에 젖어 무거워지니까요.'],
+['story',3,'황금 사과에 적혀 있던 말은 무엇일까요?','가장 아름다운 여신에게',['가장 힘센 신에게','가장 똑똑한 사람에게','가장 빠른 영웅에게'],'헤라, 아테나, 아프로디테가 서로 자기 것이라고 했어요. 이 다툼이 트로이 전쟁으로 이어졌어요.'],
+['story',3,'트로이의 왕자 파리스는 황금 사과를 누구에게 주었을까요?','아프로디테',['헤라','아테나','아르테미스'],'아프로디테는 가장 아름다운 여인의 사랑을 약속했어요. 그 여인이 스파르타의 헬레네였어요.'],
+['story',3,'파에톤이 아버지에게 졸라서 몰다가 큰일이 난 것은?','태양 마차',['아르고호','바람 자루','트로이 목마'],'말들이 길을 벗어나 땅이 불타자, 제우스가 번개로 마차를 멈추었어요.'],
+['story',3,'손님을 정성껏 대접한 노부부 바우키스와 필레몬의 손님은 누구였을까요?','변장한 제우스와 헤르메스',['길 잃은 헤라클레스','트로이의 왕자','변장한 하데스와 케르베로스'],'가난해도 따뜻하게 대접한 부부는 소원대로 한날한시에 나란히 선 나무가 되었어요.'],
+['story',3,'조각가 피그말리온의 소원을 아프로디테가 들어주어 생긴 일은?','조각상이 사람이 되었어요',['조각상이 황금이 되었어요','조각상이 하늘을 날았어요','조각가가 돌이 되었어요'],'간절히 믿고 기대하면 이루어진다는 ‘피그말리온 효과’라는 말도 여기서 나왔어요.'],
+
+['word',1,'하나뿐인 큰 약점을 뜻하는 ‘이것’은? “수학은 잘하는데 덜렁대는 게 나의 ○○○○건이야.”','아킬레스',['헤라클레스','오디세우스','페르세우스'],'아킬레우스의 약점이 발뒤꿈치였던 데서 나온 말이에요. 발뒤꿈치 위의 굵은 힘줄 이름도 아킬레스건이에요.'],
+['word',1,'위험을 알릴 때 울리는 ‘사이렌’은 누구의 이름에서 왔을까요?','세이렌',['시시포스','스핑크스','메두사'],'노래로 뱃사람을 홀리던 세이렌의 이름이 큰 소리를 내는 장치의 이름이 되었어요.'],
+['word',1,'메아리를 뜻하는 영어 echo(에코)는 누구의 이름일까요?','남의 말을 따라 하던 요정',['노래하던 음악가','바다의 여신','거미가 된 아가씨'],'요정 에코는 헤라의 벌로 남이 한 말의 끝만 따라 할 수 있었어요.'],
+['word',1,'태양계 행성 가운데 가장 큰 목성(Jupiter)은 어느 신의 이름일까요?','제우스',['포세이돈','헤르메스','아레스'],'주피터는 제우스의 로마 이름이에요. 가장 큰 행성에 신들의 왕 이름이 붙었어요.'],
+['word',1,'붉은 화성(Mars)은 어떤 신의 로마 이름일까요?','전쟁의 신',['바다의 신','음악의 신','사랑의 신'],'붉은빛이 전쟁을 떠올리게 해서 아레스의 로마 이름인 마르스가 붙었어요.'],
+['word',2,'금성(Venus)은 어느 여신의 로마 이름일까요?','아프로디테',['아테나','헤라','데메테르'],'밤하늘에서 달 다음으로 밝게 빛나는 행성이라 아름다움의 여신 이름이 붙었어요.'],
+['word',2,'태양 둘레를 가장 빨리 도는 수성(Mercury)은 어느 신의 이름일까요?','헤르메스',['하데스','제우스','헤파이스토스'],'머큐리는 발이 빠른 헤르메스의 로마 이름이에요. 수성에 꼭 어울리지요?'],
+['word',2,'지도책을 뜻하는 영어 atlas(아틀라스)는 원래 누구일까요?','하늘을 떠받치는 거인',['미로를 만든 발명가','양을 치는 외눈박이 거인','바다를 다스리는 신'],'옛 지도책에 하늘이나 지구를 짊어진 아틀라스 그림을 넣으면서 지도책 이름이 되었어요.'],
+['word',2,'스포츠 회사 이름으로도 쓰인 ‘니케(나이키)’는 무엇의 여신일까요?','승리',['달리기','신발','건강'],'날개가 달린 승리의 여신이에요. 영어로 읽으면 나이키가 돼요.'],
+['word',2,'밤하늘의 거문고자리는 누구의 악기일까요?','오르페우스',['헤라클레스','미다스','이카로스'],'거문고자리는 오르페우스가 켜던 리라예요. 우리말로는 거문고라고 옮겼어요.'],
+['word',2,'밤하늘의 사자자리는 누가 물리친 사자일까요?','헤라클레스',['오르페우스','이카로스','다이달로스'],'헤라클레스가 첫 번째 일로 물리친 네메아의 사자가 별자리가 되었대요.'],
+['word',2,'1월을 뜻하는 January는 로마의 신 야누스에서 왔어요. 야누스는 어떤 모습일까요?','얼굴이 앞뒤로 두 개',['눈이 백 개','팔이 여섯 개','머리가 사자'],'문의 신 야누스는 앞뒤를 모두 봐요. 지난해와 새해를 함께 보는 1월에 잘 어울려요.'],
+['word',2,'음악을 뜻하는 영어 music은 누구에게서 온 말일까요?','예술의 여신들 무사(뮤즈)',['노래하는 세이렌','승리의 여신 니케','숲의 요정 에코'],'제우스의 아홉 딸 무사는 음악, 시, 춤 같은 예술을 돌봐요. 박물관(museum)도 여기서 온 말이에요.'],
+['word',2,'아테네는 도시 이름이에요. 그럼 ‘유럽(Europe)’은 누구의 이름에서 왔다고 전해질까요?','공주 에우로페',['여왕 헤라','공주 안드로메다','사냥꾼 아탈란테'],'에우로페는 하얀 황소로 변한 제우스를 타고 바다를 건넜어요.'],
+['word',3,'화산을 뜻하는 영어 volcano는 어떤 신의 로마 이름에서 왔을까요?','대장장이 신',['저승의 신','태양의 신','바다의 신'],'불카누스는 헤파이스토스의 로마 이름이에요. 화산 밑에 대장간이 있다고 상상했어요.'],
+['word',3,'시리얼(cereal)은 어떤 여신의 로마 이름에서 온 말일까요?','곡식의 여신',['사냥의 여신','지혜의 여신','화로의 여신'],'데메테르의 로마 이름이 케레스예요. 곡식을 뜻하는 영어 cereal이 여기서 왔어요.'],
+['word',3,'‘판도라의 상자를 열다’는 어떤 때 쓰는 말일까요?','건드려서 뜻밖의 큰 문제가 생길 때',['좋은 선물을 받았을 때','오래된 물건을 정리할 때','비밀 친구를 만들 때'],'판도라가 상자를 열자 온갖 나쁜 것이 쏟아져 나온 이야기에서 온 말이에요.'],
+['word',3,'‘트로이의 목마’라고 부르는 컴퓨터 악성 프로그램은 어떤 것일까요?','좋은 프로그램인 척 숨어드는 것',['화면을 말 그림으로 바꾸는 것','컴퓨터를 빠르게 해 주는 것','말 소리를 내는 것'],'선물인 척 성안에 들어간 나무 말처럼, 좋은 것인 척 속이고 들어와요. 모르는 파일은 열지 않아요!'],
+['word',3,'‘미다스의 손’은 어떤 사람을 칭찬하는 말일까요?','하는 일마다 크게 성공하는 사람',['손이 아주 큰 사람','손을 깨끗이 씻는 사람','선물을 자주 하는 사람'],'만지는 것마다 황금으로 변한 이야기에서 온 말이에요. 영어 발음대로 ‘마이더스의 손’이라고도 해요.']
+];
+{const c={};for(let i=0;i<MYQ.length;i++){const [t,l,q,a,w,x]=MYQ[i];c[t]=(c[t]||0)+1;MYQ[i]={id:t+c[t],t,l,q,a,w,x}}}
+const MYT=[['god','올림포스의 신들','번개, 바다, 지혜의 신을 만나요','#f2b400','⚡'],['hero','영웅들의 모험','헤라클레스와 페르세우스의 활약','#3fa9dc','🛡️'],['beast','괴물과 신비한 동물','메두사, 페가수스, 스핑크스','#5aa64a','🐍'],['story','신화 속 이야기','판도라의 상자, 황금 손 이야기','#c9508a','🏺'],['word','신화에서 온 말','행성, 별자리, 낱말에 숨은 신화','#8a76e0','🪐'],['who','나는 누구일까요?','단서를 보고 누구인지 맞혀요','#d4613a','❓']];
+const MYN=Object.fromEntries(MYT.map(t=>[t[0],t[1]]));MYN.mix='모두 섞기';
+const MYW=MYD.map(d=>({id:'who-'+d.n,t:'who',d,a:d.n}));
+const mySt=()=>P.myth||(P.myth={s:{},n:0,best:0});
+const myList=t=>t==='who'?MYW:MYQ.filter(q=>q.t===t);
+// 안 맞혀 본 문제부터, 쉬운 문제 4 · 보통 4 · 어려운 문제 2 정도로 섞어 쉬운 순서로
+function myPick(list,n){const s=mySt().s,sorted=shuffle(list.slice()).sort((a,b)=>(s[a.id]||0)-(s[b.id]||0));const out=[];
+for(const [l,k] of [[1,Math.round(n*.4)],[2,Math.round(n*.4)],[3,n]])out.push(...sorted.filter(q=>q.l===l).slice(0,Math.min(k,n-out.length)));
+for(const q of sorted)if(out.length<n&&!out.includes(q))out.push(q);return out.sort((a,b)=>a.l-b.l)}
+function myWho(n){const s=mySt().s;return shuffle(MYW.slice()).sort((a,b)=>(s[a.id]||0)-(s[b.id]||0)).slice(0,n)}
+function mkMyth(m){const list=m==='who'?myWho(10):m==='mix'?[...myPick(MYQ,7),...myWho(3)]:myPick(myList(m),10);
+S.my={m,i:0,score:0,earned:0,qs:list.map(q=>({q,cl:1,pick:-1,opts:shuffle([q.a,...(q.d?shuffle(MYD.filter(d=>d.k===q.d.k&&d!==q.d)).slice(0,3).map(d=>d.n):q.w)])}))};
+S.tab='study';S.sub='myth';S.view='myth';touch();save();render();window.scrollTo(0,0)}
+function myAns(k){const G=S.my,x=G.qs[G.i];if(!x||x.pick>=0)return;x.pick=k;const M=mySt();
+if(x.opts[k]===x.q.a){const g=x.q.d&&x.cl===1?3:2;G.score++;P.stars++;M.s[x.q.id]=(M.s[x.q.id]||0)+1;earn(g);G.earned+=g}
+if(G.i+1>=G.qs.length){M.n++;M.best=Math.max(M.best,G.score);if(G.score===G.qs.length){earn(5);G.earned+=5}}
+save();render();const fb=app.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function mythHTML(){const M=mySt(),k=S.myk||'god',all=[...MYQ,...MYW],got=l=>l.filter(q=>M.s[q.id]).length;
+return`<section class="band"><div class="wrap"><h2>그리스 로마 신화 퀴즈</h2><p class="note" style="margin-top:0">신과 영웅, 괴물이 나오는 아주 오래된 이야기예요. 틀려도 괜찮아요. 문제를 풀 때마다 짧은 이야기를 들려줘요!</p>
+<div class="mhub">${MYT.map(([id,n,sub,c,e])=>{const l=myList(id);return`<button class="mtile" data-act="mygo" data-m="${id}" style="--mc:${c}"><b>${e} ${n}</b><span>${sub}</span><span class="ml">맞혀 본 문제 ${got(l)} / ${l.length}</span></button>`}).join('')}
+<button class="mtile mix" data-act="mygo" data-m="mix" style="--mc:#173038"><b>모두 섞기</b><span>여러 가지 문제가 골고루 나와요</span><span class="ml">맞혀 본 문제 ${got(all)} / ${all.length}</span></button></div>
+<p class="note">한 판은 10문제예요. 맞히면 별사탕 2개, 다 맞히면 5개 더! ‘나는 누구일까요?’는 첫 단서만 보고 맞히면 3개예요.${M.n?` 지금까지 ${M.n}판, 최고 기록은 ${M.best}개예요.`:''}</p>
+<h2 class="lgh">신화 도감</h2><p class="note" style="margin-top:0">먼저 읽어 보면 퀴즈가 쉬워져요.</p>
+<div class="mykind">${Object.entries(MYK).map(([id,[n]])=>`<button data-act="mykind" data-k="${id}" aria-pressed="${k===id}">${n}</button>`).join('')}</div>
+<div class="mybook">${MYD.filter(d=>d.k===k).map(d=>myCard(d)).join('')}</div></div></section>`}
+const myCard=d=>`<div class="mycard" style="--mc:${MYK[d.k][1]}"><span class="mye" aria-hidden="true">${d.e}</span><div><b>${d.n}</b><em>${d.r}</em><p>${d.t}</p>${d.ro?`<small>로마 이름: ${d.ro}</small>`:''}</div></div>`;
+function mythView(){const G=S.my;
+if(G.i>=G.qs.length){const n=G.qs.length,s=G.score,st=s===n?3:s>=n*.7?2:s>=n*.4?1:0;
+return`<section class="band"><div class="stage"><div class="qcard result"><h2>${MYN[G.m]} 끝!</h2><div class="bigstars">${[0,1,2].map(k=>`<span style="color:${k<st?'var(--sun)':'var(--line)'};fill:currentColor">${STAR}</span>`).join('')}</div>
+<div class="gainrow">${charSVG(P.eq,"mini")}<p class="gain">별사탕 +${G.earned}</p></div><p class="jua" style="font-size:28px">${n}문제 중 ${s}개 맞았어요</p>${s===n?'<p>다 맞혀서 보너스 별사탕 5개를 더 받았어요!</p>':''}
+<ul class="rlist">${G.qs.map(x=>{const ok=x.opts[x.pick]===x.q.a;return`<li><span class="mk" style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'O':'X'}</span><span>${x.q.d?x.q.d.r:x.q.q}<br><b>${x.q.a}</b></span></li>`}).join('')}</ul>
+<div class="row" style="justify-content:center"><button class="btn y" data-act="mygo" data-m="${G.m}">한 번 더!</button><button class="btn g" data-act="tab" data-t="study">신화 탭으로</button></div></div></div></section>`}
+const x=G.qs[G.i],q=x.q,done=x.pick>=0,right=done&&x.opts[x.pick]===q.a,nc=done?3:x.cl;
+return`<section class="band"><div class="stage"><div class="prog"><span>${G.i+1} / ${G.qs.length}</span><div class="tr"><div style="width:${(G.i+(done?1:0))/G.qs.length*100}%"></div></div><span>맞힌 개수 ${G.score}</span></div>
+<div class="qcard"><div class="ask">${q.d?'단서를 보고 맞혀 봐요':MYN[q.t]}${q.l?` · ${['쉬움','보통','어려움'][q.l-1]}`:''}</div>
+${q.d?`<div class="mq long">나는 누구일까요?</div><ol class="clues">${q.d.c.slice(0,nc).map(c=>`<li>${c}</li>`).join('')}</ol>${!done&&x.cl<3?`<button class="btn g" data-act="myclue" style="margin-top:12px">단서 하나 더 보기</button>`:''}`:`<div class="mq long">${q.q}</div>`}
+<div class="opts">${x.opts.map((o,k)=>`<button class="opt myo${done?o===q.a?' right':k===x.pick?' wrong':'':''}" data-act="myans" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>
+${done?`<div class="fb ${right?'ok':'no'}"><h3>${right?'딩동댕! 맞았어요':'아쉬워요! 정답은 ‘'+q.a+'’'}</h3>${q.d?myCard(q.d):`<p class="myx">${q.x}</p>`}</div>
+<button class="btn y next" data-act="myn">${G.i+1<G.qs.length?'다음 문제 →':'결과 보기'}</button>`:''}</div></div></section>`}
+
 function render(keepFocus){
 if(!P.me&&S.view!=='start'&&S.view!=='who')S.view='start';{const w=document.getElementById('whoN');if(w)w.textContent=P.me?P.me.nick:'친구 고르기'}
 document.querySelector('.top .home').hidden=['home','start','closet','rank','who'].includes(S.view);updCoins();
@@ -2103,6 +2297,7 @@ if(S.view==='rank'){app.innerHTML=rankView();return}
 if(S.view==='math'){app.innerHTML=mathView();return}
 if(S.view==='case'){app.innerHTML=caseView();return}
 if(S.view==='eng'){app.innerHTML=engView();return}
+if(S.view==='myth'){app.innerHTML=mythView();return}
 if(S.view==='dance'){app.innerHTML=danceView();dStart();return}
 if(S.view==='home')app.innerHTML=home();else if(S.view==='cards')app.innerHTML=cardsView();else if(S.view==='quiz')app.innerHTML=quizView();else{app.innerHTML=listView();const i=document.getElementById('find');i.value=S.find;if(keepFocus){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
 if(S.view==='home'&&S.tab==='dance')dStart()
@@ -2122,6 +2317,11 @@ if(a==='say'){e.stopPropagation();say(WORDS[+b.dataset.i],b.dataset.f);return}
 if(a==='esay'){e.stopPropagation();eSay(b.dataset.t);return}
 if(a==='eflip'){S.eg.flip=!S.eg.flip;render();return}
 if(a==='egame'){mkEng(b.dataset.m);return}
+if(a==='mygo'){mkMyth(b.dataset.m);return}
+if(a==='myans'){myAns(+b.dataset.k);return}
+if(a==='myclue'){const x=S.my.qs[S.my.i];if(x.pick<0&&x.cl<3)x.cl++;render();return}
+if(a==='myn'){S.my.i++;render();window.scrollTo(0,0);return}
+if(a==='mykind'){S.myk=b.dataset.k;render();return}
 if(a==='dgame'){mkDance(b.dataset.m);return}
 if(a==='dans'){dAns(+b.dataset.k);return}
 if(a==='dQn'){S.dvid=false;S.dq.i++;render();window.scrollTo(0,0);return}
